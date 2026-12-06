@@ -1,0 +1,1645 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>YouTube プレーヤーAPI メソッド早見表</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f3f5f4;--fg:#1b2422;--mut:#5d6b67;--line:#cfd8d5;--card:#fff;--ac:#0b6e63;--acbg:#d9efeb;--warn:#8a5a00;--warnbg:#fbeccb;--ok:#1a7f37;--ng:#c62828;--onsel:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141a19;--fg:#e4ebe9;--mut:#93a39e;--line:#2c3836;--card:#1c2423;--ac:#5fd0c1;--acbg:#1d3d39;--warn:#f0c15c;--warnbg:#3b2f10;--ok:#4cc36a;--ng:#ff7b72;--onsel:#0d1211}}
+:root[data-theme="dark"]{--bg:#141a19;--fg:#e4ebe9;--mut:#93a39e;--line:#2c3836;--card:#1c2423;--ac:#5fd0c1;--acbg:#1d3d39;--warn:#f0c15c;--warnbg:#3b2f10;--ok:#4cc36a;--ng:#ff7b72;--onsel:#0d1211}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.7 "Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif}
+header{padding:20px 16px 8px;max-width:920px;margin:0 auto}
+h1{font-size:22px;margin:0 0 4px}
+header p{margin:0;color:var(--mut);font-size:13px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;border-bottom:1px solid var(--line)}
+.bar>div{max-width:920px;margin:0 auto;padding:8px 16px}
+details.row{padding:0}details.row>summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;padding:8px 12px 8px 28px;position:relative}
+details.row>summary::-webkit-details-marker{display:none}details.row>summary::before{content:"▸";position:absolute;left:11px;top:8px;color:var(--mut)}details.row[open]>summary::before{content:"▾"}
+details.row .ds{flex:1 1 220px;margin:0;color:var(--mut);font-size:13px}.bs{display:inline-flex;flex-wrap:wrap;gap:4px}.bs .b{margin-left:0}
+details.row .body{padding:0 12px 10px 28px;border-top:1px dashed var(--line);margin-top:2px}
+.dt{background:var(--acbg);border-radius:6px;padding:8px 10px;margin:8px 0;font-size:13px}.dt>div{margin:2px 0}.dt.none{background:transparent;color:var(--mut);padding:2px 0}.ol{font-size:12px;color:var(--ac);margin-left:4px}.flash{outline:2px solid var(--ac);outline-offset:2px}
+body.vobj .fo{display:none}body.vobj .fo.ft{display:flex}body.vobj #fgroups{display:none}.objview{max-width:920px;margin:0 auto;padding:12px 16px 40px}
+.tabs{align-items:center}.tabs .cnt{margin-left:auto;white-space:nowrap;font-size:13px;color:var(--mut)}
+.tabs{display:flex;gap:4px;overflow-x:auto;padding-bottom:4px}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--fg);padding:6px 12px;border-radius:6px;font:inherit;font-size:13px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ac);border-color:var(--ac);color:var(--bg);font-weight:700}
+.tabs button:focus-visible,input:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.cat{background:var(--line);color:var(--fg)}.help{max-width:920px;margin:8px auto 0;padding:0 16px}.help summary{cursor:pointer;font-size:13px;color:var(--ac)}
+input[type=search]{flex:1;min-width:160px;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg);font:inherit}
+main{max-width:920px;margin:0 auto;padding:12px 16px 40px}
+.row{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px 12px;margin-bottom:8px}
+.nm{font:600 14px ui-monospace,Menlo,Consolas,monospace;word-break:break-all}
+.ds{margin:2px 0}
+.ar{font-size:13px;color:var(--mut)}
+.ar code{font:12px ui-monospace,Menlo,Consolas,monospace;color:var(--fg)}
+.b{display:inline-block;font-size:11px;padding:0 6px;border-radius:4px;margin-left:6px;vertical-align:middle;font-family:inherit;font-weight:600}
+.at{margin:6px 0 2px;font-size:12px}.at th{padding:3px 6px}.at td{padding:3px 6px}.pn{background:transparent;border:1px dashed var(--warn);color:var(--warn)}.vf{background:var(--ac);color:var(--bg)}.gs{background:var(--line);color:var(--mut)}.pub{background:var(--acbg);color:var(--ac)}.sg{margin:4px 0;font-size:13px}.sg code,.ar code{font:12px ui-monospace,Menlo,Consolas,monospace}.int{background:var(--warnbg);color:var(--warn)}.tru{border:1px solid var(--ac);color:var(--ac)}
+.note{background:var(--card);border-left:4px solid var(--ac);padding:10px 14px;margin:0 0 10px;border-radius:0 6px 6px 0}
+.note.w{border-color:var(--warn)}
+table{border-collapse:collapse;width:100%;font-size:13px;display:block;overflow-x:auto}
+td,th{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--acbg)}
+h2{font-size:17px;margin:16px 0 6px}
+.cnt{color:var(--mut);font-size:13px}
+.search{display:flex;gap:6px;align-items:center;margin-top:6px;position:relative;flex-wrap:wrap}
+.search button,.fpanel button{border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg);font:inherit;font-size:13px;cursor:pointer;padding:6px 10px}
+.search button:focus-visible,.fpanel button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.search svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.search input[type=search]{height:36px}.search>button,.fo>button{height:36px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.fo{display:flex;gap:6px}
+#fbtn[aria-expanded=true],#fbtn.on{border-color:var(--ac);color:var(--ac)}
+#fnum{background:var(--ac);color:var(--bg);border-radius:9px;min-width:18px;padding:0 5px;font-size:11px;font-weight:700;line-height:18px;text-align:center}
+#fnum[hidden]{display:none}
+.search .ib{width:36px;padding:0;position:relative}
+.ib::after{content:attr(data-tip);position:absolute;top:calc(100% + 6px);right:0;white-space:nowrap;background:var(--fg);color:var(--bg);font-size:12px;line-height:1.4;padding:4px 8px;border-radius:4px;pointer-events:none;opacity:0;visibility:hidden;z-index:8}
+.ib:focus-visible::after{opacity:1;visibility:visible}
+@media (hover:hover){.ib:hover::after{opacity:1;visibility:visible}}
+.fpanel{position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:7;background:var(--card);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.22);padding:12px 14px;overflow:auto;overscroll-behavior:contain}
+.fpanel[hidden]{display:none}
+.fhd{display:flex;justify-content:space-between;align-items:center;gap:8px}.fhd b{font-size:14px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--mut);margin:4px 0 2px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;background:var(--ok)}.legend i.n{background:var(--ng)}
+.fg{margin-top:10px}.fg h3{font-size:12px;color:var(--mut);margin:0 0 4px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.fpanel .chip{border-radius:16px;padding:4px 12px;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.fpanel .chip[data-s="1"]{background:var(--ok);border-color:var(--ok);color:var(--onsel);font-weight:700}
+.fpanel .chip[data-s="2"]{background:var(--ng);border-color:var(--ng);color:var(--onsel);font-weight:700}
+.chip[data-s="1"]::before{content:"✓ "}.chip[data-s="2"]::before{content:"✕ "}
+.fft{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px;padding-top:10px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
+/* 整理した一覧（B案） */
+.bar>div,main,.help,.objview{max-width:1120px}
+.bar>div{padding:10px 20px 8px}
+.bar h1{font-size:17px;margin:0 8px 0 0;white-space:nowrap}
+.search{margin-top:0}.search input[type=search]{flex:1 1 260px}
+.tabs{margin-top:8px;padding-bottom:0}
+.jump{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.jump button{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:inherit;font-size:12.5px;cursor:pointer}
+.jump button small{color:var(--mut);font-size:11px}
+.jump button[aria-current=true]{background:var(--ac);border-color:var(--ac);color:var(--bg);font-weight:700}.jump button[aria-current=true] small{color:var(--bg)}
+.jump button:disabled{opacity:.4;cursor:default}
+.jump button:focus-visible,.seg button:focus-visible,.code button:focus-visible,details.row>summary:focus-visible{outline:2px solid var(--ac);outline-offset:-2px}
+body.vobj .fonly{display:none}
+.help,.objview,main{padding-left:20px;padding-right:20px}
+main{padding-top:0}
+.key{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 16px;font-size:12px;color:var(--mut);margin-top:8px}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.dot{display:inline-block;flex:none;width:10px;height:10px;border-radius:50%;background:var(--ac)}
+.dot.tru{background:transparent;border:3px solid var(--ac)}.dot.int{background:var(--warn);border:0;border-radius:2px}
+main h2{font-size:15px;margin:14px 0 6px}main h2 small{font-weight:400;font-size:13px;color:var(--mut);margin-left:6px}
+.grp{border:1px solid var(--line);border-radius:10px;overflow:clip;background:var(--card)}
+main details.row{border:0;border-radius:0;margin:0;background:transparent;border-bottom:1px solid var(--line)}
+main details.row:last-child{border-bottom:0}
+main details.row>summary{display:grid;grid-template-columns:10px minmax(0,320px) minmax(0,1fr) minmax(0,300px);gap:12px;align-items:center;min-height:40px;padding:6px 14px}
+main details.row>summary::before,main details.row[open]>summary::before{content:none}
+main details.row>summary:hover{background:var(--acbg)}
+main details.row[open]>summary{background:var(--acbg)}main details.row[open]>summary .ds{color:var(--fg);font-weight:700}
+.nm{font-size:13px;word-break:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+details.row[open] .nm{white-space:normal;word-break:break-all}
+.mid{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;min-width:0}details.row .mid .ds{flex:0 1 auto}.mid .b{margin:0}
+.pv{font:12px ui-monospace,Menlo,Consolas,monospace;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
+main details.row .body{margin:0;border-top:0;padding:4px 20px 16px 36px;background:color-mix(in srgb,var(--acbg) 45%,var(--card))}
+.fn{margin:10px 0}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 6px}
+.seg button{height:32px;padding:0 14px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:inherit;font-size:12.5px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:var(--bg);font-weight:700}
+.code{display:flex;gap:10px;align-items:center;background:#101716;color:#e4ebe9;border:1px solid var(--line);border-radius:8px;padding:6px 6px 6px 14px}
+.code code{flex:1;min-width:0;font:13px/1.6 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.code button{flex:none;height:30px;padding:0 12px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:inherit;font-size:12px;cursor:pointer}
+.vn{font-size:13px;margin:6px 0 0}
+main .at{margin:12px 0 4px}main .at td{background:var(--card)}
+main .dt{background:var(--card);border:1px solid var(--line)}
+.row,h2{scroll-margin-top:calc(var(--bar,170px) + 8px)}
+@media (max-width:800px){main details.row>summary{grid-template-columns:10px minmax(0,1fr);gap:2px 10px}.mid,.pv{grid-column:2}.pv{text-align:left}.bar h1{display:none}.jump{flex-wrap:nowrap;overflow-x:auto}.jump button{flex:none}}
+/* オブジェクトタブ（B案） */
+a{color:var(--ac)}
+body:not(.vobj) .oonly{display:none}body.vobj .fo.xp{display:flex}
+.objview h2{font-size:15px;margin:16px 0 6px}
+.olead{font-size:12px;color:var(--mut);margin:8px 0 0}
+.ocard{border-bottom:1px solid var(--line);scroll-margin-top:calc(var(--bar,170px) + 8px)}.ocard:last-child{border-bottom:0}
+.ocard>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:12px minmax(0,270px) minmax(0,1fr) 90px;gap:12px;align-items:center;min-height:42px;padding:6px 14px}
+.ocard>summary::-webkit-details-marker{display:none}
+.ocard>summary::before{content:"▸";color:var(--mut)}.ocard[open]>summary::before{content:"▾"}
+.ocard>summary:hover,.ocard[open]>summary{background:var(--acbg)}
+.ocard>summary:focus-visible,.oused a:focus-visible,.ot button:focus-visible{outline:2px solid var(--ac);outline-offset:-2px}
+.on{font-weight:700;font-size:13.5px}
+.of{font:12px ui-monospace,Menlo,Consolas,monospace;color:var(--ac);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.oc{font-size:12px;color:var(--mut);text-align:right;white-space:nowrap}
+.obody{padding:10px 14px 14px;display:flex;flex-direction:column;gap:10px;background:color-mix(in srgb,var(--acbg) 30%,var(--card))}
+.onote{margin:0;font-size:13px;color:var(--mut)}
+.oused{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.oused>span{font-size:12px;color:var(--mut);margin-right:2px}
+.oused a{display:inline-flex;align-items:center;min-height:28px;padding:0 10px;border-radius:6px;border:1px solid color-mix(in srgb,var(--ac) 35%,var(--line));background:var(--acbg);color:var(--ac);font:600 12px ui-monospace,Menlo,Consolas,monospace;text-decoration:none}
+.oused a:hover{background:var(--ac);border-color:var(--ac);color:var(--bg)}
+.ofil{display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:13px;color:var(--mut)}
+.ofil input[type=search]{flex:0 1 320px;width:320px;max-width:100%;height:34px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);font:inherit;font-size:13px}
+.ow{overflow:auto;max-height:min(520px,65vh);border:1px solid var(--line);border-radius:8px;background:var(--card)}
+table.ot{display:table;table-layout:fixed;width:100%;min-width:760px;border-collapse:separate;border-spacing:0;font-size:13px}
+table.ot th,table.ot td{border:0;border-top:1px solid var(--line);padding:7px 12px;overflow-wrap:anywhere}
+table.ot th{position:sticky;top:0;z-index:1;border-top:0;border-bottom:1px solid var(--line);padding:0;background:var(--acbg)}
+table.ot tbody tr:first-child td{border-top:0}
+table.ot tbody tr:nth-child(even){background:color-mix(in srgb,var(--bg) 65%,var(--card))}
+table.ot tbody tr:hover{background:color-mix(in srgb,var(--acbg) 60%,var(--card))}
+table.ot td code{font:600 12.5px ui-monospace,Menlo,Consolas,monospace}
+.ot button{display:flex;align-items:center;gap:6px;width:100%;min-height:36px;padding:0 12px;border:0;background:transparent;color:var(--fg);font:inherit;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
+.ot button i{font-style:normal;font-size:10px;color:var(--mut)}.ot th[aria-sort] button{background:color-mix(in srgb,var(--ac) 18%,var(--acbg))}.ot th[aria-sort] button i{color:var(--ac)}
+table.ot td.mk{text-align:center;color:var(--mut)}table.ot td.mk.y{color:var(--ac)}
+table.ot td.cf{padding-left:8px;padding-right:8px}
+.k{display:inline-block;white-space:nowrap;font-size:11px;font-weight:700;border-radius:4px;padding:0 6px;border:1px solid transparent}
+.k.o{background:var(--ac);color:var(--bg)}.k.r{background:var(--ok);color:var(--onsel)}.k.c{color:var(--mut);font-weight:500}.k.g{border:1px dashed var(--warn);color:var(--warn)}.k.u{background:var(--warnbg);color:var(--warn)}
+@media (max-width:800px){.ocard>summary{grid-template-columns:12px minmax(0,1fr) auto}.of{display:none}}
+/* タグ */
+.tg{display:inline-flex;align-items:center;max-width:100%;min-height:18px;padding:0 8px;border-radius:9px;background:var(--tc);color:var(--tt);font-size:11px;font-weight:700;line-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:inset 0 0 0 1px rgba(127,127,127,.35)}
+.mid .tgs{display:contents}
+.mid .tg,.trow .tg{display:inline-block;text-align:center}
+.tdot{display:inline-block;flex:none;width:10px;height:10px;border-radius:50%;background:var(--tc);box-shadow:0 0 0 1.5px var(--card),0 0 0 2.5px rgba(127,127,127,.5)}
+.tagbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.tagbar>.tl{font-size:12px;color:var(--mut)}
+.tagbar .tg{min-height:28px;border-radius:14px;font-size:12px;padding:0 4px 0 10px;gap:2px}
+.tg button{border:0;background:transparent;color:inherit;font:inherit;cursor:pointer;width:22px;height:22px;border-radius:50%;padding:0}
+.tg button:hover{background:rgba(127,127,127,.35)}
+.tagbar button.tadd,.tpick button,.tdlg button,.tdlg .fbtnl,.fg h3 button{border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg);font:inherit;font-size:12.5px;cursor:pointer;min-height:30px;padding:0 12px}
+.tagbar button.tadd{border-style:dashed;border-radius:14px;min-height:28px}
+.tagbar button:focus-visible,.tpick button:focus-visible,.tpick input:focus-visible,.tdlg button:focus-visible,.tdlg input:focus-visible,.fg h3 button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.tpick{flex:1 0 100%;display:flex;flex-direction:column;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.tpick[hidden]{display:none}
+.tpick .opts{display:flex;flex-wrap:wrap;gap:6px}
+.tpick .opts button{display:inline-flex;align-items:center;gap:8px;border-radius:15px}
+.tpick .opts button[aria-pressed=true]{border-color:var(--ac);background:var(--acbg);font-weight:700}
+.tpick .opts button[aria-pressed=true]::after{content:"✓"}
+.tnew{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tnew input[type=text],.tdlg input[type=text]{flex:1 1 180px;min-width:0;height:32px;padding:0 10px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg);font:inherit;font-size:13px}
+.sw{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tpick .sw button,.tdlg .sw button{width:22px;height:22px;min-height:0;padding:0;border-radius:50%;border:0;background:var(--tc);box-shadow:inset 0 0 0 1px rgba(127,127,127,.5)}
+.sw button[aria-pressed=true]{outline:2px solid var(--fg);outline-offset:2px}
+input[type=color]{width:34px;height:28px;padding:1px;border:1px solid var(--line);border-radius:6px;background:var(--card);cursor:pointer}
+.tmsg{font-size:12px;color:var(--ng);margin:0}.tmsg:empty{display:none}
+.tfoot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.fg h3{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.fpanel .fg h3 button{min-height:28px;padding:0 10px;font-size:12px;font-weight:400}
+.fpanel .chip .tdot{margin-right:6px;vertical-align:-1px}
+.fempty{font-size:12px;color:var(--mut);margin:0}
+.tdlg{width:min(640px,calc(100vw - 24px));max-height:min(720px,calc(100vh - 32px));padding:0;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--fg);box-shadow:0 16px 48px rgba(0,0,0,.35)}
+.tdlg[open]{display:flex;flex-direction:column}
+.tdlg::backdrop{background:rgba(0,0,0,.45)}
+.thd,.tft{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px 16px}
+.thd{justify-content:space-between;border-bottom:1px solid var(--line)}.thd h2{margin:0;font-size:16px}
+.tft{border-top:1px solid var(--line)}.tft p{flex:1 0 100%;margin:0;font-size:12px;color:var(--mut)}
+.tbd{overflow:auto;padding:12px 16px;display:flex;flex-direction:column;gap:12px}
+.tbox{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.tbox>b{font-size:13px}
+.trow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.trow .tg{flex:0 0 130px}
+.trow .n{font-size:12px;color:var(--mut);white-space:nowrap}
+.tdlg button.del[data-armed]{background:var(--ng);border-color:var(--ng);color:var(--onsel);font-weight:700}
+.tdlg button.pri,.tpick button.pri{background:var(--ac);border-color:var(--ac);color:var(--bg);font-weight:700}
+.evf{display:flex;flex-wrap:wrap;gap:4px}.evf a{display:inline-block;padding:1px 6px;border-radius:4px;background:var(--acbg);color:var(--ac);font:600 11.5px ui-monospace,Menlo,Consolas,monospace;text-decoration:none;overflow-wrap:anywhere}.evf a:hover,.evf a:focus-visible{background:var(--ac);color:var(--bg)}.evn{color:var(--mut)}
+.etags{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px;align-items:center}.etags .tg{display:inline-block;max-width:100%}
+.ot td .etag{width:auto;border:1px dashed var(--line);border-radius:12px;background:transparent;color:var(--mut);font:inherit;font-size:11px;cursor:pointer;min-height:24px;padding:0 9px}
+.ot td .etag:hover,.ot td .etag:focus-visible{border-color:var(--ac);color:var(--ac)}.ot td .etag:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+#epop .tadd{display:none}#epbar{margin:0}
+#epbar .tg button{border:0;background:transparent;color:inherit;border-radius:50%;min-height:22px;width:22px;padding:0}#epbar .tg button:hover{background:rgba(127,127,127,.35)}
+.b.cd{background:transparent;color:inherit;border:1px solid #d98a00;white-space:nowrap}
+.cond{border:1px solid #d98a00;border-left-width:4px;border-radius:6px;padding:8px 10px;margin:0 0 10px;font-size:13px;overflow-wrap:anywhere}.cond small{display:block;color:var(--mut);margin-top:2px}
+.var .at{margin-top:8px}.al{color:var(--mut);font-size:11px}.noarg{color:var(--mut)}.trow .fix{font-size:12px;color:var(--mut);flex:1 1 180px}
+</style></head><body>
+<div class="bar"><div>
+<div class="search"><h1>プレーヤーAPI 早見表</h1><input type="search" id="q" placeholder="単語で検索（スペース区切りでAND。名前・説明・引数・キー・タグが対象）" aria-label="検索">
+<div class="fo ft"><button id="fbtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="fpanel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></svg><span>フィルタ</span><span id="fnum" hidden></span></button><button id="tbtn" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><path d="M7.5 8.5h.01"/></svg><span>タグ管理</span></button></div>
+<button id="clr" type="button">クリア</button>
+<div class="fo xp"><button id="expall" class="ib" type="button" aria-label="すべて開く" data-tip="すべて開く"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9l5-5 5 5M7 15l5 5 5-5"/></svg></button><button id="colall" class="ib" type="button" aria-label="すべて閉じる" data-tip="すべて閉じる"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l5 5 5-5M7 20l5-5 5 5"/></svg></button></div>
+<div id="fpanel" class="fpanel" role="dialog" aria-label="フィルタ" hidden>
+<div class="fhd"><b>フィルタ</b><button id="fclose" type="button" aria-label="フィルタを閉じる">✕</button></div>
+<div class="legend"><span><i></i>1回クリック: AND（絞り込み）</span><span><i class="n"></i>2回クリック: NOT（除外）</span><span>3回クリック: 解除</span></div>
+<div id="fgroups"></div>
+<div id="ftags" class="fg" role="group" aria-label="タグ"></div>
+<div class="fft"><span id="fcnt" aria-live="polite"></span><button id="freset" type="button">フィルタを解除</button></div>
+</div></div>
+<div class="tabs" role="tablist"><button id="tf" role="tab" type="button" aria-selected="true">関数</button><button id="to" role="tab" type="button" aria-selected="false">オブジェクト（引数・返り値・イベント）</button><span class="cnt" id="cnt"></span></div>
+<nav id="jump" class="jump fonly" aria-label="カテゴリへ移動"></nav>
+<nav id="okind" class="jump oonly" aria-label="表の分類で絞り込み"></nav>
+</div></div>
+<details class="help"><summary>この表の見方・注意</summary>
+<div class="note">base.js（player_es6 / ja_JP）から取得したメソッド名リストの整理。base.js の登録処理と定義を静的に読んで整理したもので、ブラウザでの実行確認はしていません。</div>
+<div class="note"><b>対象</b><br>base.js のバージョンは <code>05692067</code>（日本語ロケール、内部の版名 <code>youtube.player.web_20261201_11_RC00</code>）。登録されているメソッドは265個です。このうち「条件付き」タグの付いた14個は、特定の環境や実験フラグの条件を満たすときだけ登録されます（条件は各行を開くと表示されます）。前の版 <code>b485e332</code> と静的に比べ、登録されているメソッドの名前・登録区分と、イベントの発行箇所は同じでした（難読化された名前などの違いを除く）。内部の処理には小さな変更があります。実験フラグや機能モジュールの条件によって、一部は存在しないことがあります。</div>
+<table><tr><th>公開区分</th><th>意味</th><th>件数</th></tr>
+<tr><td><span class="b pub">一般公開</span></td><td>通常の埋め込み（IFrame API / postMessage）から呼べる登録</td><td>67</td></tr>
+<tr><td><span class="b tru">信頼済み専用</span></td><td>埋め込み元URLが許可パターンに合うときだけ登録され、呼び出し元オリジン（主に Google 系）も検査される</td><td>23</td></tr>
+<tr><td><span class="b int">内部のみ</span></td><td>外部向けの登録が無いもの</td><td>175</td></tr></table>
+<h2>呼び出し方による違い</h2>
+<div class="note"><b>一般公開の呼び出し</b> 通常の外部呼び出しで使われる版です。<br><b>信頼済みの呼び出し</b> 信頼済みオリジンに使われる版です。一般公開のメソッドでも、こちらは引数や動作が違うことがあります。<br><b>内部（クラス版）</b> プレーヤー本体のコードが直接呼ぶメソッドです。<br><b>内部（登録版）</b> <code>getInternalApiInterface</code> で列挙される版です。クラス版と違う場合だけ併記しています。</div>
+<div class="note"><b>主な注意点</b><br>・<code>loadVideoByPlayerVars</code> / <code>cueVideoByPlayerVars</code> / <code>preloadVideoByPlayerVars</code> は信頼済み専用で、playerVars を許可リストで絞り込みます（通常モード75個、制限モード58個）。<br>・<code>setVolume</code> は一般公開版だと音量だけで、保存しません。<code>unMute</code> は音量を最低5にします。<br>・<code>setPlaybackQuality</code> は一般公開版と登録版が空の関数です。<br>・<code>getVideoBytesLoaded</code> はバイト数ではなく割合（0〜1）を返します。<br>・<code>loadVideoById</code> の3番目の引数は endSeconds ではなく suggestedQuality です。<br>・<code>setSize</code> は引数を使わず、再計算するだけです。<br>・一般公開の <code>setFauxFullscreen</code> と <code>preloadVideoById</code> は、埋め込み側のフラグが有効なときだけ動きます。<br>・画質と音声の設定は localStorage、再生速度は sessionStorage に保存されます。音量は両方を使います。</div>
+<div class="note"><b>引数の表の見方</b> 単位は秒とミリ秒が混在します。<code>seekTo</code> や <code>addCueRange</code> は秒、<code>setLoopRange</code> の startTimeMs・endTimeMs はミリ秒です。範囲のうち「公式」と書いたものは IFrame API ドキュメントの値です。</div>
+<div class="note w"><b>確度の見方</b><br>印の無い行は、引数と機能の説明がある行です（フィルタの「説明あり」）。<br><span class="b gs">未確定あり</span> 説明はありますが、意味や値に未確定・未確認の点が残る行です。<br>いずれも静的な読み取りです。シグネチャはビルドごとに変わる可能性があります。利用規約も確認してください。</div>
+<div class="note"><b>タグ</b> 関数の行を開くか、イベントの表の「＋ タグ」を押すと、自由にタグを付けられます。タグは関数とイベントで共通です。付けたタグはフィルタに並び、検索でもタグ名が使えます。タグはこのブラウザに保存されます。別の端末へ移すときは、タグ管理の「書き出し」「読み込み」を使ってください。</div>
+<h2>主な公開APIの使い方</h2>
+<div class="note">IFrame APIでは <code>player.seekTo(30, true)</code> のように呼びます。外部からは <code>postMessage</code> で <code>{"event":"command","func":"seekTo","args":[30,true]}</code> を送る形でも同じメソッド名が使われます。</div></details>
+<div id="objview" class="objview" hidden></div>
+<div class="help fonly key" aria-label="公開区分の印"><span><i class="dot pub"></i>一般公開</span><span><i class="dot tru"></i>信頼済み専用</span><span><i class="dot int"></i>内部のみ</span></div>
+<main id="main"></main>
+<dialog id="epop" class="tdlg" aria-labelledby="eph">
+<div class="thd"><h2 id="eph">タグ</h2><button id="epclose" type="button" aria-label="閉じる">✕</button></div>
+<div class="tbd"><div class="tagbar" id="epbar"></div></div>
+</dialog>
+<dialog id="tdlg" class="tdlg" aria-labelledby="tdh">
+<div class="thd"><h2 id="tdh">タグ管理</h2><button id="tclose" type="button" aria-label="タグ管理を閉じる">✕</button></div>
+<div class="tbd"><div class="tbox"><b>新しいタグ</b><form class="tnew" data-color="#0090ff"><input type="text" maxlength="30" placeholder="タグ名" aria-label="新しいタグ名"><span class="swslot"></span><button type="submit" class="pri">追加</button></form></div>
+<p class="tmsg" id="tdmsg" role="status"></p><div id="tlist" style="display:contents"></div></div>
+<div class="tft"><button id="texp" type="button">書き出し</button><button id="timp" type="button">読み込み</button><input id="tfile" type="file" accept=".json,application/json" hidden><p>タグはこのブラウザに保存されます。「書き出し」で控えのファイルを作れます。「読み込み」は今のタグを残して追加します。</p></div>
+</dialog>
+<script>
+// base.js の登録処理から作成。PUB=一般公開（qL）、TRU=信頼済み専用（rL のみ）
+const PUB=new Set("addCueRange addEventListener clearVideo cuePlaylist cueVideoById cueVideoByUrl destroy getApiInterface getAvailablePlaybackRates getAvailableQualityLevels getCurrentTime getDebugText getDuration getMediaReferenceTime getOption getOptions getPlaybackQuality getPlaybackRate getPlayerMode getPlayerState getPlaylist getPlaylistId getPlaylistIndex getSize getSphericalProperties getVideoBytesLoaded getVideoBytesTotal getVideoData getVideoEmbedCode getVideoLoadedFraction getVideoStartBytes getVideoUrl getVolume hideVideoInfo isMuted isVideoInfoVisible loadModule loadPlaylist loadVideoById loadVideoByUrl logImaAdEvent mute mutedAutoplay nextVideo pauseVideo playVideo playVideoAt preloadVideoById previousVideo removeCueRange removeEventListener seekTo setCenterCrop setFauxFullscreen setLoop setOption setPlaybackQuality setPlaybackRate setShuffle setSize setSphericalProperties setVolume showVideoInfo stopVideo unMute unloadModule wakeUpControls".split(" "));
+const TRU=new Set("cancelPlayback cueVideoByPlayerVars forceExperimentFlagsForTesting getLoopVideo getPlayerSize getProgressState getStoryboardFormat getVideoContentRect getVideoStats handleGlobalKeyDown handleGlobalKeyUp hideControls isFullscreen isInline loadVideoByPlayerVars preloadVideoByPlayerVars seekBy setInline setLoopVideo setSizeStyle showControls toggleFullscreen toggleSubtitles".split(" "));
+const tier=m=>PUB.has(m)?'pub':TRU.has(m)?'tru':'int';
+const TL={pub:'一般公開',tru:'信頼済み専用',int:'内部のみ'};
+// base.js の定義から確認した実シグネチャ。名前|引数|補足（a,b,c は難読化名のまま、意味は本文から読み取り）
+const V=Object.fromEntries(`seekTo|(seconds, allowSeekAhead=true, c, playerType=1, seekSource)|ミュート自動再生中は無視。広告再生中でシーク不可、またはシーク不可の動画も無視。区間ループ範囲外へ移動するとループが解除される
+seekBy|(seconds, allowSeekAhead=true, c, seekSource, playerType)|現在位置 + seconds へ移動する（seekTo と同じ制約）。登録版は playerType を 1 に固定する
+seekToLiveHead|(allowSeekAhead, c)|ライブのときだけ有効。Infinity（最新位置）へ本編をシークする
+requestSeekToWallTimeSeconds|(wallTimeSec, fallbackStreamTime, c)|ライブ（UTCシーク対応）用。内部で "requestUtcSeek" を発行する
+seekToStreamTime|(streamTime, allowSeekAhead, c, seekSource)|ストリーム時刻からオフセットを引いた位置へ本編をシーク
+seekToChapterWithAnimation|(chapterIndex)|0始まり。負数や範囲外は無視
+seekToTimeWithAnimation|(timeMs, label)|プレーヤーのUIがあるときだけ動作。ミリ秒で受け取り、アニメ表示とシーク（seekSource=3）を行う。前進か後退かは現在位置との比較で決まる
+renderChapterSeekingAnimation|(direction, title, c)|チャプター移動のアニメ表示だけを行う（実際のシークはしない）。プレーヤーのUIが無いと何もしない。実験フラグ unified_seek_disable_chapter_seek_legacy_ui が有効なら出さない
+loadVideoById|(videoId / {videoId,...}, startSeconds, suggestedQuality, playerType)|文字列なら {videoId, startSeconds, suggestedQuality} に変換。オブジェクト形式は許可キーだけ通す（endSeconds も可）
+cueVideoById|(videoId / {...}, startSeconds, suggestedQuality, playerType)|loadVideoById と同じ引数
+loadVideoByUrl|(mediaContentUrl, startSeconds, suggestedQuality, playerType)|文字列なら {mediaContentUrl, startSeconds, suggestedQuality} に変換し、URLのパスから動画IDを抜き出して loadVideoByPlayerVars に渡す。抜き出せないと videoId は null
+cueVideoByUrl|(mediaContentUrl, startSeconds, suggestedQuality, playerType)|loadVideoByUrl と同じ変換をして、cueVideoByPlayerVars に渡す
+preloadVideoById|(videoId / {...}, startSeconds, suggestedQuality, playerType)|埋め込み側フラグ allowPreloadVideoById が有効で、videoId が真のときだけ動作。内部で preloadVideoByPlayerVars(playerVars, playerType) を呼ぶ（保持秒は既定の 3600）
+loadVideoByPlayerVars|(playerVars, b, playerType=1, d)|内部版は絞り込みなし。playerType は 1=本編 / 2=広告。広告は (vars, false, 2) で呼ばれる。サーバー挿入広告(SSDAI)の本編では広告側への読込が拒否され false を返す
+cueVideoByPlayerVars|(playerVars, playerType=1)|playlist / list / api キーがあるとプレイリスト扱い。広告のリセットは ({videoId:"empty_video"}, 2)
+preloadVideoByPlayerVars|(playerVars, playerType=1, cacheSeconds, d, e="")|先読みした動画データをキャッシュに置く。保持秒が偽（NaN を含む）なら 3600。同じキー（playerType、動画ID、e、autonav、autoplay、is_inline_playback_no_ad）で再度呼ぶと既存のキャッシュを返す。d は動画IDから作り直されて使われない
+queueNextVideo|(playerVars, playerType=1, c=NaN, d="", e="")|次の動画の先読み候補に登録する。登録できなければ preloadVideoByPlayerVars と同じ先読みにする
+loadPlaylist|(list, index, startSeconds, suggestedQuality)|list は ID・配列・オブジェクト
+cuePlaylist|(list, index, startSeconds, suggestedQuality)|
+nextVideo|(a, b)|内部版。リスト設定やモードで動作が分かれる: 外部プレイリストモードなら "onPlaylistNext" イベントを出すだけ、リモート再生中はリモート側へ転送、プレイリストが無ければ何もしない。通常はリスト内で次の動画を読み込む。末尾でループ無し・a 偽のときは index が進まない
+previousVideo|(a)|内部版。nextVideo と同じ分岐（イベント名は "onPlaylistPrevious"）。a が偽で先頭・ループ無しなら index は動かない
+playVideoAt|(index)|
+setShuffle|(boolean)|プレイリストが無いと何もしない
+setLoop|(boolean)|プレイリストの loop 値を設定
+setVolume|(volume, b=true)|整数化して 0〜100 に丸める。b が真なら音量とミュート状態を保存する
+mute|(a=true)|
+unMute|(a=true)|
+addCueRange|(a, b, c, d, e)|公式ドキュメントでは id, start, end 相当
+addUtcCueRange|(id, startUtc, endUtc, namespace, queueIfUnavailable=true)|UTC時刻（秒）を現在の再生位置に換算して、本編に時間範囲を登録する。色や種別は指定できず、マーカーは表示されない。基準時刻が取れないと false（ライブなら後で登録するために保持）
+removeCueRange|(id)|
+getVideoData|(options={})|内部の動画データオブジェクトそのものを返す
+getCurrentTime|(playerType=1, Eh=true, cpn)|数値の代わりに {playerType, Eh, cpn} も可。リモート再生中はリモート側の値。クラスのメソッドは、appState が 2 で状態が cued（5）のとき startSeconds を返す（一般公開版はこの分岐を通らない）
+getCurrentTimeForUx|(options={})|クラスの getCurrentTime に options をそのまま渡す
+getDurationForUx|(options={})|クラスの getDuration に options をそのまま渡す
+getCpn|(options={})|指定したプレーヤーの再生セッションIDを返す
+getVideoId|(options={})|指定したプレーヤーの動画IDを返す
+getPlayerState|(playerType)|
+isAtLiveHead|(playerType, force=true)|クラス版。第1引数は位置（秒）ではなく playerType（省略で現在のプレーヤー）。ライブの最新付近かを返し、ライブでなければ false。force が偽のときは内部の状態が真のときだけ判定する
+getPlaybackQuality|(playerType)|現在の画質キー。動画データが無いと "unknown"。"auto" のときは実際の映像サイズから推定したキーを返す。外部版は引数なし
+getAvailableQualityLevels|(playerType)|選べる画質キーの配列。"auto" は末尾へ移す。外部版は引数なし
+setPlaybackQualityRange|(min, max=min, c, playerType)|画質キーを縦の解像度に変換して、手動指定の範囲として設定する。未知のキーは 0（auto）扱い。フォーマット一覧があるときは localStorage の "yt-player-quality" に360日保存。登録版は playerType=1 固定
+setPlaybackRate|(rate, b)|選べる速度の範囲に丸めて 0.05 刻みにする。b が真なら sessionStorage の "yt-player-playback-rate" に保存する
+setLoopRange|(range / null)|null で解除
+setLoopVideo|(boolean)|
+setSphericalProperties|(properties)|{yaw, pitch, roll, fov}
+getStoryboardFrame|(time, level)|{column, columns, height, row, rows, url, width}。データ無しや範囲外は null
+getStoryboardFrameIndex|(time, level)|フレーム番号。データ無しや level 不正は -1。time からタイムスタンプのオフセット（jc()）を引いて計算する。getStreamTimeOffset() とは別の値
+getStoryboardLevel|(level)|{index, intervalMs, maxFrameIndex, minFrameIndex}。範囲外は null
+setAudioTrack|(track, atTime, playerType)|atTime が数値ならその位置（秒）から切り替え、数値でなければ（NaN・省略）すぐ切り替える。切り替え後に音声機能の状態を再計算する。登録版は playerType=1 固定
+toggleSubtitles|(a)|字幕モジュールのメソッドへそのまま渡す。モジュールが無ければ何もしない。渡し先がこの base.js に無く、意味は未確定
+toggleSubtitlesOn|(a)|字幕モジュールのメソッドへそのまま渡す。モジュールが無ければ何もしない。渡し先がこの base.js に無く、意味は未確定
+updateSubtitlesUserSettings|(settings, b=true)|
+setDrcUserPreference|(pref)|1 で音量の均一化（DRC）を使い、それ以外は使わない。localStorage の "yt-player-drc-pref" に1年保存。値が変わると音声フォーマットを選び直す
+setVoiceBoostUserPreference|(pref)|2 で音声強調（ボイスブースト）を使う。localStorage の "yt-player-voice-boost" に10年保存。値が変わると音声フォーマットを選び直す。機能が無効な構成では何もしない
+setUserAudioQualitySetting|(setting)|localStorage の "yt-player-audio-quality-setting" に保存（期限は約99年）。既定は 2。1 のときだけ高音質トラックを外す処理が入る。高音質トラックのある動画では選び直す。機能が無効な構成では何もしない
+setFauxFullscreen|(boolean)|埋め込み側フラグ allowSetFauxFullscreen が必要
+setAppFullscreen|(boolean)|
+setSize|()|引数は使われない。単に再計算（resize）するだけ
+setInternalSize|(width, height)|
+setCenterCrop|(boolean)|フラグ確認なしで中央トリミングを設定する。allowSetCenterCrop を確認する定義は、後のクラスの定義で上書きされている
+setGlobalCrop|(crop)|"fullwidth"（幅いっぱい）、"fullheight"（高さいっぱい）、または「幅:高さ」の比率文字列
+setSizeStyle|(showSizeButton, isTheater)|サイズ切り替えボタンの表示と、シアターモードの状態を設定し、"sizestylechange" を発行して大きさを再計算する
+setMinimized|(boolean)|
+setInline|(inline)|
+setInlinePreview|(inline)|内部では setInline と同じ表示状態を設定する
+setSqueezeback|(squeezeback)|
+setBlackout|(boolean)|現在値と違うときだけ反映する
+setOverlayVisibility|(visible)|"overlayvisibilitychange" イベントを発行する
+setScreenLayer|(layer)|値を保持する。画面の計測（CSN）のレイヤー番号
+getVideoContentRect|(croppedOnly)|{left, top, width, height}
+getPlayerSize|()|{width, height}
+getSize|()|{width, height}
+getVideoUrl|(noTime, shortLink, timeContinue, mainDuringAd)|クラス版。一般公開版と登録版は引数なしで、制限モードでは ""、ライブ以外は現在位置（秒・切り捨て）を t= で付ける。URL の形は /watch?v=ID が基本。区間ループに postId があると、クラス版は /clip/ID の形にする
+getVideoEmbedCode|()|引数なし。<iframe> の文字列を返す（src は https://ホスト/embed/動画ID と、プレイリスト中なら ?list=）。幅と高さは現在のプレーヤーサイズ、title は非公開動画だと既定の "YouTube video player"。制限モードでは ""
+createClientVe|(a, b, c, d=false)|
+createServerVe|(element, owner, trackEveryChange=false)|計測が有効なときだけ、要素を登録する。owner が破棄されると登録も解除される
+destroyVe|(element)|計測が有効なときだけ、要素の登録を解除する
+hasVe|(element)|登録済みかを返す。計測が無効なら false
+logClick|(element, data)|計測が有効なときにクリックを記録し、"veClickLogged" を発行する
+logVisibility|(element, visible, data)|計測が有効なときに、要素の表示・非表示を記録する
+setTrackingParams|(element, trackingParams)|計測が有効なときだけ、要素にパラメータを設定する
+setAutonav|(boolean, b=false)|true→状態2、false→状態1 で setAutonavState を呼ぶ
+setAutonavState|(state, b=false)|1=オフ、2=オン
+sendVideoStatsEngageEvent|(type, callback, playerType)|クラス版。有効な種別なら統計を送る
+logImaAdEvent|(eventType, breakType)|埋め込み側の IMA 収益化設定が有効なときだけ記録する
+onAdUxClicked|(componentType, layoutId)|"aduxclicked" イベントを発行する
+logApiCall|(methodName, origin, errorCode)|対象セッションで、メソッドごとに初回だけ送る
+addEventListener|(event, listener)|
+removeEventListener|(event, listener)|外部用と内部用で別の購読リストを持ち、それぞれ別メソッドで解除する。返り値は無い
+loadModule|(moduleName)|外部は "captions"、内部は "annotations_module" も扱う
+unloadModule|(moduleName)|一般公開版は "captions" だけ、内部版は "annotations_module" も扱う
+getOption|(module, option, c, playerType)|動画データが無いと {} を返す
+setOption|(module, option, value)|module 名で分岐（"ad", "kids" など）
+handleExternalCall|(methodName, args, origin)|一般公開と信頼済み専用の登録を区別して実行する。信頼済み専用だけのメソッドは、origin が一致しないと例外
+isExternalMethodAvailable|(methodName, origin)|一般公開のメソッドなら真。信頼済み専用は origin が許可リストに一致するときだけ真
+forceExperimentFlagsForTesting|({flagName: value})|
+updateVideoData|(data, replace)|replace が偽（省略）なら一部の項目だけ更新して "dataupdated" を発行。真なら動画データ全体を data で置き換える。data に cpn を入れると警告が記録される
+updateEnvironmentData|(data)|設定に環境情報を上書きする。受け付けるキーは下のキー表を参照。クライアント情報が起動後に変わると警告ログが出るが、値は反映される
+updatePlaylist|(playlist)|falsy なら無視。プレイリストIDが変わると新規扱い。動画一覧が空だと一覧は更新されない。完了後に "onPlaylistUpdate" を発行
+dispatchReduxAction|(action)|内部のデータストアへ送る
+highlightSettingsMenuItem|(itemId)|設定メニューを開いて強調状態にする。"menu_item_cinematic_lighting" のときは、その項目をアニメ付きで強調する
+openSettingsMenuItem|(itemId)|偽の値なら何もしない。真なら設定メニューを開く。"menu_item_video_quality_advanced" なら詳細画質、"menu_item_sleep_timer" ならスリープタイマーの項目を開く
+setAccountLinkState|(state)|
+updateAccountLinkingConfig|(linked)|
+setShortsAutoAdvancedEnabled|({enabled, enableTransitionAnimation})|設定値を保持するだけ。実際の自動送りは別の処理が参照する
+setUserEngagement|(value)|設定値が変わったときだけ反映
+refreshAllStaleEntities|(seconds=14400)|省略で4時間。Promise
+updateDownloadState|(a, b)|Promise
+pauseVideoDownload|(a)|
+resumeVideoDownload|(a)|Promise
+prefetchKeyPlay|(position, flag)|本編プレーヤーの先読み機能（有効なときだけ）に先読み要求を登録する。内部の種別は 2。無効なときは何も起きない
+prefetchJumpAhead|(position)|同じ先読み機能へ、ジャンプ先の先読みとして登録する。flag は偽、種別は 3
+getPlaylistSequenceForTime|(seconds)|{sequence, elapsed} を返す。分割配信の索引が無いと null
+setCreatorEndscreenVisibility|(visible)|
+setCommentsButton|(element)|同じ要素なら何もしない。別の要素なら前のボタンを外して差し替え、class "ytp-fullscreen-grid-action-button" を付けて全画面のグリッド操作欄の末尾へ追加する。該当のUIが無いと何もしない
+setDescriptionButton|(element)|同じ要素なら何もしない。別の要素なら前のボタンを外して差し替え、class "ytp-fullscreen-grid-action-button" を付けて全画面のグリッド操作欄の先頭へ追加する。該当のUIが無いと何もしない
+setFullscreenQuickActions|(element)|DOM要素を差し込む。偽の値なら外す
+setPlayerOverlayVideoDetailsRenderer|(element)|DOM要素を差し込む。偽の値なら外す
+addShoppingTimelyShelfOverlay|(element)|DOM要素
+setSleepTimerTimeLeft|(text)|スリープタイマー設定メニューのタイマー行の補足表示を書き換える
+setVideoTimeLeft|(text)|スリープタイマー設定メニュー「動画の最後」行の補足表示を書き換える。メニュー未生成なら無視。広告中はこの項目自体が無効
+setUpPositionSyncInterval|(a)|オフラインモジュールのメソッドへそのまま渡す。モジュールが無ければ何もしない。渡し先がこの base.js に無く、意味は未確定
+setMacroMarkers|(player, markersBar)|watch next 応答が無い動画にだけ、マーカーのデータを応答の形にして取り付け "dataupdated" を発行する
+changeMarkerVisibility|(visible, markerKeys, mode)|visible が真なら指定のマーカーを表示一覧へ追加し、偽なら外す（読込時から表示のものは外さない）。mode で追加を制限する。変化があれば "updatemarkervisibility" を発行
+isSameMarkerTypeVisible|(markerKey)|指定したキーのマーカーと同じ種類のものが表示中かを返す。動画データが無ければ false
+productsInVideoVisibilityUpdated|(visible)|"changeProductsInVideoVisibility" イベントを発行する
+updateCinematicSettings|(visible)|値を保持し、設定メニューの項目へ反映して "onCinematicSettingsVisibilityChange" を発行する。イベント名から、表示可否の真偽と思われる
+setSafetyMode|(boolean)|
+reportPlaybackIssue|(description="")|
+getDebugText|(verbose)|デバッグ情報の JSON 文字列を返す。一般公開版は引数なし
+mutedAutoplay|(options)|埋め込み側フラグ allowMutedAutoplayDurationMode（要素1つ以上の配列）などの条件を満たすときだけ動作。video_id、playmuted:true、start、muted_autoplay_duration_mode の playerVars で loadVideoByPlayerVars を呼び、"onMutedAutoplayStarts" を発行する。start は最初に呼んだ時点の startSeconds を保持して使う
+getPresentingPlayerType|()|1=本編、2=広告 など
+getPlayerResponse|(playerType)|クラス版。指定した playerType の動画データが持つプレーヤー応答のJSONを返す。登録版は引数なしで本編固定
+getWatchNextResponse|(playerType)|クラス版。指定した playerType の動画データが持つwatch next 応答のJSONを返す。登録版は引数なしで本編固定
+getHeartbeatResponse|(playerType)|クラス版。指定した playerType の動画データが持つハートビート応答のJSONを返す。登録版は引数なしで本編固定
+getPlayerStateObject|(playerType)|内部の状態オブジェクトをそのまま返す。isPlaying() などのメソッドと、状態ビットを調べる ta() を持つ
+getDuration|(playerType=1, Eh=true)|進捗バーの境界（UTC）があれば (終端 − 開始) / 1000 を返す。リモート再生中はリモート側の値
+getVideoLoadedFraction|(playerType)|0〜1
+getLocalTime|(seconds)|メディア時刻（秒）をローカル時刻へ変換。広告挿入配信のとき以外はそのまま返す
+getStatsForNerds|()|「詳細統計情報」用データ
+showVideoInfo|()|
+hideVideoInfo|()|
+isVideoInfoVisible|()|
+getTimelyActionTriggerSource|()|既定値は "TIMELY_ACTION_TRIGGER_SOURCE_UNKNOWN"
+insertTimelyActionUi|(element)|既存の子要素を消して DOM要素を差し込む
+getAudioQualitySettingState|()|状態値は 0=適用中、1=適用されない、2〜6=他の機能が優先されて使えない（2=音声トラック選択、3=ボイスブースト、4=5.1音声、5=DRC、6=高音質）。機能が無効な構成では 1
+getAudioTrackState|()|状態値は 0=適用中、1=適用されない、2〜6=他の機能が優先されて使えない（2=音声トラック選択、3=ボイスブースト、4=5.1音声、5=DRC、6=高音質）
+setCompositeParam|(state)|渡した値を保持し、"heartbeatRequest" のたびに playbackState.compositeVideoState としてハートビート要求へ付ける。複合動画でなくなると null に戻る
+setCreatorEndscreenHideButton|(hideButton)|
+queueOfflineAction|(action, b, c, d)|Promise。action は内部で1件の配列にして処理
+resetSleepTimerMenuSettings|()|スリープタイマーを「オフ」に戻す
+isLifaAdPlaying|()|広告再生中なら true
+isNotServable|(videoId)|現在の動画IDと一致し、かつエラー状態なら true
+enqueueVideoByPlayerVars|(playerVars, playerType, c=Infinity, d="")|playerType 省略時は現在の本編。c は切り替えの位置らしい（Infinity は現在の動画が終わってから、と読める）。d は動画データに付く文字列
+initiateUnifiedSeek|({iconLeft / iconRight, hideSeekUiTimeout, seekId, ariaLabel})|ダブルタップシークのUI表示。時間はミリ秒
+haltUnifiedSeek|(seekId)|initiateUnifiedSeek に渡した seekId
+handleGlobalKeyDown|(keyCode, shiftKey, ctrlKey, altKey, metaKey, key, code, repeat)|keyCode は P=80、N=78、J=74 など。チャプター移動の修飾キーは Mac では altKey、それ以外は ctrlKey
+handleGlobalKeyUp|(keyCode, shiftKey, ctrlKey, altKey, metaKey, key, code)|キーを離した操作を渡し、"keyboardserviceglobalkeyup" を発行する。チャプター移動の修飾キーは Mac では altKey、それ以外は ctrlKey
+getVisibilityState|()|
+getWebPlayerContextConfig|()|
+getEmbeddedPlayerResponse|()|現在の動画データが持つ埋め込みプレーヤー応答（embedded_player_response）を返す
+getStoryboardFormat|()|ストーリーボードの仕様文字列。再生応答の storyboards（通常は playerStoryboardSpecRenderer、ライブは playerLiveStoryboardSpecRenderer）の spec、無ければ playerVars の storyboard_spec / live_storyboard_spec。情報が無ければ null
+getProgressState|(playerType)|再生位置・長さ・シーク範囲などをまとめたオブジェクト。リモート再生中はリモート側の値
+getStreamTimeOffset|()|
+getMediaReferenceTime|()|外部では本編（playerType 1）固定
+getVideoStats|()|内部の統計取得を呼ぶだけ
+getVideoBytesLoaded|()|バイト数ではなく割合（getVideoLoadedFraction と同じ）
+getVideoBytesTotal|()|常に 1
+getVideoStartBytes|()|常に 0
+getPlayerMode|()|
+getPlaybackRate|()|
+syncVolume|()|保存済みの音量・ミュート状態を反映
+addEmbedsConversionTrackingParams|(params)|渡したオブジェクトに計測パラメータが書き込まれる
+canPlayType|(mimeType)|video 要素の canPlayType の結果を真偽で返す
+isGaplessTransitionReady|(videoId)|指定動画の切替準備ができているか。省略時は全体の準備状況
+stopVideo|(playerType)|指定したプレーヤーの停止処理を直接呼ぶ
+getOptions|(module)|省略すると使えるモジュール名の配列、指定するとそのモジュールの設定名を返す
+getCurrentPlaylistSequence|()|現在位置で getPlaylistSequenceForTime を呼ぶ
+getVolume|()|0〜100
+hasDrcAudioTrack|()|
+setPlaybackQuality|(suggestedQuality, c)|クラス版は setPlaybackQualityRange(q, q, c) と同じ（下限と上限を同じにして固定）。一般公開版と登録版は中身が空で何も起きない
+toggleFullscreen|()|引数なし
+playVideo|(playerType, reason)|広告中などは条件付きで動作
+getPlaylist|()|プレイリストの内部オブジェクトそのものを返す
+pauseVideo|(a)|外部・内部で同じメソッド。a は内部のプレーヤーへそのまま渡される（意味は未確定）。広告再生中は、一時停止できる広告でない限り無視される
+getPlaybackQualityLabel|(playerType)|現在の画質の表示名。無ければ ""
+getAdState|()|広告の状態
+clearQueue|()|API は引数なし。内部本体は (a=false, b=false) の内部フラグを持つ。保留中のキュー待ちは "Queue cleared" で拒否される
+getAudioTrack|(playerType)|現在の音声トラックを返す。選択中のトラックが無ければ既定のトラック。外部版は引数なし（本編）
+isSubtitlesOn|()|字幕モジュールの状態を返す。モジュールが無ければ false
+getDrcUserPreference|()|現在の設定値。保存値が無ければ 1
+getVoiceBoostUserPreference|()|現在の設定値。未設定なら 0（機能が無効な構成でも 0）
+getVoiceBoostState|()|状態値は 0=適用中、1=適用されない、2〜6=他の機能が優先されて使えない（2=音声トラック選択、3=ボイスブースト、4=5.1音声、5=DRC、6=高音質）。ボイスブースト自身の状態に 3 は出ない
+getUserAudioQualitySetting|()|現在の設定値。保存値が無ければ 2
+getAvailableQualityLabels|()|本編プレーヤーの各画質の表示名の配列。引数なし
+getNumberOfStoryboardLevels|()|段階の数。データ無しは 0
+addOrUpdateOnlinePlaybackPosition|(videoId, positionSeconds, timestampMs)|ブラウザ内のDB（videoPlaybackPositionEntity）に保存する。位置は秒に切り捨て。視聴履歴が一時停止中（WATCH_HISTORY_PAUSED）なら何もしない。Promise
+getOnlinePlaybackPosition|(videoId, params)|保存した再生位置（秒）を返す Promise。更新から24時間以上たった記録や、残り120秒以内の位置は返さない。params はエンコードされた文字列で、特定の項目を含むと undefined になる
+deleteOnlinePlaybackPosition|(videoId)|保存した再生位置を削除する。Promise
+isEmbedsShortsMode|()|現在の動画データ、プレーヤーサイズ、プレイリストの有無から真偽を返す
+getReelItemWatchResponse|()|本編の動画データが持つ応答。無ければ null
+getResolveUrlResponse|()|本編の動画データが持つ応答。無ければ null
+setInjectedControls|(controls)|各要素は {id, element, legacyElementSelector}。対応する標準要素を隠して element を差し込む。前回の差し込みは外す。標準コントロールの初期化前なら、初期化後に反映する
+setCompositeVideoOverlayRendererComponent|(element)|実験フラグ web_watch_enable_multiview_manager が有効な構成でだけ登録される。前の要素を外して差し込む。偽の値なら外すだけ
+setDocumentPictureInPicture|(boolean)|ドキュメントPiPが使える構成でだけ登録される。表示状態を更新し、ミニプレーヤーのモジュールを必要に応じて読込・解除して "documentpictureinpicturechange" を発行する
+musicDisableUi|()|プレーヤーの要素に class "ytp-player-in-bar-disable-ui" を付ける
+musicEnableUi|()|class "ytp-player-in-bar-disable-ui" を外す
+setFullscreenGrid|(element)|実験フラグ web_player_use_external_grid_component が有効な構成でだけ登録される。前の要素と差し替えて全画面のグリッドへ追加する
+setFreePreviewWatchedDuration|(seconds)|値を保持し、ハートビート要求の unpluggedParams に付ける（利用状況の配列が空のとき）
+setFreePreviewUsageDetails|(details)|配列を保持し、空でなければハートビート要求の unpluggedParams に付ける`.split('\n').map(l=>{const [n,s,t]=l.split('|');return [n,[s,t||'']]}));
+// 引数の意味・単位・範囲・省略時。形式: メソッド名|引数~意味(単位)~範囲~省略時|...（base.js の処理から確認。公式ドキュメント由来の値は(公式)と表記）
+const A=Object.fromEntries(`playVideo|playerType~再生するプレーヤー（クラス版のみ）。省略時に広告を表示中なら、広告側の再生処理を優先することがある~1=本編 / 2=広告~省略可（再生中のプレーヤー）|reason~再生の理由を表すと見られるコード（クラス版のみ。名前は推測）~数値~省略可
+createServerVe|element~登録する要素。以後の記録や解除はこの値で指定する~要素オブジェクト~必須|owner~持ち主の部品。破棄されると登録も解除される~addOnDisposeCallback を持つオブジェクト~必須|trackEveryChange~表示と非表示を毎回記録するか。偽の場合は最初の表示だけを記録する~true / false~省略可・false
+destroyVe|element~登録を解除する要素~登録時と同じ要素~必須
+hasVe|element~登録済みかを調べる要素~登録時と同じ要素~必須
+logClick|element~クリックされた要素。計測情報（setTrackingParams などで付く）が無いと記録は送られない~登録時と同じ要素~必須|data~クリックの記録に添えるデータ~オブジェクト~省略可
+logVisibility|element~対象の要素~登録時と同じ要素~必須|visible~表示されたか、隠れたか~true / false~必須（省略すると偽扱い）|data~記録に添えるデータ。毎回記録する登録（trackEveryChange が真）では使われない~オブジェクト~省略可
+setUserEngagement|value~ユーザーが操作中かを表すと見られる値（名前からの推測）。前の値と違うときは本編の形式選択を見直す。保持した値を読む箇所はこの base.js で確認できない（未確認）~真偽と推測（初期値 false）~必須
+addShoppingTimelyShelfOverlay|element~追加する要素。data-overlay-order を 9 にし、クラス ytp-timely-shelf-overlay を付けてオーバーレイ領域に入れる~DOM 要素~必須
+setAccountLinkState|state~現在の動画データに保持するアカウント連携の状態。再生状況の送信データに含められる。具体的な値は未確認~文字列と推測~必須（空の場合は "-" として送られる）
+updateAccountLinkingConfig|linked~アカウントが連携済みか。現在の動画に連携設定が無ければ値は保存されず、"videodatachange" の発行だけ行う~true / false~必須
+getCpn|playerType~対象のプレーヤー（登録版）。数値の代わりに {playerType, cpn} のオブジェクトも渡せる~1=本編 / 2=広告~省略可・1（本編）|options~対象の指定（クラス版）。オブジェクトで渡す。数値は playerType として扱われない~{playerType, cpn}~省略可・{}（再生中のプレーヤー）
+isExternalMethodAvailable|methodName~調べるメソッド名~文字列~必須|origin~呼び出し元のオリジン。信頼済み専用のメソッドは、これが許可リストに一致する場合だけ真になる~"https://..." 形式の文字列~省略可（一般公開のメソッドだけ真）
+handleExternalCall|methodName~実行するメソッド名。一覧に無い名前は例外になる~文字列~必須|args~メソッドに渡す引数の一覧。"javascript:" を含む値があると警告を記録する（実行は止めない）~配列~必須|origin~呼び出し元のオリジン。許可リストに一致すれば信頼済み版を実行する。一致しない場合は一般公開版を実行し、それも無ければ例外~"https://..." 形式の文字列~省略可（一般公開版のみ）
+updateDownloadState|a~オフラインモジュールにそのまま渡す第1引数。意味は未確認（モジュール本体が base.js に含まれない）~未確認~未確認|b~同じく第2引数。意味は未確認~未確認~未確認
+pauseVideoDownload|a~オフラインモジュールにそのまま渡す引数。名前からは対象の指定と推測されるが未確認~未確認~未確認
+resumeVideoDownload|a~オフラインモジュールにそのまま渡す引数。名前からは対象の指定と推測されるが未確認~未確認~未確認
+handleGlobalKeyUp|keyCode~キーコード。この処理で直接反応するのは Tab (9)、スペース (32、実験フラグ有効時)、右矢印 (39) など~数値~必須|shiftKey~Shift が押されているか。通知イベントに載せる~true / false~省略可・false|ctrlKey~Ctrl が押されているか。Mac 以外では右矢印と組み合わせて次のチャプターへ移動。altKey と両方なら移動しない~true / false~省略可・false|altKey~Alt（Option）が押されているか。Mac では右矢印と組み合わせて次のチャプターへ移動~true / false~省略可・false|metaKey~Command / Windows キーが押されているか。真だとチャプター移動をしない~true / false~省略可・false|key~キーの文字。通知イベントに載せる~文字列~省略可|code~物理キーの名前。通知イベントに載せる~文字列~省略可
+setSizeStyle|showSizeButton~サイズ切り替え（シアターモード）ボタンを出すか。全画面中やリモート再生中は、真でも出ない~true / false~必須|isTheater~プレーヤーが広い表示（シアターモード）かどうか。ボタンの絵柄と表示状態の判定に反映される~true / false~必須
+getVideoContentRect|croppedOnly~切り抜き（クロップ）指定があるときの矩形の取り方。真なら切り抜き後の枠を返し、偽なら動画の縦横比に合わせて広げた矩形を返す（コードからの読み取り）~true / false~省略可（偽扱い）
+setInline|inline~インライン再生の状態にするか。偽にすると、インライン再生の自動切り替えの予約も消す~true / false~必須（省略すると偽扱い）
+setInlinePreview|inline~インライン再生の状態にするか。アプリ側では setInline と同じ処理~true / false~必須（省略すると偽扱い）
+setSqueezeback|squeezeback~スクイーズバック表示の状態にするか。表示状態の判定に反映される~true / false~必須（省略すると偽扱い）
+setMacroMarkers|player~対象のプレーヤー。登録版では指定せず、プレーヤー自身に固定される~プレーヤーオブジェクト~クラス版のみ必須|markersBar~進捗バーのマーカーのデータ。multiMarkersPlayerBarRenderer の中身にあたる。watch next 応答がすでにある動画では何も起きない~オブジェクト~必須
+changeMarkerVisibility|visible~真なら表示一覧に追加し、偽なら外す~true / false~必須|markerKeys~対象のマーカーを識別するキーの一覧。読込時から表示のキーは外せない~文字列の配列~必須|mode~追加するときの制限。..._NOT_OVERWRITE_SAME_TYPE は同じ種類が表示中なら追加しない。..._NOT_OVERWRITE_ANY_TYPE は何も表示していないときだけ追加する（先頭は CHANGE_MARKERS_VISIBILITY_RESTRICTION_MODE）~文字列~省略可（制限なし）
+isSameMarkerTypeVisible|markerKey~マーカーを識別するキー。このキーのマーカーと同じ種類のものが表示中かを調べる~文字列~必須
+insertTimelyActionUi|element~差し込む要素。クラス ytp-timely-actions-overlay を付けて追加し、それまでの中身は消す~DOM 要素~必須
+setCreatorEndscreenVisibility|visible~終了画面を表示するか。終了画面のモジュールが無ければ何も起きない~true / false~必須
+setCreatorEndscreenHideButton|hideButton~終了画面を隠すためのボタン要素。保持しておき、終了画面のモジュールがあれば（後で作られた場合も）渡す~DOM 要素~必須
+getCurrentTimeForUx|options~対象や換算方法の指定。数値を渡すと playerType として扱う~下の3キーを持つオブジェクト / 数値~省略可・{}|options.playerType~対象のプレーヤー。getCurrentTime の登録版と違い、省略しても本編には固定されない~1=本編 / 2=広告~省略可（再生中のプレーヤー）|options.Eh~つなぎ込み再生向けの時間換算をするか（換算の中身は推測）~true / false~省略可・true|options.cpn~再生セッションIDで対象の再生を選ぶ。指定すると playerType より優先~文字列~省略可
+getDurationForUx|options~対象や換算方法の指定。数値を渡すと playerType として扱う。cpn は渡しても使われない~下の2キーを持つオブジェクト / 数値~省略可・{}|options.playerType~対象のプレーヤー。サーバー挿入広告の動画で 2 を指定すると、再生中のプレーヤーを対象にする~1=本編 / 2=広告~省略可（再生中のプレーヤー）|options.Eh~つなぎ込み再生向けの時間換算をするか（換算の中身は推測）。動画に表示範囲（プログレスバーの開始・終了時刻）があるときは、サーバー挿入広告の指定を除き、この値に関係なく範囲の長さを返す~true / false~省略可・true
+getProgressState|playerType~対象のプレーヤー。現在位置・長さ・シーク範囲などに反映される。loaded は常に再生中のプレーヤーの値で、clipStart・clipEnd は現在の動画の値、allowSeeking もこの指定の影響を受けない。リモート再生中は指定そのものが無視される~1=本編 / 2=広告~省略可（再生中のプレーヤー）
+getPlayerStateObject|playerType~対象のプレーヤー。一時的な別プレーヤーが設定されている間は、指定に関係なくその状態を返す~1=本編 / 2=広告~省略可（再生中のプレーヤー）
+addUtcCueRange|id~範囲の識別子。removeCueRange に同じ値を渡すと、登録済みでも保留中でも削除できる~文字列~必須|startUtc~開始時刻。現在の再生位置が持つUTC時刻との差から、再生位置に換算する~UNIX時刻（秒、実数）~必須|endUtc~終了時刻。開始時刻と同じ方法で換算する~UNIX時刻（秒、実数）~必須|namespace~範囲をまとめるグループ名。内部では "embargo" や "compositeembargo" などを指定している~文字列~省略可・"appapi"|queueIfUnavailable~基準のUTC時刻が取れないとき、ライブなら保留してメタデータ読み込み時に登録し直すか。登録し直すとき namespace は引き継がれず "appapi" になる。動画が切り替わると保留は消える~true / false~省略可・true
+seekTo|seconds~移動先の位置（秒、小数可）~0〜動画長~必須|allowSeekAhead~false なら未バッファ位置へのサーバー要求をしない~true / false~省略可・true（false 以外は真扱い）
+seekBy|seconds~現在位置からの相対秒（負で巻き戻し）~実数~必須
+seekToStreamTime|streamTime~ストリーム上の時刻（秒）~実数~必須|allowSeekAhead~seekTo と同じ~true / false~省略可・true
+loadVideoById|videoId~動画ID（11文字）または {videoId, startSeconds, suggestedQuality} のオブジェクト~文字列~必須（空だと false を返し何もしない）|startSeconds~開始位置（秒）~0以上~省略可・先頭から|suggestedQuality~希望画質~small / medium / large / hd720 / hd1080 / highres / default（公式。現在は無視されることが多い）~省略可
+cueVideoById|videoId~loadVideoById と同じ~文字列~必須|startSeconds~開始位置（秒）~0以上~省略可|suggestedQuality~希望画質~同上~省略可
+loadVideoByUrl|mediaContentUrl~動画のURL、または {mediaContentUrl, startSeconds, suggestedQuality} のオブジェクト~パスに /v/ID、/e/ID、/embed/ID のどれかを含むURL（ID は # と ? の手前まで）~必須|startSeconds~開始位置~秒（0以上）~省略可|suggestedQuality~希望画質~画質キー~省略可|playerType~読み込み先のプレーヤー~1=本編 / 2=広告（外部は 1 固定）~省略可
+loadPlaylist|list~文字列は16文字のときだけプレイリストID扱い（"PL" を付ける）。それ以外の文字列は動画ID（カンマ区切り可）扱い。プレイリストIDはオブジェクトの list でも指定できる~文字列 / 動画IDの配列 / {list, listType, index, startSeconds,...}~必須|index~最初に再生する番号（0始まり）~0以上~省略可・0|startSeconds~開始位置（秒）~0以上~省略可|suggestedQuality~希望画質~同上~省略可
+cuePlaylist|list~loadPlaylist と同じ~同上~必須|index~開始番号（0始まり）~0以上~省略可・0|startSeconds~秒~0以上~省略可
+playVideoAt|index~再生する番号（0始まり）~0〜件数-1~必須
+setShuffle|shuffle~シャッフルするか~true / false~必須
+setLoop|loop~プレイリストをループするか~true / false~必須
+setLoopVideo|loop~1本をループするか~true / false~必須
+setLoopRange|range~区間ループ {startTimeMs, endTimeMs, postId, type}~startTimeMs・endTimeMs はミリ秒~必須（null で解除）
+setVolume|volume~音量~0〜100（小数は切り捨て、範囲外は丸め）~必須|persist~設定をブラウザに保存するか~true / false~省略可・true
+mute|persist~ミュート状態を保存するか~true / false~省略可・true
+unMute|persist~ミュート解除状態を保存するか~true / false~省略可・true
+setPlaybackRate|rate~再生速度の倍率~getAvailablePlaybackRates() の最小〜最大に丸め、0.05刻み。NaN は無視~必須|save~sessionStorage に保存するか~true / false~省略可（偽として扱う）
+setPlaybackQualityRange|min~下限の画質キー~同上。縦の解像度は 144 / 240 / 360 / 480 / 720 / 1080 / 1440 / 2160 / 2880 / 4320、auto は 0~必須|max~上限の画質キー~同上~省略可・min と同じ|c~内部用~未確定~省略可|playerType~対象のプレーヤー~1=本編 / 2=広告（登録版は 1 固定）~省略可
+addCueRange|id~マーカーの識別子~文字列~必須|start~開始位置（秒、内部で×1000してms化）~実数~必須|end~終了位置（秒）~実数~必須|color~マーカーの色~NaN だと非表示~省略可|style~種別~"chapter" / "ad" / 省略で時間マーカー~省略可
+removeCueRange|id~addCueRange で付けた識別子~文字列~必須
+setSphericalProperties|properties~360°動画の視点~yaw 0〜360 / pitch -90〜90 / roll -180〜180 / fov 30〜120（度。公式）~必須
+getStoryboardFrame|time~サムネを取る位置~秒（と思われる）~必須|level~段階番号~0〜getNumberOfStoryboardLevels()-1~必須
+getStoryboardLevel|level~段階番号~同上~必須
+setInternalSize|width~幅（px）~0以上~必須|height~高さ（px）~0以上~必須
+setAutonavState|state~自動再生の状態~1=オフ / 2=オン~必須|b~内部フラグ~true / false~省略可・false
+setAutonav|enabled~自動再生を有効にするか~true / false~必須|b~内部フラグ~true / false~省略可・false
+updateSubtitlesUserSettings|settings~字幕の見た目（文字サイズ・色など）~オブジェクト~必須|b~反映・保存フラグ（推測）~true / false~省略可・true
+refreshAllStaleEntities|seconds~期限切れとみなす経過時間（秒）~0以上~省略可・14400（4時間）
+setFauxFullscreen|enabled~擬似全画面~true / false~必須
+setAppFullscreen|enabled~アプリ側の全画面~true / false~必須
+setCenterCrop|enabled~中央トリミング~true / false~必須
+setMinimized|minimized~ミニ表示~true / false~必須
+addEventListener|event~イベント名~onReady / onStateChange / onPlaybackRateChange / onVolumeChange など~必須|listener~コールバック関数~function~必須
+setOption|module~対象モジュール名~外部は "captions"。内部は "ad"・"kids" なども~必須|option~設定名~文字列~必須（空だと null を返す）|value~設定値~任意~省略可
+loadModule|moduleName~読み込むモジュール名~外部は "captions"。内部は "annotations_module" も~必須
+forceExperimentFlagsForTesting|flags~実験フラグと値のペア~{フラグ名: 値}~必須
+createClientVe|a, b, c~VE（UI計測要素）の種類・パラメータ~内部用~必須|d~内部フラグ~true / false~省略可・false
+setSafetyMode|enabled~制限付きモード~true / false~必須
+reportPlaybackIssue|description~問題の説明文~文字列~省略可・""
+getOption|module~モジュール名~同上~必須|option~設定名~文字列~必須|c~設定値の追加引数~内部用~省略可
+initiateUnifiedSeek|options~表示内容~{iconLeft: "FAST_REWIND" か iconRight: "SPEED_RUN", hideSeekUiTimeout（ms）, seekId, ariaLabel}~必須
+haltUnifiedSeek|seekId~initiateUnifiedSeek に渡した ID~文字列~必須
+isNotServable|videoId~確認する動画ID~文字列~必須
+queueOfflineAction|action~オフライン操作1件~内部形式~必須|b, c, d~内部用~-~省略可
+addEmbedsConversionTrackingParams|params~計測パラメータの書き込み先~空のオブジェクト~必須
+seekToChapterWithAnimation|chapterIndex~チャプター番号~0〜チャプター数-1（範囲外は無視）~必須
+setGlobalCrop|crop~クロップの指定~"fullwidth" / "fullheight" / 幅:高さ の比率~必須
+getLocalTime|seconds~メディア時刻（秒）~実数~必須
+isGaplessTransitionReady|videoId~確認する動画ID~文字列~省略可
+handleGlobalKeyDown|keyCode~キーコード（P=80, N=78, J=74, L=76, K=75 など）~数値~必須|shiftKey~Shift が押されているか。P / N の前後の動画への移動や、, と . の速度変更に必要~true / false~省略可・false|ctrlKey~Ctrl が押されているか。Mac 以外では、左右矢印と組み合わせてチャプター移動になる~true / false~省略可・false|altKey~Alt（Option）が押されているか。Mac では、左右矢印と組み合わせてチャプター移動になる~true / false~省略可・false|metaKey~Command / Windows キーが押されているか。真だと、チャプター移動の組み合わせの左矢印では何もしない~true / false~省略可・false|key~キーの文字。隠しコマンドの文字列の判定にも使う~文字列~省略可（keyCode から作る）|code~物理キーの名前。キー操作の通知イベントにそのまま載せる~文字列~省略可|repeat~押しっぱなしによる繰り返しか。偽だと内部の抑止状態を解除する~true / false~省略可（偽扱い）
+loadVideoByPlayerVars|playerVars~動画の読込設定オブジェクト~信頼済み版は許可キーのみ（下記）。内部版は絞り込みなし~必須|b~本体側の第3引数（意味は未確定）~-~省略可|playerType~読み込み先のプレーヤー~1=本編 / 2=広告~省略可・1|d~内部用~-~省略可
+cueVideoByPlayerVars|playerVars~動画の読込設定~loadVideoByPlayerVars と同じ許可キー~必須（playlist/list/api キーで一覧扱い）|playerType~対象プレーヤー~1=本編 / 2=広告~省略可・1
+preloadVideoByPlayerVars|playerVars~先読みする動画の設定~信頼済み版は許可キーのみ~必須|playerType~対象のプレーヤー~1=本編 / 2=広告~省略可・1|cacheSeconds~先読みの結果をキャッシュに置く時間~秒。偽（NaN を含む）なら 3600（1時間）。広告では 300（5分）が渡される~省略可・NaN|d~使われない値~動画IDから作り直されるため無効~省略可|e~先読みの識別用文字列。キャッシュのキーと動画データに入る~文字列。信頼済み版と登録版からは渡せない~省略可・""
+renderChapterSeekingAnimation|direction~移動方向~1=前進 / -1=後退 / 0=区間ループの再開時~必須|title~チャプター名（表示文字列）~文字列~必須|c~追加引数~未確定~省略可
+requestSeekToWallTimeSeconds|wallTimeSec~移動先のUTC時刻（秒と思われる）~ライブ（UTCシーク対応）のみ有効~必須|fallbackStreamTime~UTCシークが失敗したときに使う位置（秒）~実数~省略可（無いと現在位置からの推定位置へ）|c~ローダー向けの追加引数~未確定~省略可
+setShortsAutoAdvancedEnabled|options~ショートの自動送りの設定~{enabled: 真偽, enableTransitionAnimation: 真偽}~必須
+setVideoTimeLeft|text~「動画の最後」行に出す文字列~自由な文字列（形式は呼び出し側が決める）~必須
+setSleepTimerTimeLeft|text~タイマー行に出す文字列~自由な文字列~必須
+nextVideo|a~末尾でも次へ進めるか（hasNext の判定に使用）~真偽として扱う（内部版のみ）~省略可・偽|b~自動遷移（autonav）の呼び出しか~true / false（内部版のみ）~省略可・偽。真だと "playlistautonextvideo" イベントを発行
+previousVideo|a~先頭でも前へ進めるか（hasPrevious の判定に使用）~真偽として扱う（内部版のみ）~省略可・偽
+stopVideo|a~停止後の後続処理を省くフラグ（登録版のみ）~true / false~省略可・false|playerType~停止するプレーヤー（クラス版のみ）~1=本編 / 2=広告~省略可（再生中のプレーヤー）
+pauseVideo|a~内部のプレーヤーへそのまま渡す~未確定~省略可
+removeEventListener|event~解除するイベント名~addEventListener に渡した文字列と同じもの~必須|listener~解除する関数~addEventListener に渡した関数（同じ参照）と思われる~必須
+getVideoData|playerType~対象のプレーヤー（登録版・信頼済み版）~1=本編 / 2=広告~省略可・1|options~対象と取得方法の指定（クラス版）。Eh を偽にすると、サーバー挿入広告向けの切り替えをしない~{playerType, cpn, Eh}~省略可・{}（再生中のプレーヤー）
+prefetchKeyPlay|position~先読みの位置（秒）~実数。偽のとき、ストリーム時刻のオフセットを足して ms にし、次のデータ要求の開始位置に使う~必須|flag~位置の使い方の切替（内部名 CM）~true / false。真のときは、位置×1000 を要求の位置項目へそのまま入れる~省略可（偽）
+prefetchJumpAhead|position~先読みの位置（秒）~prefetchKeyPlay と同じ~必須
+setCompositeParam|state~複合動画（マルチビュー）の状態~ハートビートに載せる値。形式は未確定~必須（動画が複合でなくなると自動で null）
+setUpPositionSyncInterval|a~オフラインモジュールへ渡す値（名前からは同期間隔）~未確定。単位・範囲は渡し先が無く不明~省略可否も未確定
+seekToLiveHead|allowSeekAhead~未バッファ位置へ要求するか~true / false~省略可|c~シーク内部の追加引数~未確定~省略可
+isAtLiveHead|playerType~対象のプレーヤー（クラス版の第1引数）~1=本編 / 2=広告~省略可（現在のプレーヤー）|force~内部状態に関係なく判定するか~true / false~省略可・true
+seekToTimeWithAnimation|timeMs~移動先の位置（ミリ秒）~実数~必須|label~アニメと読み上げに使う表示名~文字列~必須
+getCurrentTime|playerType~対象のプレーヤー~1=本編 / 2=広告~省略可・1|Eh~補正をかけるか（補正の中身は推測）~true / false~省略可・true|cpn~再生セッションID。サーバー挿入広告で対象を選ぶ~文字列~省略可
+getDuration|playerType~対象のプレーヤー~1=本編 / 2=広告~省略可・1|Eh~補正をかけるか（補正の中身は推測）~true / false~省略可・true
+enqueueVideoByPlayerVars|playerVars~キューに入れる動画の設定~loadVideoByPlayerVars と同形式~必須|playerType~対象のプレーヤー~1=本編 / 2=広告~省略可（現在の本編）|c~切り替えの位置（意味は読み取りのみ）~数値~省略可・Infinity|d~動画データに付ける文字列~文字列~省略可・""
+queueNextVideo|playerVars~先読みする動画の設定~同上~必須|playerType~対象のプレーヤー~1=本編 / 2=広告~省略可・1|cacheSeconds~先読み結果の保持時間（登録できず先読みに回ったときに使われる）~秒。偽なら 3600~省略可・NaN|d~使われない値（preloadVideoByPlayerVars と同じ）~文字列~省略可・""|e~先読みの識別用文字列~文字列~省略可・""
+updatePlaylist|playlist~プレイリスト情報~{list: ID, index: 現在位置（0始まり）, video: [{encrypted_id, ...}], title, description, views, likes, dislikes, author, loop, external_list}~必須（偽の値は無視）
+getPlaylistSequenceForTime|seconds~調べる位置（秒）~実数~必須（返り値の elapsed はミリ秒）
+cueVideoByUrl|mediaContentUrl~loadVideoByUrl と同じ~同上~必須|startSeconds~開始位置~秒（0以上）~省略可|suggestedQuality~希望画質~画質キー~省略可|playerType~対象のプレーヤー~1=本編 / 2=広告（外部は 1 固定）~省略可
+preloadVideoById|videoId~先読みする動画ID、またはオブジェクト（loadVideoById と同じ許可キー）~文字列 / オブジェクト~必須（偽だと何もしない）|startSeconds~開始位置~秒（0以上）~省略可|suggestedQuality~希望画質~画質キー~省略可|playerType~対象のプレーヤー~1=本編 / 2=広告（外部は 1 固定）~省略可
+mutedAutoplay|options~ミュートで読み込み直す設定~{videoId: 動画ID（省略で現在の動画）, durationMode: 継続時間モード（値は未確認）, embedConfig: 埋め込み設定}~省略可
+getAudioTrack|playerType~対象のプレーヤー~1=本編 / 2=広告（外部は引数なし）~省略可
+setAudioTrack|track~切り替える音声トラック~getAvailableAudioTracks() の要素（id を持つ）~必須|atTime~切り替えを適用する位置（秒）~数値ならその位置から。数値でなければすぐ切り替え~省略可|playerType~対象のプレーヤー~1=本編 / 2=広告（登録版は 1 固定）~省略可
+toggleSubtitles|a~字幕モジュールへ渡す値~未確定（渡し先がこの base.js に無い）~省略可否も未確定
+toggleSubtitlesOn|a~字幕モジュールへ渡す値~未確定（同上）~省略可否も未確定
+setDrcUserPreference|pref~DRC（音量の均一化）を使うか~1=使う / それ以外=使わない~必須（保存値が無ければ 1 が既定）
+setVoiceBoostUserPreference|pref~ボイスブースト（音声強調）を使うか~2=使う / それ以外=使わない~必須（既定は未設定）
+setUserAudioQualitySetting|setting~音声品質の設定~確認できた値は 1 と 2。2 が既定~必須
+setPlaybackQuality|suggestedQuality~固定する画質~画質キー: auto / tiny / light / small / medium / large / hd720 / hd1080 / hd1440 / hd2160 / hd2880 / highres（未知のキーは auto 扱い）~必須（外部版は何も起きない）|c~内部用（setPlaybackQualityRange の第3引数）~未確定~省略可
+getPlaybackQuality|playerType~対象のプレーヤー~1=本編 / 2=広告（外部は引数なし）~省略可
+getAvailableQualityLevels|playerType~対象のプレーヤー~1=本編 / 2=広告（外部は引数なし）~省略可
+getPlaybackQualityLabel|playerType~対象のプレーヤー~1=本編 / 2=広告~省略可
+updateCinematicSettings|visible~シネマティック設定の表示可否（イベント名から）~真偽と思われる（推測）~必須
+getStoryboardFrameIndex|time~位置（タイムスタンプのオフセットを引いて計算）~秒（と思われる）~必須|level~段階番号~0〜getNumberOfStoryboardLevels()-1~必須
+getVideoId|playerType~対象のプレーヤー（登録版）。数値の代わりに {playerType, cpn} のオブジェクトも渡せる~1=本編 / 2=広告~省略可・1（本編）|options~対象の指定（クラス版）。オブジェクトで渡す。数値は playerType として扱われない~{playerType, cpn}~省略可・{}（再生中のプレーヤー）
+getVideoUrl|noTime~現在位置を付けない~true / false。ライブは常に付かない~省略可・偽|shortLink~短縮URL（youtu.be）にする~true / false。プレイリストが "WL" のときは list を付けない~省略可・偽|timeContinue~時刻を t ではなく time_continue で付ける~true / false~省略可・偽|mainDuringAd~広告再生中でも本編のURLを返す~true / false~省略可・偽
+updateVideoData|data~更新する動画データ~オブジェクト。cpn は入れない~必須|replace~全体を置き換えるか~true / false~省略可・偽（一部の項目だけ更新）
+updateEnvironmentData|data~環境情報~キーは「updateEnvironmentData の data のキー」の表を参照~必須
+highlightSettingsMenuItem|itemId~強調するメニュー項目のID~確認できた値は "menu_item_cinematic_lighting"。ほかの値でも設定メニューは開く~必須
+openSettingsMenuItem|itemId~開くメニュー項目のID~確認できた値は "menu_item_video_quality_advanced" と "menu_item_sleep_timer"。偽の値は何もしない~必須
+setCommentsButton|element~全画面の操作欄に置くコメント用ボタン~DOM要素~必須
+setDescriptionButton|element~全画面の操作欄に置く概要欄用ボタン~DOM要素~必須
+addOrUpdateOnlinePlaybackPosition|videoId~動画ID~文字列~必須|positionSeconds~再生位置（秒）~実数（切り捨てて保存）~必須|timestampMs~更新時刻~ミリ秒~必須
+getOnlinePlaybackPosition|videoId~動画ID~文字列~必須|params~エンコードされたパラメータ文字列~内部形式~省略可
+deleteOnlinePlaybackPosition|videoId~動画ID~文字列~必須
+setInjectedControls|controls~差し込むコントロールの一覧~{id, element, legacyElementSelector} の配列~必須（偽の値なら解除）
+setFreePreviewWatchedDuration|seconds~無料プレビューの視聴時間（秒）~数値~必須
+setFreePreviewUsageDetails|details~無料プレビューの利用状況~配列（要素の形式は未確定）~必須
+setCompositeVideoOverlayRendererComponent|element~差し込むオーバーレイ要素~DOM要素~必須（偽の値は前の要素を外すだけ）
+setDocumentPictureInPicture|enabled~ドキュメントPiPの状態~true / false~必須
+setFullscreenGrid|element~全画面のグリッドに置く要素~DOM要素~必須
+getPlayerResponse|playerType~対象のプレーヤー~1=本編 / 2=広告~省略可（現在のプレーヤー）
+getWatchNextResponse|playerType~対象のプレーヤー~1=本編 / 2=広告~省略可（現在のプレーヤー）
+getHeartbeatResponse|playerType~対象のプレーヤー~1=本編 / 2=広告~省略可（現在のプレーヤー）
+setOverlayVisibility|visible~オーバーレイの表示状態~受け手に渡される値（名前からは真偽）~必須
+setScreenLayer|layer~画面計測のレイヤー番号~数値~必須
+setFullscreenQuickActions|element~差し込む要素~DOM要素~必須（偽の値は解除）
+setPlayerOverlayVideoDetailsRenderer|element~差し込む要素~DOM要素~必須（偽の値は解除）
+setBlackout|enabled~ブラックアウト状態~true / false~必須
+onAdUxClicked|componentType~クリックされた広告UIの種類~"skip-button" "ad-info-icon-button" などの文字列~必須|layoutId~広告レイアウトのID~文字列~省略されることがある
+logImaAdEvent|eventType~広告イベントの種類~値の一覧はこの base.js では未確認~必須|breakType~広告枠の種類~値の一覧はこの base.js では未確認~必須
+sendVideoStatsEngageEvent|type~エンゲージの種別~有効な種別の一覧にある数値~必須|callback~送信後に呼ぶ関数~関数~省略可|playerType~対象のプレーヤー~1=本編 / 2=広告~省略可（現在のプレーヤー）
+setTrackingParams|element~計測対象の要素~登録済みの Visual Element~必須|trackingParams~トラッキングパラメータ~文字列~省略可（何も付けない）
+logApiCall|methodName~呼ばれたメソッド名~文字列~必須|origin~呼び出し元のオリジン~文字列~省略可|errorCode~エラーのコード~内部の値~省略可
+productsInVideoVisibilityUpdated|visible~商品表示の状態~受け手に渡される値（名前からは真偽）~必須
+getDebugText|verbose~詳しい情報も含めるか~true / false~省略可・偽
+canPlayType|mimeType~調べる形式~例: video/webm; codecs="vp9"~必須
+dispatchReduxAction|action~ストアへ送るアクション~オブジェクト（種類ごとの形式は未確認）~必須
+getVideoLoadedFraction|playerType~対象のプレーヤー（一般公開版は引数なし）~1=本編 / 2=広告~省略可（現在のプレーヤー）
+getPlayerState|playerType~対象のプレーヤー（一般公開版は引数なし）。2 は広告側の状態で、構成によってはプレーヤー全体の状態になる。サーバー挿入広告で広告中でなければ -1。一時的な別プレーヤーが設定されている間は、指定に関係なくその状態を返す~2=広告 / それ以外はプレーヤー全体の状態~省略可（プレーヤー全体の状態）
+unloadModule|moduleName~外すモジュール名。ほかの名前は何も起きない~"captions"（字幕）/ "annotations_module"（一般公開版は "captions" だけ）~必須
+getOptions|module~設定名の一覧を調べるモジュール名。該当が無ければ null~"captions" / "ad" / "remote" / "annotations_module" / "creatorendscreen" / "unplugged" / "kids"（一般公開版は "captions" だけ）~省略可（使えるモジュール名の配列を返す）`.split('\n').map(l=>{const [n,...r]=l.split('|');return [n,r.map(x=>x.split('~'))]}));
+const X=Object.fromEntries(`seekTo|(seconds, allowSeekAhead, c)|外部では3引数まで。本編（playerType 1）固定。ミュート自動再生中などは無視される
+loadVideoById|(videoId, startSeconds, suggestedQuality)|3引数のみ。本編固定
+cueVideoById|(videoId, startSeconds, suggestedQuality)|
+loadVideoByUrl|(mediaContentUrl, startSeconds, suggestedQuality)|外部は3引数のみ。playerType は 1 固定
+cueVideoByUrl|(mediaContentUrl, startSeconds, suggestedQuality)|外部は3引数のみ。playerType は 1 固定
+preloadVideoById|(videoId, startSeconds, suggestedQuality)|埋め込み側フラグ allowPreloadVideoById が必要。playerType は 1 固定
+loadPlaylist|(list, index, startSeconds, suggestedQuality)|
+cuePlaylist|(list, index, startSeconds, suggestedQuality)|
+playVideo|()|引数なし
+stopVideo|()|引数なし
+nextVideo|()|引数なし。内部で 1 回呼ぶだけ（a, b は渡さない）
+previousVideo|()|引数なし
+playVideoAt|(index)|
+setVolume|(volume)|外部は第2引数なし。ブラウザへ保存しない（persist=false 固定）
+mute|()|引数なし。保存しない
+unMute|()|引数なし。ミュート自動再生中は何もしない。音量は max(5, 現在の音量) になる
+getCurrentTime|()|引数なし。本編固定
+getDuration|()|引数なし。本編固定
+getPlayerState|()|引数なし
+getAvailableQualityLevels|()|引数なし。auto は末尾
+getPlaybackQuality|()|引数なし
+setPlaybackQuality|(suggestedQuality)|中身が空の関数。呼んでも何も起きない
+addCueRange|(id, start, end)|色・種別は指定できない（秒単位）
+getVideoData|()|引数なし・本編固定。返り値は {video_id, author, title, isPlayable, errorCode, video_quality, video_quality_features, list}。video_quality は取得できるときだけ、video_quality_features は "hfr" / "hdr" / "wcg" の配列、list はプレイリスト再生中だけ。条件により {} を返す。isPlayable と errorCode が公式ドキュメントにあるかは未確認
+setFauxFullscreen|(enabled)|埋め込み側フラグ allowSetFauxFullscreen が必要
+setCenterCrop|(enabled)|実験フラグ embeds_enable_move_set_center_crop_to_public が有効なときだけ登録される。allowSetCenterCrop の確認は掛からない
+mutedAutoplay|(options)|オブジェクト {videoId, durationMode, embedConfig} を受け取る。埋め込み側フラグ allowMutedAutoplayDurationMode が必要
+setSize|()|引数なし。再計算のみ
+loadVideoByPlayerVars|(playerVars, b, playerType=1, d)|信頼済み専用。playerVars は許可リストのキーだけ通る。playerType を受け取る経路がある（広告側の 2 も渡せる形）
+cueVideoByPlayerVars|(playerVars, playerType=1)|信頼済み専用。同じ許可リストで絞り込み
+preloadVideoByPlayerVars|(playerVars, playerType=1, cacheSeconds, d)|信頼済み専用。許可キーで絞り込み。識別用の e は信頼済み版と登録版からは渡せない
+pauseVideo|(a)|公式ドキュメントでは引数なしだが、コード上は a を受け取り内部のプレーヤーへ渡す（意味は未確定）
+removeEventListener|(event, listener)|外部用の購読リストから解除する。addEventListener と対。返り値なし
+getVideoUrl|()|引数なし。制限モードでは ""。ライブ以外は現在位置（秒・切り捨て）を t= に入れ、プレイリスト中は list も付ける
+getVideoEmbedCode|()|引数なし。制限モードでは ""
+getVideoLoadedFraction|()|引数なし
+unloadModule|(moduleName)|"captions" だけ。ほかの名前は何も起きない
+getOptions|(module)|"captions" か省略だけ。ほかの名前は null
+getMediaReferenceTime|()|
+getPlayerMode|()|
+removeCueRange|(id)|
+getVideoBytesLoaded|()|
+getVideoBytesTotal|()|
+getVideoStartBytes|()|
+clearVideo|()|
+setShuffle|(boolean)|
+setLoop|(boolean)|
+getPlaylist|()|
+getPlaylistIndex|()|
+getPlaylistId|()|
+setPlaybackRate|(rate)|数値のときだけ反映。保存の指定は渡せない
+getPlaybackRate|()|
+getAvailablePlaybackRates|()|
+getSize|()|
+wakeUpControls|()|
+showVideoInfo|()|
+hideVideoInfo|()|
+isVideoInfoVisible|()|
+logImaAdEvent|(eventType, breakType)|
+getApiInterface|()|
+destroy|()|
+getVolume|()|
+isMuted|()|
+getDebugText|()|引数なし
+getSphericalProperties|()|広告中は {}
+setSphericalProperties|(properties)|広告中は何も起きない
+addEventListener|(event, listener)|
+loadModule|(moduleName)|"captions" だけ
+getOption|(module, option, c)|"captions" だけ
+setOption|(module, option, value)|"captions" だけ`.split('\n').map(l=>{const [n,g,t]=l.split('|');return [n,[g,t||'']]}));
+const REG={"playVideo": ["()", "引数なし。広告の表示中は条件を確認してから再生する"], "getPlaylist": ["()", "動画IDの配列を返す。プレイリストが無ければ null"], "getCpn": ["(playerType=1)", "数値のほか {playerType, cpn} も可"], "getVideoId": ["(playerType=1)", "内部専用。数値のほか {playerType, cpn} も可"], "getVideoData": ["(playerType=1)", "外部の項目に加え、isLive・cpn・isHdr・isSeekable・liveUtcStartSeconds など多数を持つオブジェクトを作って返す"], "stopVideo": ["(a)", "同じ動画IDを読み込み前（cued）の状態に戻す。a は後続処理を省くフラグ"], "getPlayerStateObject": ["(playerType)", "状態を真偽値の組 {isBuffering, isCued, isDomPaused, isEnded, isError, isOrWillBePlaying, ...} にして返す"], "getHeartbeatResponse": ["()", "playerType は 1（本編）固定"], "getWatchNextResponse": ["()", "playerType は 1（本編）固定"], "getPlayerResponse": ["()", "playerType は 1（本編）固定"], "setPlaybackQuality": ["()", "中身が空の関数で、何も起きない"], "setPlaybackRate": ["(rate)", "数値のときだけ反映。保存の指定は渡せない"], "getVideoUrl": ["()", "一般公開版と同じ実装"], "enqueueVideoByPlayerVars": ["(playerVars)", "ほかの引数は渡らず、返り値も無い"], "loadVideoById": ["(videoId, startSeconds, suggestedQuality)", "playerType は 1 固定"], "cueVideoById": ["(videoId, startSeconds, suggestedQuality)", "一般公開版と同じ実装"], "loadVideoByUrl": ["(mediaContentUrl, startSeconds, suggestedQuality)", "playerType は 1 固定"], "cueVideoByUrl": ["(mediaContentUrl, startSeconds, suggestedQuality)", "一般公開版と同じ実装"], "preloadVideoById": ["(videoId, startSeconds, suggestedQuality)", "一般公開版と同じ実装"], "setVolume": ["(volume, b)", "b に既定値が無く、省略すると保存しない"], "mute": ["(a)", "既定値が無く、省略すると保存しない"], "unMute": ["(a)", "既定値が無く、省略すると保存しない"], "getAudioTrack": ["()", "本編固定"], "getAvailableAudioTracks": ["()", "本編固定"], "getPlaybackQuality": ["()", "本編固定"], "getAvailableQualityLevels": ["()", "本編固定"], "setAudioTrack": ["(track, atTime)", "本編固定"], "getOption": ["(module, option, c)", "playerType は 1 固定"], "setPlaybackQualityRange": ["(min, max, c)", "playerType は 1 固定"], "sendVideoStatsEngageEvent": ["(type)", "playerType は 1（本編）固定で、コールバックは渡せない"], "isAtLiveHead": ["(force)", "引数は1つで、force として渡る"], "preloadVideoByPlayerVars": ["(playerVars, playerType=1, cacheSeconds, d)", "e は渡せない"], "seekBy": ["(seconds, allowSeekAhead, c, seekSource)", "playerType は 1 固定"], "setMacroMarkers": ["(markersBar)", "第1引数はプレーヤー自身に固定"], "getPresentingPlayerType": ["()", "条件により、広告（2）を本編（1）として返す"]};
+const TX={"seekTo": ["(seconds, allowSeekAhead, c, playerType=1)", ""], "getCurrentTime": ["(playerType=1, Eh)", ""], "getDuration": ["(playerType=1, Eh)", ""], "getPlayerState": ["(playerType)", ""], "getVideoData": ["(playerType=1)", "一般公開版の項目に backgroundable, eventId, cpn, isLive などが加わる"], "getVideoLoadedFraction": ["(playerType)", ""], "setVolume": ["(volume, b)", "b が真なら保存する"], "mute": ["(a)", "a が真なら保存する"], "unMute": ["(a)", "ミュート自動再生中の判定は無い"], "loadVideoById": ["(videoId, startSeconds, suggestedQuality)", "一般公開版が行う内部の再生開始フラグの設定が無い"], "loadVideoByUrl": ["(mediaContentUrl, startSeconds, suggestedQuality)", "内部の再生開始フラグの設定が無い"], "loadPlaylist": ["(list, index, startSeconds, suggestedQuality)", "内部の再生開始フラグの設定が無い"], "playVideo": ["()", "内部の再生開始フラグの設定が無い"], "playVideoAt": ["(index)", "内部の再生開始フラグの設定が無い"], "nextVideo": ["(a, b)", "内部版と同じ"], "previousVideo": ["(a)", "内部版と同じ"], "getOption": ["(module, option, c)", "全モジュールが対象"], "getOptions": ["(module)", "全モジュールが対象"], "setOption": ["(module, option, value)", "全モジュールが対象"], "loadModule": ["(moduleName)", "\"annotations_module\" も扱う"], "unloadModule": ["(moduleName)", "\"annotations_module\" も扱う"], "getDebugText": ["(a)", ""], "addCueRange": ["(id, start, end, color, style)", ""], "addEventListener": ["(event, listener)", "一般公開版とは別の購読リスト"], "removeEventListener": ["(event, listener)", "一般公開版とは別の購読リスト"], "setFauxFullscreen": ["(enabled)", "allowSetFauxFullscreen を確認しない"], "setCenterCrop": ["(enabled)", "allowSetCenterCrop を確認しない"], "getSphericalProperties": ["()", "広告中の判定が無い"], "setSphericalProperties": ["(properties)", "広告中の判定が無い"], "cancelPlayback": ["()", ""], "forceExperimentFlagsForTesting": ["(flags)", ""], "getLoopVideo": ["()", ""], "getPlayerSize": ["()", ""], "getProgressState": ["(playerType)", ""], "getStoryboardFormat": ["()", ""], "getVideoContentRect": ["(croppedOnly)", ""], "getVideoStats": ["()", ""], "handleGlobalKeyDown": ["(keyCode, shiftKey, ctrlKey, altKey, metaKey, key, code, repeat)", ""], "handleGlobalKeyUp": ["(keyCode, shiftKey, ctrlKey, altKey, metaKey, key, code)", ""], "hideControls": ["()", ""], "isFullscreen": ["()", ""], "isInline": ["()", ""], "seekBy": ["(seconds, allowSeekAhead, c)", "本編固定"], "setInline": ["(inline)", ""], "setLoopVideo": ["(boolean)", ""], "setSizeStyle": ["(showSizeButton, isTheater)", ""], "showControls": ["()", ""], "toggleFullscreen": ["()", ""], "toggleSubtitles": ["(a)", ""]};
+const NOTE={"logImaAdEvent": "一般公開版は、playerStyle が制限対象の一覧に含まれないときだけ登録される"};
+const atable=n=>`<table class="at"><tr><th>引数</th><th>意味・単位</th><th>値の範囲</th><th>省略時</th></tr>${A[n].map(x=>'<tr>'+x.map((c,i)=>`<td>${i?esc(c):'<code>'+esc(c)+'</code>'}</td>`).join('')+'</tr>').join('')}</table>`;
+const Z=new Set('getPlaybackRate cancelMediaRequests cancelPlayback channelSubscribed channelUnsubscribed clearQueue clearVideo confirmYpcRental destroy dismissFeaturedProductOverlay getAccumulatedWatchTime getApiInterface getAppState getAudioTrack getAvailableAudioTracks getAvailablePlaybackRates getAvailableQualityData getAvailableQualityDataAndMessaging getAvailableQualityLabels getCaptionWindowContainerId getDrcState getDrcUserPreference getFeedbackProductData getHeartbeatResponse getInternalApiInterface getLoopRange getLoopVideo getMaxPlaybackQuality getNumberOfStoryboardLevels getPaygatedAudioQualityData getPlaylist getPlaylistId getPlaylistIndex getPreferredQuality getSphericalProperties getSubtitlesUserSettings getTrustedApi getUserAudioQualitySetting getUserPlaybackQualityPreference getVideoAspectRatio getVoiceBoostState getVoiceBoostUserPreference getWatchNextResponse hasHqaAudioTrack hideControls isFullscreen isInline isKeyboardDisabled isMuted isMutedByEmbedsMutedAutoplay isMutedByMutedAutoplay isOrchestrationLeader isSubtitlesOn notifyShortsAdSwipeEvent resetSubtitlesUserSettings sendAbandonmentPing shouldSendVisibilityState showAirplayPicker showControls showPlaybackIcon startSeekCsiAction supportsGaplessAudio supportsGaplessShorts togglePictureInPicture updateFullerscreenEduButtonSubtleModeState updateFullerscreenEduButtonVisibility updateLastActiveTime wakeUpControls'.split(' '));
+// 形式: メソッド名|概要|引数（" / " で複数メソッドをまとめて記載。引数欄は推測で、V/Z にあるものは base.js で上書き）
+const D={
+"再生・シーク":`playVideo|再生|なし
+pauseVideo|一時停止|なし
+stopVideo|停止してバッファも破棄|なし
+seekTo|指定秒へ移動|seconds, allowSeekAhead
+seekBy|現在位置から相対移動|seconds（負で巻き戻し）
+seekToLiveHead|ライブの最新位置へ移動|allowSeekAhead, c
+isAtLiveHead|ライブの最新付近かを判定|playerType, force
+requestSeekToWallTimeSeconds|ライブ配信の実時刻でシーク|wallTimeSec ほか
+seekToStreamTime|ストリーム時刻でシーク|streamTime, allowSeekAhead
+getStreamTimeOffset|ストリーム時刻のオフセットを取得|なし
+seekToChapterWithAnimation|チャプター番号へアニメ付きでシーク|chapterIndex
+seekToTimeWithAnimation|指定位置へアニメ付きでシーク|timeMs, label
+renderChapterSeekingAnimation|チャプター移動アニメ表示|方向など
+initiateUnifiedSeek|ダブルタップシークのUIを表示|options
+haltUnifiedSeek|ダブルタップシークのUIを停止|seekId
+startSeekCsiAction|シーク計測（CSI）の開始|actionName
+getCurrentTime|現在の再生位置（秒）を取得|playerType
+getDuration|動画の長さ（秒）を取得|playerType
+getCurrentTimeForUx|UI表示用の現在位置を取得|options
+getDurationForUx|UI表示用の動画の長さを取得|options
+getLocalTime|メディア時刻をローカル時刻へ変換|seconds
+getMediaReferenceTime|メディアの基準時刻を取得|なし
+getProgressState|位置・長さ・バッファ等をまとめて返す|playerType
+getVideoLoadedFraction|バッファ済み割合（0〜1）|なし
+getPlayerState|再生状態の数値コードを取得|playerType
+getPlayerStateObject|再生状態の詳細オブジェクトを取得|playerType
+getPlayerMode|プレーヤーモード取得|なし
+setLoopVideo|1本ループを設定|boolean
+getLoopVideo|1本ループの設定を取得|なし
+setLoopRange|区間ループを設定・解除|range
+getLoopRange|区間ループの設定を取得|なし
+addCueRange|時間範囲のイベントを登録|id, start, end ほか
+addUtcCueRange|UTC時刻の時間範囲を登録|id, start, end ほか
+removeCueRange|時間範囲のイベントを削除|id
+cancelPlayback|再生を中止|なし
+cancelMediaRequests|メディアの取得を中断|なし
+getAccumulatedWatchTime|累積視聴時間|なし
+getVideoBytesLoaded|旧API。バッファ済みの割合を取得|なし
+getVideoBytesTotal|旧API。常に 1 を返す|なし
+getVideoStartBytes|旧API。常に 0 を返す|なし
+setUpPositionSyncInterval|オフラインモジュールへ再生位置の同期設定を渡す|a
+addOrUpdateOnlinePlaybackPosition|再生位置をブラウザ内に保存|videoId, positionSeconds, timestampMs
+getOnlinePlaybackPosition|保存した再生位置を取得|videoId, params
+deleteOnlinePlaybackPosition|保存した再生位置を削除|videoId`,
+"読込・プレイリスト":`loadVideoById|動画を読み込んで再生|videoId または {videoId, startSeconds, endSeconds}
+cueVideoById|読み込みのみ（自動再生しない）|loadVideoById と同じ
+loadVideoByUrl|URL指定で読み込んで再生（旧式）|mediaContentUrl ほか
+cueVideoByUrl|URL指定で読み込み（再生しない・旧式）|mediaContentUrl ほか
+loadVideoByPlayerVars|playerVars を渡して読み込んで再生|playerVars ほか
+cueVideoByPlayerVars|playerVars を渡して読み込み（再生しない）|playerVars ほか
+preloadVideoById|動画IDを指定して先読み|videoId ほか
+preloadVideoByPlayerVars|playerVars を渡して先読み|playerVars ほか
+enqueueVideoByPlayerVars|次に再生するキューへ追加|playerVars ほか
+queueNextVideo|次の動画の先読み候補に登録|playerVars ほか
+clearQueue|再生キューを空にする|なし
+clearVideo|何もしない（空の関数）|なし
+loadPlaylist|プレイリストを読み込んで再生|list, index, startSeconds, suggestedQuality
+cuePlaylist|プレイリストを読み込み（再生しない）|list, index, startSeconds, suggestedQuality
+nextVideo|次の動画へ移動|なし
+previousVideo|前の動画へ移動|なし
+playVideoAt|プレイリストの n 番目を再生|index
+setShuffle|プレイリストのシャッフルを設定|boolean
+setLoop|プレイリストのループを設定|boolean
+getPlaylist|プレイリストの動画ID一覧を取得|なし
+getPlaylistIndex|プレイリスト内の現在の番号を取得|なし
+getPlaylistId|プレイリストIDを取得|なし
+updatePlaylist|プレイリスト情報を更新|playlist data
+getCurrentPlaylistSequence|現在位置のセグメント番号を取得|なし
+getPlaylistSequenceForTime|指定位置のセグメント番号を取得|seconds
+setAutonav|自動再生（次の動画）をオン・オフ|boolean
+setAutonavState|自動再生の状態を番号で設定|state
+setShortsAutoAdvancedEnabled|ショートの自動送り|boolean
+supportsGaplessAudio|音声のギャップレス再生に対応しているか|なし
+supportsGaplessShorts|ショートのギャップレス再生を使えるか|なし
+isGaplessTransitionReady|次の動画への切り替え準備ができているか|videoId
+prefetchKeyPlay|先読み要求を登録|position
+prefetchJumpAhead|ジャンプ先の先読み要求を登録|position
+confirmYpcRental|有料レンタル動画の確認|なし`,
+"音声・字幕":`setVolume|音量を設定（0〜100）|volume
+getVolume|音量を取得（0〜100）|なし
+mute|ミュートする|なし
+unMute|ミュートを解除|なし
+isMuted|ミュート中かを取得|なし
+syncVolume|保存済みの音量とミュート状態を反映|なし
+mutedAutoplay|ミュート自動再生で読み込み直す|options
+isMutedByMutedAutoplay|ミュート自動再生由来のミュートか|なし
+isMutedByEmbedsMutedAutoplay|埋め込みのミュート自動再生中か|なし
+getAudioTrack|現在の音声トラックを取得|playerType
+setAudioTrack|音声トラックを切り替え|track, atTime
+getAvailableAudioTracks|選べる音声トラックを取得|なし
+getAudioTrackState|音声トラック選択の適用状態を取得|なし
+toggleSubtitles|字幕を切り替え|a
+toggleSubtitlesOn|字幕をオンにする|a
+isSubtitlesOn|字幕がオンかを取得|なし
+updateSubtitlesUserSettings|字幕の見た目の設定を更新|settings
+getSubtitlesUserSettings|字幕の見た目の設定を取得|なし
+resetSubtitlesUserSettings|字幕の見た目の設定をリセット|なし
+getCaptionWindowContainerId|字幕ウィンドウ要素のID|なし
+setDrcUserPreference|音量均一化（DRC）の設定を保存|pref
+getDrcUserPreference|音量均一化（DRC）の設定値を取得|なし
+hasDrcAudioTrack|DRC対応の音声があるか|なし
+getDrcState|DRCの適用状態を取得|なし
+setVoiceBoostUserPreference|音声強調の設定を保存|pref
+getVoiceBoostUserPreference|音声強調の設定値を取得|なし
+getVoiceBoostState|音声強調の適用状態を取得|なし
+setUserAudioQualitySetting|音声品質の設定を保存|setting
+getUserAudioQualitySetting|音声品質の設定値を取得|なし
+hasHqaAudioTrack|高音質の音声トラックがあるか|なし
+getAudioQualitySettingState|音声品質設定の適用状態を取得|なし
+getPaygatedAudioQualityData|有料で制限された音質の情報を取得|なし
+setSleepTimerTimeLeft|スリープタイマー行の補足表示を設定|text
+resetSleepTimerMenuSettings|スリープタイマーをオフに戻す|なし`,
+"画質・速度・映像":`setPlaybackQuality|画質を指定（一般公開版は何もしない）|suggestedQuality
+getPlaybackQuality|現在の画質を取得|playerType
+getAvailableQualityLevels|選べる画質のキーを取得|playerType
+getAvailableQualityLabels|選べる画質の表示名を取得|なし
+getAvailableQualityData|画質の詳細データを取得|なし
+getAvailableQualityDataAndMessaging|画質データと案内文言を取得|なし
+getPlaybackQualityLabel|現在画質の表示名|なし
+setPlaybackQualityRange|画質の下限・上限を指定|min, max
+getPreferredQuality|希望の画質を取得|なし
+getUserPlaybackQualityPreference|ユーザーが選んだ画質の設定を取得|なし
+getMaxPlaybackQuality|再生可能な最大画質|なし
+setPlaybackRate|再生速度を設定|rate
+getPlaybackRate|再生速度を取得|なし
+getAvailablePlaybackRates|選べる速度の配列|なし
+getVideoAspectRatio|アスペクト比|なし
+getStoryboardFormat|サムネ（ストーリーボード）の仕様文字列を取得|なし
+getStoryboardFrame|指定位置のサムネ情報を取得|time, level
+getStoryboardFrameIndex|指定位置のサムネのフレーム番号を取得|time, level
+getStoryboardLevel|サムネの段階の情報を取得|level
+getNumberOfStoryboardLevels|サムネの段階の数を取得|なし
+getSphericalProperties|360°動画の視点を取得|なし
+setSphericalProperties|360°動画の視点を設定|properties
+updateCinematicSettings|シネマティック（背景光）効果の設定|settings
+getStatsForNerds|「詳細統計情報」の内容|なし
+setCompositeParam|複合動画（マルチビュー）の状態を保持|state`,
+"UI・表示":`toggleFullscreen|全画面を切り替え|なし
+isFullscreen|全画面中かを取得|なし
+setFauxFullscreen|擬似全画面を設定|boolean
+setAppFullscreen|アプリ側の全画面を設定|boolean
+setSize|プレーヤーサイズを再計算|なし
+getSize|プレーヤー要素のサイズを取得|なし
+getPlayerSize|プレーヤーのサイズを取得|なし
+setInternalSize|内部サイズを設定|width, height
+setSizeStyle|サイズ切り替えボタンとシアター状態を設定|showSizeButton, isTheater
+setCenterCrop|中央トリミングを設定|boolean
+setGlobalCrop|映像のクロップ方式を設定|crop
+getVideoContentRect|映像表示領域の矩形|croppedOnly
+showControls|コントロールを表示|なし
+hideControls|コントロールを非表示|なし
+wakeUpControls|コントロールを表示し直す|なし
+setOverlayVisibility|オーバーレイ表示切替|visible
+showVideoInfo|動画情報を表示|なし
+hideVideoInfo|動画情報を非表示|なし
+isVideoInfoVisible|動画情報が表示中かを取得|なし
+showPlaybackIcon|再生/一時停止アイコンの一瞬表示|iconType
+setMinimized|ミニプレーヤー化|boolean
+isInline|インライン再生中かを取得|なし
+setInline|インライン再生の状態を設定|inline
+setInlinePreview|インラインプレビューの状態を設定|inline
+setSqueezeback|スクイーズバック表示の状態を設定|squeezeback
+togglePictureInPicture|ピクチャインピクチャを切り替え|なし
+showAirplayPicker|AirPlayの再生先選択を表示|なし
+setScreenLayer|画面レイヤー設定|layer
+highlightSettingsMenuItem|設定メニューの項目を強調|itemId
+openSettingsMenuItem|設定メニューの項目を開く|itemId
+setMacroMarkers|進捗バーのマーカーデータを設定|player, markersBar
+changeMarkerVisibility|マーカーの表示・非表示を変更|visible, markerKeys, mode
+isSameMarkerTypeVisible|同じ種類のマーカーが表示中か|markerKey
+insertTimelyActionUi|タイムリーアクションのUIを差し込む|element
+getTimelyActionTriggerSource|タイムリーアクションの発生元を取得|なし
+setCreatorEndscreenVisibility|終了画面の表示を切り替え|visible
+setCreatorEndscreenHideButton|終了画面を隠すボタンを渡す|hideButton
+setFullscreenQuickActions|全画面でのクイック操作|actions
+setPlayerOverlayVideoDetailsRenderer|オーバーレイの動画詳細表示|renderer
+setCommentsButton|全画面の操作欄にコメントボタンを追加|element
+setDescriptionButton|全画面の操作欄に概要欄ボタンを追加|element
+updateFullerscreenEduButtonSubtleModeState|何もしない（空の関数）|なし
+updateFullerscreenEduButtonVisibility|何もしない（空の関数）|なし
+setBlackout|ブラックアウト（視聴制限）表示|boolean
+isKeyboardDisabled|キー操作が無効か|なし
+handleGlobalKeyDown|キー押下をプレーヤーへ転送|keyCode ほか
+handleGlobalKeyUp|キーを離す操作をプレーヤーへ転送|keyCode ほか
+setInjectedControls|標準のコントロールを外部の要素に差し替える|controls
+setCompositeVideoOverlayRendererComponent|複合動画のオーバーレイ要素を差し込む|element
+setDocumentPictureInPicture|ドキュメントPiPの状態を設定|boolean
+musicDisableUi|UI無効化クラスを付ける|なし
+musicEnableUi|UI無効化クラスを外す|なし
+setFullscreenGrid|全画面のグリッドに要素を差し込む|element`,
+"広告・計測":`getAdState|広告の状態|なし
+getPresentingPlayerType|現在表示中のプレーヤー種別（本編 / 広告）|なし
+isLifaAdPlaying|特定の種別の広告が再生中か|なし
+onAdUxClicked|広告UIクリック通知|componentType, layoutId
+logImaAdEvent|IMA広告イベントを記録|eventType, breakType
+notifyShortsAdSwipeEvent|ショート広告のスワイプ通知|なし
+sendAbandonmentPing|離脱ピング送信|なし
+sendVideoStatsEngageEvent|エンゲージ統計送信|type, callback, playerType
+createClientVe|クライアント側のVisual Element（UI計測用要素）を登録|a, b, c, d
+createServerVe|サーバー指定のVisual Elementを登録|element, owner, trackEveryChange
+destroyVe|Visual Elementの登録を解除|element
+hasVe|Visual Elementが登録済みかを取得|element
+logClick|Visual Elementのクリックを記録|element, data
+logVisibility|Visual Elementの表示状態を記録|element, visible, data
+setTrackingParams|トラッキングパラメータ設定|element, trackingParams
+addEmbedsConversionTrackingParams|埋め込み経由のコンバージョン計測|params
+getVisibilityState|プレーヤーの表示状態コードを取得|なし
+shouldSendVisibilityState|表示状態を送信するかを取得|なし
+setUserEngagement|ユーザー操作の状態を設定|value
+updateLastActiveTime|最終操作時刻を更新|なし
+reportPlaybackIssue|再生の問題の報告を始める|description
+getFeedbackProductData|フィードバック用データを取得|なし
+logApiCall|API呼び出しのログ|methodName, origin, errorCode
+productsInVideoVisibilityUpdated|動画内商品の表示状態更新|visible
+dismissFeaturedProductOverlay|注目商品のオーバーレイを閉じる|なし
+addShoppingTimelyShelfOverlay|ショッピング棚のオーバーレイを追加|element
+setAccountLinkState|アカウント連携の状態を設定|state
+updateAccountLinkingConfig|アカウント連携設定の連携済みフラグを更新|linked
+forceExperimentFlagsForTesting|実験フラグを強制（テスト用）|flags
+getDebugText|デバッグ情報テキスト|verbose`,
+"状態・モジュール他":`addEventListener|イベントを購読|event, listener
+removeEventListener|イベントの購読を解除|event, listener
+getVideoData|タイトル・video_id・author 等|なし
+getVideoId|動画IDを取得|playerType
+getVideoUrl|動画のURLを取得|なし
+getVideoEmbedCode|埋め込みコードを取得|なし
+getVideoStats|再生統計を返す（内容は未確認）|なし
+getCpn|クライアント再生ナンス（再生セッションID）|playerType
+getPlayerResponse|プレーヤー応答（player）のJSONを取得|playerType
+getWatchNextResponse|次の動画の応答（watch next）のJSONを取得|playerType
+getHeartbeatResponse|ハートビート応答のJSONを取得|playerType
+getEmbeddedPlayerResponse|埋め込みプレーヤー応答のJSONを取得|なし
+getWebPlayerContextConfig|プレーヤー設定（ctx）|なし
+getAppState|アプリ全体の状態|なし
+updateVideoData|動画情報を更新|data, replace
+updateEnvironmentData|環境情報を更新|data
+canPlayType|コーデック等の再生可否|mimeType
+isNotServable|配信不可の動画か|なし
+setSafetyMode|制限付きモード設定|boolean
+channelSubscribed|チャンネル登録をプレーヤーへ通知|なし
+channelUnsubscribed|チャンネル登録解除をプレーヤーへ通知|なし
+loadModule|モジュールを読み込む|moduleName
+unloadModule|モジュールを外す|moduleName
+getOption|モジュールの設定値を取得|module, option
+getOptions|モジュール名・設定名の一覧を取得|module
+setOption|モジュールの設定を変更|module, option, value
+getApiInterface|外部から呼べるメソッド名の一覧を取得|なし
+getInternalApiInterface|内部向けを含むメソッド名の一覧を取得|なし
+getTrustedApi|信頼済み専用のメソッド名の一覧を取得|なし
+isExternalMethodAvailable|外部から呼べるメソッドかを判定|methodName, origin
+handleExternalCall|名前を指定して外部向けメソッドを実行|methodName, args, origin
+isOrchestrationLeader|複数プレーヤー連携の主導側か|なし
+dispatchReduxAction|内部Reduxストアへアクション送出|action
+queueOfflineAction|オフライン操作をキューに追加|action ほか
+updateDownloadState|ダウンロード状態を更新|a, b
+pauseVideoDownload|動画のダウンロードを一時停止|a
+resumeVideoDownload|動画のダウンロードを再開|a
+refreshAllStaleEntities|期限切れのオフラインデータを更新|seconds
+setVideoTimeLeft|スリープタイマー「動画の最後」行の補足表示を設定|text
+destroy|プレーヤー破棄|なし
+isEmbedsShortsMode|埋め込みのショート表示かを判定|なし
+getReelItemWatchResponse|ショート用の応答（reel_item_watch）を取得|なし
+getResolveUrlResponse|URL解決の応答（resolve_url）を取得|なし
+setFreePreviewWatchedDuration|無料プレビューの視聴時間を設定|seconds
+setFreePreviewUsageDetails|無料プレビューの利用状況を設定|details`
+};
+const names=Object.keys(D),main=document.getElementById('main'),$=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const ST=[['vf','説明あり'],['gs','未確定あり'],['gs','引数のみ']],ALL=[];
+const JRA='adformat allow_embed authuser autohide autonav autoplay c cbr cbrver cc_load_policy controls cos cosver cr csi_page_type cver cyc dash dashmpd disablekb el enablecastapi enablecsi end external_fullscreen external_list fs hl host_language innertube_api_key innertube_api_version innertube_context_client_version iurl iurlhq iurlmq iv_load_policy jsapicallback length_seconds live_playback live_storyboard_spec loaderUrl osig override_hl pageid partnerid pipable player_params player_wide playsinline plid postid profile_picture ps rel show_miniplayer_button showinfo showwatchlater start startSeconds status storyboard_spec suggestedQuality timestamp title tkn token transparent_background ucid url_encoded_fmt_stream_map use_miniplayer_ui use_native_controls videoId video_id vss_host watermark'.split(' '),HRA='BASE_URL BASE_YT_URL adformat allow_embed audio_only authuser autoplay cc_load_policy cpn dash dashmpd disable_native_context_menu disablekb docid el enable_faster_speeds enable_sabr_hbp enablecastapi end eventid external_fullscreen fmt_list hl hlsdvr hlsvp iurl iurlhq iurlmq length_seconds live_playback osig override_hl partnerid pause_at_start pipable player_response playsinline plid post_live_playback postid ps public qoe_cat raw_player_response rel show_loop_video_toggle start startSeconds status suggestedQuality timestamp title token ttsurl use_native_controls url_encoded_fmt_stream_map video_id videoId'.split(' ');
+const RR=Object.fromEntries('adformat|広告の形式（統計用URLのパラメータから読んで adFormat に入れる）|文字列|c;allow_embed|埋め込み許可フラグ|1 で許可|c;authuser|アカウント番号|数値|c;autohide|コントロールを自動で隠す方式（controls が 1 のときだけ使用）|文字列|c;autonav|自動遷移で読み込まれた動画か|1|c;autoplay|自動再生する|1 で自動再生|o;c|クライアント名（既定 "web"）|文字列|c;cbr|ブラウザ名|文字列|c;cbrver|ブラウザのバージョン|文字列|c;cc_load_policy|字幕を既定で表示する|1|o;controls|コントロールの表示方式|0 / 1 / 2|o;cos|OS名|文字列|c;cosver|OSのバージョン|文字列|c;csi_page_type|計測（CSI）のページ種別|文字列|c;cver|クライアントのバージョン（既定 "html5"）|文字列|c;cyc|トークンとして保持される文字列|文字列|c;dash|DASH 再生を無効にする|"0" / 0 / false で無効|c;dashmpd|DASH の MPD のURL|URL|c;disablekb|キーボード操作を無効にする|0 / 1|o;docid|動画IDの別名（video_id、videoId と同じ扱い）|文字列|c;el|イベントラベル（再生場所の種別）|文字列|c;enablecsi|計測（CSI）を有効にする|真偽|c;end|終了位置|秒|o;eventid|イベントID|文字列|c;external_list|外部リスト扱いにする。真だとリスト移動は "onPlaylistNext" / "onPlaylistPrevious" イベントだけになる|真偽|c;fs|全画面ボタンを出す|0 / 1|o;hl|UIの言語|言語コード|o;hlsvp|HLS のURL|URL|c;iv_load_policy|動画の注釈の表示|1=表示 / 3=非表示|o;length_seconds|動画の長さ（広告の playerVars で使われる）|秒|c;live_playback|ライブ配信か|1|c;live_storyboard_spec|ライブ用ストーリーボードの仕様|文字列|c;loaderUrl|埋め込み元ページのURL（特定の埋め込みプレーヤー種別のときだけ）|URL|c;osig|署名の文字列（保持のみ）|文字列|c;partnerid|パートナーID|文字列|c;player_params|サーバーへ渡す追加のパラメータ文字列|文字列|c;player_response|プレーヤー応答（JSON）|JSON文字列|c;playsinline|インライン再生にする|0 / 1|o;qoe_cat|品質計測のカテゴリ。許可値は driveweb, flix, flix_from_driveweb, hovercard, projector, texmex, wshbp で、それ以外は捨てる|カンマ区切り文字列|c;raw_player_response|プレーヤー応答（streamingData と playerConfig などだけ取り出して使う）|オブジェクト|c;rel|関連動画の表示方針|0 / 1|o;showinfo|動画情報の表示（現在は廃止）|0 / 1|o;showwatchlater|「後で見る」ボタンを出す|真偽|c;start|開始位置|秒|o;startSeconds|開始位置|秒|o;storyboard_spec|ストーリーボード（シークバーのサムネ）の仕様|文字列|c;suggestedQuality|希望画質（プレイリストでは quality に保持される）|small / medium / large / hd720 / hd1080 / highres / default|c;ucid|チャンネルID|文字列|c;url_encoded_fmt_stream_map|旧形式のストリーム一覧|文字列|c;video_id|動画ID|文字列|c;videoId|動画ID|文字列|c;vss_host|再生統計の送信先ホスト（既定 s.youtube.com）|ホスト名|c;cpn|再生セッションID（名前から）|文字列|g;iurl|サムネイルURL（名前から）|URL|g;iurlhq|高画質サムネイルURL（名前から）|URL|g;iurlmq|中画質サムネイルURL（名前から）|URL|g;title|動画タイトル（名前から）|文字列|g;pipable|PiP可否（既定は偽。設定する箇所は未確認）|真偽|g;profile_picture|チャンネルのプロフィール画像URL（名前から）|URL|g;player_wide|ワイド表示（シアター）状態（名前から）|真偽|g;external_fullscreen|外部の全画面（名前から）|真偽|g;use_native_controls|ブラウザ標準のコントロールを使う（名前から）|真偽|g;show_miniplayer_button|ミニプレーヤーのボタン表示（名前から）|真偽|g;use_miniplayer_ui|ミニプレーヤーUIを使う（名前から）|真偽|g;audio_only|音声のみ再生（名前から）|真偽|g;pause_at_start|開始時に一時停止（名前から）|真偽|g;show_loop_video_toggle|ループ切替の表示（名前から）|真偽|g;disable_native_context_menu|標準の右クリックメニューを無効にする（名前から）|真偽|g;post_live_playback|ライブ終了後の再生（名前から）|真偽|g;hlsdvr|HLS のDVR（名前から）|値は未確認|g;ttsurl|音声読み上げ関連のURL（名前から）|URL|g'.split(';').map(l=>{const [k,r,v,c]=l.split('|');return [k,[r,v,c]]}));
+const CF={o:['公式','vf'],c:['コード確認','vf'],g:['名前から推測','gs'],u:['未確認','gs']};
+const OBJ=[
+['o-loadvideobyid','loadVideoById / cueVideoById のオブジェクト形式','許可キーだけ通る。文字列で渡すときは (videoId, startSeconds, suggestedQuality) の3つ',[
+['videoId','動画ID','文字列','c'],['startSeconds','開始位置','秒','o'],['endSeconds','終了位置','秒','o'],['suggestedQuality','希望画質','small / medium / large / hd720 / hd1080 / highres / default','o'],['mediaContentUrl','旧形式のURLで動画を指定','URL','o'],['playmuted','ミュート自動再生にする','真偽','c'],['muted_autoplay_duration_mode','ミュート自動再生の継続時間モード','値は未確認','c'],['rct','役割は未確認','-','u'],['rctn','役割は未確認','-','u'],['embedConfig','埋め込み設定。文字列はそのまま、オブジェクトは JSON 文字列にして embed_config として渡す','文字列 / オブジェクト','c'],['embed_config','埋め込み設定（embedConfig の別表記）','文字列 / オブジェクト','c']]],
+['o-loadplaylist','loadPlaylist / cuePlaylist のオブジェクト形式','許可キーだけ通る',[
+['playlist','動画IDの配列、またはカンマ区切りのID','配列 / 文字列','o'],['list','プレイリストID','文字列','o'],['listType','リストの種類','"playlist" など','o'],['index','最初に再生する番号','0始まり','o'],['startSeconds','開始位置','秒','o'],['suggestedQuality','希望画質','画質キー','o']]],
+['o-looprange','setLoopRange の range（getLoopRange の返り値も同じ形）','null で解除。内部では id "looprange" の時間範囲として登録される',[
+['startTimeMs','ループの開始位置','ミリ秒','c'],['endTimeMs','ループの終了位置','ミリ秒','c'],['postId','クリップの投稿ID。クラス版の getVideoUrl が /clip/ID の URL にする','文字列','c'],['type','区間ループの種類','確認できた値は "repeatChapter"','c'],['loopCount','繰り返した回数（内部で更新される）','数値','c']]],
+['o-spherical','setSphericalProperties の properties（360°動画）','値は専用モジュールへそのまま渡される。範囲は公式ドキュメントの値',[
+['yaw','水平方向の向き','0〜360（度）','o'],['pitch','上下方向の向き','-90〜90（度）','o'],['roll','傾き','-180〜180（度）','o'],['fov','視野角','30〜120（度）','o'],['enableOrientationMotion','端末の動きで視点を動かす','真偽（公式。コード側は未確認）','o']]],
+['o-updateplaylist','updatePlaylist の playlist','リストIDが変わると新規扱い。video が空だと一覧は更新されない',[
+['list','プレイリストID','文字列','c'],['index','現在位置','0始まり','c'],['video','動画の配列。各要素の encrypted_id が動画IDになる','配列','c'],['video[].encrypted_id','動画ID（video_id として保持）','文字列','c'],['title','リストのタイトル','文字列','c'],['description','説明','文字列','c'],['views','再生回数','数値','c'],['likes','高評価数','数値','c'],['dislikes','低評価数','数値','c'],['author','作成者','文字列','c'],['loop','ループ設定','真偽','c'],['external_list','外部リスト扱いにする','真偽','c']]],
+['o-timeopts','getCurrentTime / getDuration に渡せるオプション','数値で渡すと playerType 扱い。cpn は長さの取得（getDuration）では使われない',[
+['playerType','対象のプレーヤー','1=本編 / 2=広告','c'],['Eh','補正をかけるか（補正の中身は推測）','真偽。既定 true','c'],['cpn','サーバー挿入広告で対象の再生を選ぶ','再生セッションID','c']]],
+['o-unifiedseek','initiateUnifiedSeek の options','ダブルタップシークのUI表示',[
+['iconLeft','左側のアイコン（後退）','"FAST_REWIND"','c'],['iconRight','右側のアイコン（前進）','"SPEED_RUN"','c'],['hideSeekUiTimeout','UIを隠すまでの時間','ミリ秒。実験フラグ既定 1500','c'],['seekId','シーク操作の識別子（haltUnifiedSeek に渡す）','文字列','c'],['ariaLabel','読み上げ用のラベル','文字列','c']]],
+['o-shorts','setShortsAutoAdvancedEnabled のオプション','',[
+['enabled','ショートの自動送りを有効にする','真偽','c'],['enableTransitionAnimation','切り替えのアニメを使う','真偽','c']]],
+['o-videodata-ext','getVideoData の返り値（一般公開版）','条件により {} が返る',[
+['video_id','動画ID','文字列','c'],['author','投稿者名','文字列','c'],['title','タイトル','文字列','c'],['isPlayable','再生可能か','真偽','c'],['errorCode','エラーコード','値は未確認','c'],['video_quality','現在の画質','画質キー（取得できるときだけ）','c'],['video_quality_features','画質の特徴','"hfr" / "hdr" / "wcg" の配列','c'],['list','プレイリストID','プレイリスト再生中だけ','c']]],
+['o-videodata-int','getVideoData の返り値（信頼済み版・内部版で追加される主な項目）','ほかにも多数ある',[
+['backgroundable','バックグラウンド再生可か','真偽','c'],['eventId','イベントID','文字列','c'],['cpn','再生セッションID','文字列','c'],['isLive','ライブか','真偽','c'],['isWindowedLive','DVR付きライブか','真偽','c'],['isManifestless','マニフェストなしの配信か','真偽','c'],['allowLiveDvr','ライブのDVRを許可するか','真偽','c'],['isListed','一覧に表示される動画か','真偽','c'],['liveUtcStartSeconds','ライブの開始UTC時刻','秒（あるときだけ）','c'],['isEncrypted','暗号化されているか','真偽（真のときだけ）','c'],['isHdr','HDRか','真偽（真のときだけ）','c'],['isMultiChannelAudio','マルチチャンネル音声か','真偽','c'],['hasProgressBarBoundaries','進捗バーに境界があるか','真偽','c'],['isPremiere','プレミア公開か','真偽','c']]],
+['o-playerstate','getPlayerStateObject の返り値','引数は playerType。登録版の返り値です（クラス版は内部の状態オブジェクト）',[
+['isBuffering','バッファ中','真偽','c'],['isCued','読み込み前（cued）','真偽','c'],['isDomPaused','DOM上で一時停止','真偽','c'],['isEnded','終了','真偽','c'],['isError','エラー','真偽','c'],['isOrWillBePlaying','再生中、またはこれから再生','真偽','c'],['isPaused','一時停止','真偽','c'],['isPlaying','再生中','真偽','c'],['isSeeking','シーク中','真偽','c'],['isUiSeeking','UI操作によるシーク中','真偽','c'],['isUnstarted','未開始','真偽','c']]],
+['o-progress','getProgressState の返り値','本編の実装で確認した15項目。リモート再生中は別の実装が返す',[
+ ['current','現在位置','秒','c'],['duration','長さ','秒','c'],['seekableStart','シークできる範囲の開始','秒','c'],['seekableEnd','シークできる範囲の終了','秒','c'],['loaded','読み込み済みの量（名前から）','数値','g'],['isAtLiveHead','ライブの最新付近か','真偽','c'],['allowSeeking','シークを許可するか','真偽','c'],['airingStart','進捗バーの開始境界を変換した値。無ければ 0','秒','c'],['airingEnd','進捗バーの終了境界を変換した値。無ければ 0','秒','c'],['clipStart','クリップの開始（動画データの値）','秒','c'],['clipEnd','クリップの終了（動画データの値）','秒','c'],['displayedStart','常に -1','数値','c'],['ingestionTime','メディアの基準時刻','秒','c'],['offset','タイムスタンプのオフセット','秒','c'],['viewerLivestreamJoinMediaTime','視聴者がライブに参加した位置。無ければ 0','秒','c']]],
+['o-sequence','getPlaylistSequenceForTime / getCurrentPlaylistSequence の返り値','分割配信の索引が無いと null',[
+['sequence','セグメント番号','数値','c'],['elapsed','セグメント先頭からの経過','ミリ秒（切り捨て）','c']]],
+['o-storyboardlevel','getStoryboardLevel の返り値','',[
+['index','段階の番号','数値','c'],['intervalMs','サムネの間隔','ミリ秒','c'],['maxFrameIndex','最大のフレーム番号','数値','c'],['minFrameIndex','最小のフレーム番号','数値','c']]],
+['o-quality','画質キーと縦の解像度（setPlaybackQuality / setPlaybackQualityRange / getPlaybackQuality）','キーから解像度への変換表。未知のキーは 0 扱い',[
+['auto','自動','0','c'],['tiny','最低画質（light と同じ値）','144','c'],['light','最低画質（tiny と同じ値）','144','c'],['small','','240','c'],['medium','','360','c'],['large','','480','c'],['hd720','','720','c'],['hd1080','','1080','c'],['hd1440','','1440','c'],['hd2160','','2160','c'],['hd2880','','2880','c'],['highres','最高画質','4320','c']]],
+['o-frame','getStoryboardFrame の返り値','データ無しや範囲外は null',[
+['url','サムネ画像のURL','文字列','c'],['column','画像内の列の位置','数値','c'],['row','画像内の行の位置','数値','c'],['columns','画像内の列数','数値','c'],['rows','画像内の行数','数値','c'],['width','1コマの幅','px','c'],['height','1コマの高さ','px','c']]],
+['o-env','updateEnvironmentData の data のキー','設定オブジェクトに上書きされる。クライアント情報は起動後に変えると警告ログが出る（値は反映される）',[
+['video_id','動画ID','文字列','c'],['eventid','イベントID','文字列','c'],['user_age','利用者の年齢（名前から）','数値','g'],['user_display_name','利用者の表示名（名前から）','文字列','g'],['user_display_email','利用者のメール（名前から）','文字列','g'],['user_display_image','利用者のアイコンURL。URLとして不正だと空にする','URL','c'],['user_gender','利用者の性別（名前から）','文字列','g'],['csi_page_type','計測（CSI）のページ種別','文字列','c'],['csi_service_name','計測（CSI）のサービス名','文字列','c'],['enablecsi','計測（CSI）の有効化','真偽','c'],['pageid','ページID','文字列','c'],['enabled_engage_types','有効にするエンゲージ種別','カンマ区切りの文字列','c'],['living_room_session_po_token','リビングルーム向けセッショントークン','文字列','c'],
+['c','クライアント名','文字列','c'],['cver','クライアントのバージョン','文字列','c'],['cbr','ブラウザ名','文字列','c'],['cbrver','ブラウザのバージョン','文字列','c'],['cos','OS名','文字列','c'],['cosver','OSのバージョン','文字列','c'],['cbrand','端末のメーカー（名前から）','文字列','g'],['cmodel','端末の機種（名前から）','文字列','g'],['cplatform','プラットフォーム（名前から）','文字列','g'],['cnetwork','ネットワーク種別（名前から）','文字列','g'],['ctheme','テーマ（名前から）','文字列','g'],['cplayer','プレーヤー種別（名前から）','文字列','g'],['cchip','意味は未確認','-','u'],['ccappver','意味は未確認','-','u'],['ccrv','意味は未確認','-','u'],['cfrmver','意味は未確認','-','u'],['crqyear','意味は未確認','-','u'],['caoe','意味は未確認','-','u'],['capsv','意味は未確認','-','u']]],
+['o-muted','mutedAutoplay の options','すべて省略可。videoId と embedConfig は、省略すると現在の動画の値を使う。durationMode は省略すると未指定になる',[
+['videoId','ミュートで読み込む動画ID','文字列','c'],['durationMode','ミュート自動再生の継続時間モード','値は未確認','c'],['embedConfig','埋め込み設定','文字列 / オブジェクト','c']]],
+['o-rect','getVideoContentRect / getPlayerSize / getSize の返り値','',[
+['left','映像領域の左位置（getVideoContentRect のみ）','px','c'],['top','映像領域の上位置（getVideoContentRect のみ）','px','c'],['width','幅','px','c'],['height','高さ','px','c']]]
+];
+
+const EVT_SHORT=[["o-ev-pub", "イベント（一般公開）"], ["o-ev-tru", "イベント（信頼済み以上）"], ["o-ev-int", "イベント（内部のみ）"], ["o-ev-cls", "イベント（クラス版のみ）"]];
+const OSHORT={'o-playervars':['playerVars の許可キー','arg'],'o-loadvideobyid':['動画の読み込み指定','arg'],'o-loadplaylist':['プレイリストの読み込み指定','arg'],'o-looprange':['ループ範囲 range','both'],'o-spherical':['360°動画の properties','both'],'o-updateplaylist':['updatePlaylist の playlist','arg'],'o-timeopts':['時間取得のオプション','arg'],'o-unifiedseek':['統合シークの options','arg'],'o-shorts':['ショート自動送りの options','arg'],'o-videodata-ext':['getVideoData（一般公開版）','ret'],'o-videodata-int':['getVideoData（追加項目）','ret'],'o-playerstate':['プレーヤー状態','ret'],'o-progress':['再生の進み具合','ret'],'o-sequence':['セグメント位置','ret'],'o-storyboardlevel':['ストーリーボードの段階','ret'],'o-quality':['画質キーと解像度','both'],'o-frame':['ストーリーボードの1コマ','ret'],'o-env':['updateEnvironmentData の data','arg'],'o-muted':['mutedAutoplay の options','arg'],'o-rect':['映像・プレーヤーの寸法','ret']};
+EVT_SHORT.forEach(([k,v])=>OSHORT[k]=[v,'ev']);
+const OBJT=Object.fromEntries(Object.entries(OSHORT).map(([k,v])=>[k,v[0]]));
+const LK={};
+const addLK=(ms,arg,id)=>ms.split(' ').forEach(m=>LK[m+'.'+arg]=id);
+addLK('loadVideoById cueVideoById preloadVideoById','videoId','o-loadvideobyid');
+addLK('loadVideoByUrl cueVideoByUrl','mediaContentUrl','o-loadvideobyid');
+addLK('loadPlaylist cuePlaylist','list','o-loadplaylist');
+addLK('loadVideoByPlayerVars cueVideoByPlayerVars preloadVideoByPlayerVars enqueueVideoByPlayerVars queueNextVideo','playerVars','o-playervars');
+addLK('setLoopRange','range','o-looprange');addLK('setSphericalProperties','properties','o-spherical');
+addLK('updatePlaylist','playlist','o-updateplaylist');addLK('getCurrentTime getDuration','playerType','o-timeopts');
+addLK('getCurrentTimeForUx getDurationForUx','options','o-timeopts');addLK('initiateUnifiedSeek','options','o-unifiedseek');addLK('setShortsAutoAdvancedEnabled','options','o-shorts');
+addLK('updateEnvironmentData','data','o-env');addLK('mutedAutoplay','options','o-muted');
+addLK('loadVideoById cueVideoById preloadVideoById loadVideoByUrl cueVideoByUrl loadPlaylist cuePlaylist setPlaybackQuality','suggestedQuality','o-quality');
+addLK('setPlaybackQualityRange','min','o-quality');addLK('setPlaybackQualityRange','max','o-quality');
+const RET={addEventListener:['o-ev-pub','o-ev-tru','o-ev-int','o-ev-cls'],removeEventListener:['o-ev-pub','o-ev-tru','o-ev-int','o-ev-cls'],getVideoData:['o-videodata-ext','o-videodata-int'],getPlayerStateObject:['o-playerstate'],getProgressState:['o-progress'],getPlaylistSequenceForTime:['o-sequence'],getCurrentPlaylistSequence:['o-sequence'],getStoryboardLevel:['o-storyboardlevel'],getStoryboardFrame:['o-frame'],getVideoContentRect:['o-rect'],getPlayerSize:['o-rect'],getSize:['o-rect'],getPlaybackQuality:['o-quality'],getAvailableQualityLevels:['o-quality'],getLoopRange:['o-looprange'],getSphericalProperties:['o-spherical']};
+const lk=(id,t)=>`<a class="ol" href="#${id}">${t}</a>`;
+const USED={};Object.entries(LK).forEach(([k,id])=>(USED[id]=USED[id]||new Set()).add(k.split('.')[0]));
+Object.entries(RET).forEach(([m,l])=>l.forEach(id=>(USED[id]=USED[id]||new Set()).add(m)));
+// 引数表の補足。呼び出し方ごとの表にするため、足りない行を足し、版を名指しする注記を外す
+const argRow=(m,n)=>(A[m]||[]).find(x=>x[0]===n);
+[['seekTo',['c','内部用（意味は未確定）。内部のシーク処理へそのまま渡る','未確定','省略可']],
+ ['seekTo',['playerType','対象のプレーヤー','1=本編 / 2=広告','省略可・1']],
+ ['seekTo',['seekSource','シークの発生元を表すコード','数値','省略可']],
+ ['seekBy',['allowSeekAhead','seekTo と同じ','true / false','省略可・true（false 以外は真扱い）']],
+ ['seekBy',['c','内部用（意味は未確定）','未確定','省略可']],
+ ['seekBy',['seekSource','シークの発生元を表すコード','数値','省略可']],
+ ['seekBy',['playerType','対象のプレーヤー','1=本編 / 2=広告','省略可（現在のプレーヤー）']],
+ ['loadVideoById',['playerType','読み込み先のプレーヤー','1=本編 / 2=広告','省略可']],
+ ['cueVideoById',['playerType','対象のプレーヤー','1=本編 / 2=広告','省略可']],
+ ['cuePlaylist',['suggestedQuality','希望画質','画質キー','省略可']],
+ ['getOption',['playerType','対象のプレーヤー','1=本編 / 2=広告','省略可']]
+].forEach(([m,r])=>{if(!argRow(m,r[0]))A[m].push(r)});
+[['playVideo','playerType',1,'（クラス版のみ）',''],['playVideo','reason',1,'（クラス版のみ。名前は推測）','（名前は推測）'],
+ ['stopVideo','a',1,'（登録版のみ）',''],['stopVideo','playerType',1,'（クラス版のみ）',''],
+ ['isAtLiveHead','playerType',1,'（クラス版の第1引数）',''],
+ ['getVideoLoadedFraction','playerType',1,'（一般公開版は引数なし）',''],['getPlayerState','playerType',1,'（一般公開版は引数なし）',''],
+ ['getAudioTrack','playerType',2,'（外部は引数なし）',''],['getPlaybackQuality','playerType',2,'（外部は引数なし）',''],['getAvailableQualityLevels','playerType',2,'（外部は引数なし）',''],
+ ['loadVideoByUrl','playerType',2,'（外部は 1 固定）',''],['cueVideoByUrl','playerType',2,'（外部は 1 固定）',''],['preloadVideoById','playerType',2,'（外部は 1 固定）',''],
+ ['setAudioTrack','playerType',2,'（登録版は 1 固定）',''],['setPlaybackQualityRange','playerType',2,'（登録版は 1 固定）',''],
+ ['nextVideo','a',2,'（内部版のみ）',''],['nextVideo','b',2,'（内部版のみ）',''],['previousVideo','a',2,'（内部版のみ）',''],
+ ['getVideoData','playerType',1,'（登録版・信頼済み版）',''],['getVideoData','options',1,'（クラス版）',''],
+ ['getVideoId','playerType',1,'（登録版）',''],['getVideoId','options',1,'（クラス版）',''],['getCpn','playerType',1,'（登録版）',''],['getCpn','options',1,'（クラス版）',''],
+ ['setMacroMarkers','player',1,'。登録版では指定せず、プレーヤー自身に固定される',''],['setMacroMarkers','player',3,'クラス版のみ必須','必須'],
+ ['setPlaybackQuality','suggestedQuality',3,'（外部版は何も起きない）',''],
+ ['preloadVideoByPlayerVars','e',2,'。信頼済み版と登録版からは渡せない',''],
+ ['preloadVideoByPlayerVars','playerVars',2,'信頼済み版は許可キーのみ','動画の設定オブジェクト']
+].forEach(([m,n,i,a,b])=>{const r=argRow(m,n);if(r)r[i]=r[i].replace(a,b)});
+Object.assign(argRow('addCueRange','color'),['color','マーカーの色','数値（例 0xff0000）。文字列の "#ff0000" など数値でない値は目印なし。0 は色の指定なし扱い','省略可（目印なし）']);
+if(V.addCueRange)V.addCueRange[0]='(id, start, end, color, style)';
+// 引数表の行名と違う名前で書かれた引数
+const ALIAS={setLoopVideo:{boolean:'loop'},setShuffle:{boolean:'shuffle'},setLoop:{boolean:'loop'},setFauxFullscreen:{boolean:'enabled'},setCenterCrop:{boolean:'enabled'},
+ setVolume:{b:'persist'},mute:{a:'persist'},unMute:{a:'persist'},setPlaybackRate:{b:'save'},getDebugText:{a:'verbose'},forceExperimentFlagsForTesting:{'{flagName: value}':'flags'}};
+// 呼び出し方ごとに内容が変わる欄（1=意味 2=範囲 3=省略時）
+const ARG_NOSAVE={3:'省略可・保存しない'};
+const OVR={setVolume:{'信頼済み':{persist:ARG_NOSAVE},'内部（登録版）':{persist:ARG_NOSAVE}},
+ mute:{'信頼済み':{persist:ARG_NOSAVE},'内部（登録版）':{persist:ARG_NOSAVE}},unMute:{'信頼済み':{persist:ARG_NOSAVE},'内部（登録版）':{persist:ARG_NOSAVE}},
+ setPlaybackQuality:{'一般公開':{suggestedQuality:{1:'固定する画質。この呼び出し方は中身が空で、指定しても何も起きない',3:'省略可（何も起きない）'}}},
+ preloadVideoByPlayerVars:{'信頼済み':{playerVars:{2:'許可キーのみ'}}}};
+const modRange=(pub,rest)=>({'一般公開':pub,'信頼済み':rest,'内部':rest,'内部（クラス版）':rest,'内部（登録版）':rest});
+const byL=(n,o)=>Object.fromEntries(Object.entries(o).map(([l,t])=>[l,{[n]:{2:t}}]));
+Object.assign(OVR,{
+ loadModule:byL('moduleName',modRange('"captions"','"captions" / "annotations_module"')),
+ unloadModule:byL('moduleName',modRange('"captions"','"captions" / "annotations_module"')),
+ getOptions:byL('module',modRange('"captions"（ほかの名前は null）','"captions" / "ad" / "remote" / "annotations_module" / "creatorendscreen" / "unplugged" / "kids"')),
+ getOption:byL('module',modRange('"captions"','"captions" など（全モジュールが対象）')),
+ setOption:byL('module',modRange('"captions"','"captions" / "ad" / "kids" など'))});
+{const r=argRow('cueVideoById','suggestedQuality');if(r)r[2]='画質キー'}
+const sigArgs=sig=>{const t=sig.trim().replace(/^\(/,'').replace(/\)$/,'');const out=[];let cur='',d=0;
+ for(const c of t){if(c==='{')d++;if(c==='}')d--;if(c===','&&!d){out.push(cur);cur=''}else cur+=c}
+ out.push(cur);return out.map(x=>x.trim()).filter(Boolean).map(x=>x.startsWith('{')?x:x.split(' / ')[0].split('=')[0].trim())};
+const AHEAD='<tr><th>引数</th><th>意味・単位</th><th>値の範囲</th><th>省略時</th></tr>';
+function vtable(m,v){const names=sigArgs(v.sig);if(!names.length)return '<p class="vn noarg">この呼び出し方では引数を指定できません。</p>';
+ return `<table class="at">${AHEAD}${names.map(p=>{const n=(ALIAS[m]||{})[p]||p,row=argRow(m,n),o=((OVR[m]||{})[v.l]||{})[n]||{};
+  const x=row?row.map((c,i)=>o[i]??c):[n,'—','—','—'];
+  return `<tr${row?'':' data-miss="1"'}>`+x.map((c,i)=>`<td>${i?esc(c):'<code>'+esc(c)+'</code>'+(n!==p&&!p.startsWith('{')&&p!=='boolean'?'<small class="al">（'+esc(p)+'）</small>':'')+(LK[m+'.'+c]?' '+lk(LK[m+'.'+c],'オブジェクト詳細'):'')}</td>`).join('')+'</tr>'}).join('')}</table>`}
+const atable2=n=>`<table class="at"><tr><th>引数</th><th>意味・単位</th><th>値の範囲</th><th>省略時</th></tr>${A[n].map(x=>'<tr>'+x.map((c,i)=>`<td>${i?esc(c):'<code>'+esc(c)+'</code>'+(LK[n+'.'+c]?' '+lk(LK[n+'.'+c],'オブジェクト詳細'):'')}</td>`).join('')+'</tr>').join('')}</table>`;
+const DET=Object.fromEntries(`playVideo|動画を再生する。|再生状態が変わり、onStateChange が発行される（公式の挙動）。||なし
+pauseVideo|動画を一時停止する。広告の再生中は、一時停止できる広告でない限り無視される。|再生状態が変わり、onStateChange が発行される（公式の挙動）。||なし
+stopVideo|再生を止めて、同じ動画IDを読み込み前（cued）の状態に戻す。通信中の読み込みも止める。|動画データが作り直される。設定によっては "pageTransition" イベントが発行される。||なし
+seekTo|指定した秒へ移動する。|区間ループの範囲外へ移動するとループが解除される。ミュート自動再生中、広告でシークできないとき、シークできない動画のときは何も起きない。|チャプター移動のアニメ付きシーク（seekSource 3）の内部で使われている。|なし
+seekBy|現在位置から指定した秒だけ進む、または戻る。|seekTo と同じ（同じ内部処理に渡される）。||なし
+seekToLiveHead|ライブ配信の最新位置へ移動する。|ライブでなければ何もしない。||なし
+seekToStreamTime|ストリーム時刻で本編を移動する。|シークできない広告や動画では無視される。seekTo にあるミュート自動再生中などの判定は通らない。||なし
+requestSeekToWallTimeSeconds|ライブ配信を UTC の時刻で指定して移動する。|内部で "requestUtcSeek" が発行される。UTC シークに失敗すると、フォールバックの位置へ移動する。||なし
+seekToChapterWithAnimation|チャプター番号を指定して移動し、アニメを出す。|アニメ表示とシークを行う。範囲外の番号は無視される。||なし
+seekToTimeWithAnimation|ミリ秒の位置とラベルを指定して移動し、アニメを出す。|アニメ表示とシーク（seekSource 3）を行う。プレーヤーのUIが無いと何もしない。||なし
+renderChapterSeekingAnimation|チャプター移動のアニメを表示する。|アニメだけで、シークはしない。UIが無いと何もしない。|区間ループの再開時（direction 0）と、チャプター移動の処理から呼ばれている。|なし
+initiateUnifiedSeek|ダブルタップシークのUI（左右のアイコン）を表示する。|hideSeekUiTimeout のあとにUIが隠れる。||なし
+haltUnifiedSeek|ダブルタップシークのUIの表示を止める。|||なし
+getCurrentTime|現在の再生位置を返す。|||秒の数値。リモート再生中はリモート側の値。クラスのメソッドは、条件により cued 状態で startSeconds を返す。
+getDuration|動画の長さを返す。|||秒の数値。進捗バーの境界（UTC）があれば (終端 − 開始) / 1000。
+getVideoLoadedFraction|バッファ済みの割合を返す。|||0〜1 の数値。
+getPlayerState|再生状態を返す。|||数値。-1=未開始、0=終了、1=再生中、2=一時停止、3=バッファ中、5=cued（公式）。
+getPlayerStateObject|再生状態の詳細をオブジェクトで返す。||再生ボタンなどの画面部品や、OSのメディア操作の状態表示。|登録版は11項目の真偽値オブジェクト（オブジェクトタブの表を参照）。クラス版は内部の状態オブジェクト。
+getProgressState|再生位置・長さ・シーク範囲などをまとめて返す。||シークバーや時間表示の更新、数字キーでのシーク位置の計算。|15項目のオブジェクト（オブジェクトタブの表を参照）。
+isAtLiveHead|ライブの最新付近かを判定する。|||真偽。ライブでなければ false。
+setLoopRange|区間ループを設定する。null で解除。|内部で id "looprange" の時間範囲として登録される。|クリップ設定（開始・終了）を持つ動画の読み込み時に、ループ範囲を設定する処理から呼ばれている。|なし
+getLoopRange|設定中の区間ループを返す。|||{startTimeMs, endTimeMs, postId, type}。未設定なら null。
+setLoopVideo|動画1本をループ再生するかを設定する。|||なし
+getLoopVideo|1本ループの設定を返す。|||真偽。
+addCueRange|時間範囲を登録し、その範囲に入る・出るときにイベントを出す。|範囲に到達するとイベントが発行される。|style に "chapter" や "ad" を指定でき、チャプターや広告の目印に使える。|なし
+removeCueRange|addCueRange で登録した範囲を削除する。|||なし
+loadVideoById|動画IDを指定して読み込み、再生を始める。|現在の動画が置き換えられる。状態変化のイベントが発行される。外部から呼ぶと、内部の再生開始フラグも立つ。||videoId が空のときは false。それ以外は返り値なし。
+cueVideoById|動画IDを指定して読み込む。再生は始めない。|現在の動画が置き換えられる。||なし
+loadVideoByUrl|URLを指定して読み込み、再生を始める。|URLから動画IDを取り出せないと、videoId が null のまま読み込みに進む。||なし
+cueVideoByUrl|URLを指定して読み込む。再生は始めない。|loadVideoByUrl と同じ。||なし
+loadVideoByPlayerVars|playerVars を渡して動画を読み込む。|playerType 2 だと広告用プレーヤーへ読み込む。サーバー挿入広告の本編では広告側への読み込みが拒否される。|広告枠（SLOT_TYPE_PLAYER_BYTES）の描画処理が、広告を (playerVars, false, 2) で読み込んでいる。|サーバー挿入広告の本編で広告側へ読み込もうとしたときは false。
+cueVideoByPlayerVars|playerVars を渡して動画を読み込む。再生は始めない。playlist / list / api のキーがあるとプレイリスト扱いになる。|playerVars が不正だと何もしない。|広告のリセット（{videoId: "empty_video"}, 2）や、広告の用意に使われている。|なし
+preloadVideoByPlayerVars|次に再生する動画を先読みし、キャッシュに置く。|先読み結果が cacheSeconds 秒（既定 3600）キャッシュされる。同じ条件で呼ぶと既存のキャッシュが使われる。|広告の先読みが (playerVars, 2, 300) で呼んでいる。|なし
+preloadVideoById|動画IDを指定して先読みする。|埋め込み側のフラグ allowPreloadVideoById が無効だと何もしない。||なし
+queueNextVideo|次の動画の先読み候補に登録する。|登録できなければ preloadVideoByPlayerVars と同じ先読みになる。||なし
+enqueueVideoByPlayerVars|動画をキューに入れる。||| なし
+clearQueue|キューを空にする。|待っている処理は "Queue cleared" で拒否される。||なし
+loadPlaylist|プレイリストを読み込み、再生を始める。|現在の動画が置き換えられる。外部から呼ぶと内部の再生開始フラグも立つ。||なし
+cuePlaylist|プレイリストを読み込む。再生は始めない。|||なし
+nextVideo|プレイリストの次の動画へ進む。|外部プレイリストモードでは "onPlaylistNext" を発行するだけ。リモート再生中はリモート側へ転送する。プレイリストが無ければ何もしない。||なし
+previousVideo|プレイリストの前の動画へ戻る。|外部プレイリストモードでは "onPlaylistPrevious" を発行するだけ。リモート再生中はリモート側へ転送する。プレイリストが無ければ何もしない。||なし
+playVideoAt|プレイリストの n 番目を再生する。|||なし
+setShuffle|プレイリストのシャッフルを設定する。|プレイリストが無いと何もしない。||なし
+setLoop|プレイリストのループを設定する。|||なし
+getPlaylist|プレイリストの動画IDの配列を返す。|||文字列の配列。プレイリストが無ければ null。
+getPlaylistIndex|プレイリスト内の現在位置を返す。|||0 始まりの数値。プレイリストが無ければ -1。
+getPlaylistId|プレイリストのIDを返す。|||文字列。無ければ null。
+updatePlaylist|プレイリスト情報を外から差し替える。|プレイリストIDが変わると新規扱いになる。完了後に "onPlaylistUpdate" が発行される。||なし
+setAutonav|自動再生（次の動画へ自動で進む）を設定する。|setAutonavState(2 か 1) を呼ぶ。||なし
+setAutonavState|自動再生の状態を 1（オフ）か 2（オン）で設定する。|||なし
+setVolume|音量を設定する。|音量が変わると onVolumeChange が発行される。一般公開版は保存しない。クラス版は既定で保存する（sessionStorage と、30日期限の localStorage）。||なし
+getVolume|現在の音量を返す。|||0〜100 の数値。
+mute|ミュートにする。|外部版は状態を保存しない。||なし
+unMute|ミュートを解除する。|ミュート自動再生中は何もしない。音量は max(5, 現在の音量) になる。||なし
+isMuted|ミュート中かを返す。|||真偽。
+mutedAutoplay|ミュート自動再生で動画を読み込み直す。|"onMutedAutoplayStarts" が発行される。start は最初に呼んだ時点の位置を保持して使う。||なし
+getAudioTrack|現在の音声トラックを返す。|||トラックのオブジェクト。選択中が無ければ既定のトラック。
+setAudioTrack|音声トラックを切り替える。|切り替え後に音声機能（DRC・ボイスブースト・高音質）の状態が再計算される。||なし
+getAvailableAudioTracks|選べる音声トラックの一覧を返す。|||トラックのオブジェクトの配列。
+setDrcUserPreference|音量の均一化（DRC）の設定を保存する。|localStorage の "yt-player-drc-pref" に1年保存される。値が変わると音声フォーマットが選び直される。||なし
+getDrcUserPreference|DRC の設定値を返す。|||数値。保存値が無ければ 1。
+setVoiceBoostUserPreference|ボイスブースト（音声強調）の設定を保存する。|localStorage の "yt-player-voice-boost" に10年保存される。値が変わると音声フォーマットが選び直される。||なし
+getVoiceBoostUserPreference|ボイスブーストの設定値を返す。|||数値。未設定や機能が無効な構成では 0。
+setUserAudioQualitySetting|音声品質の設定を保存する。|localStorage の "yt-player-audio-quality-setting" に保存される。高音質トラックのある動画では選び直される。||なし
+getUserAudioQualitySetting|音声品質の設定値を返す。|||数値。保存値が無ければ 2。
+getVoiceBoostState|ボイスブーストの適用状態を返す。|||数値。0=適用中、1=適用されない、2〜6=他の機能が優先されて使えない。
+getAudioTrackState|音声トラック選択の適用状態を返す。|||getVoiceBoostState と同じ種類の数値。
+getAudioQualitySettingState|音声品質設定の適用状態を返す。|||数値。0=適用中、1=適用されない、2〜6=他の機能が優先されて使えない。
+isSubtitlesOn|字幕がオンかを返す。|||真偽。字幕モジュールが無ければ false。
+setPlaybackRate|再生速度を設定する。|onPlaybackRateChange が発行される。クラス版は b が真だと sessionStorage に保存する。||なし
+getPlaybackRate|現在の再生速度を返す。|||数値の倍率。
+getAvailablePlaybackRates|選べる再生速度を返す。|||数値の配列。
+setPlaybackQuality|画質を指定する。|クラス版は setPlaybackQualityRange と同じ。一般公開版と登録版は何も起きない。||なし
+setPlaybackQualityRange|画質の下限と上限を指定する。|フォーマット一覧があるとき、localStorage の "yt-player-quality" に360日保存される。||なし
+getPlaybackQuality|現在の画質を返す。|||画質キーの文字列。データが無ければ "unknown"。auto のときは映像サイズから推定する。
+getAvailableQualityLevels|選べる画質キーを返す。|||文字列の配列。auto は末尾。
+getAvailableQualityLabels|選べる画質の表示名を返す。|||文字列の配列。
+getPlaybackQualityLabel|現在の画質の表示名を返す。|||文字列。無ければ ""。
+getStoryboardFormat|ストーリーボード（シークバーのサムネ）の仕様文字列を返す。|||文字列。情報が無ければ null。
+getStoryboardFrame|指定位置のサムネの座標とURLを返す。|||{url, column, row, columns, rows, width, height}。データ無しや範囲外は null。
+getStoryboardFrameIndex|指定位置のサムネのフレーム番号を返す。|||数値。データ無しや段階が不正なら -1。
+getStoryboardLevel|サムネの段階の情報を返す。|||{index, intervalMs, maxFrameIndex, minFrameIndex}。範囲外は null。
+getNumberOfStoryboardLevels|サムネの段階の数を返す。|||数値。データ無しは 0。
+setSphericalProperties|360°動画の視点を設定する。|||なし
+getSphericalProperties|360°動画の現在の視点を返す。|||{yaw, pitch, roll, fov}（公式）。
+updateCinematicSettings|シネマティック設定の状態を更新する。|設定メニューの項目に反映され、"onCinematicSettingsVisibilityChange" が発行される。||なし
+setSize|プレーヤーのサイズを再計算する。|引数は使われない。||なし
+getSize|プレーヤー要素のサイズを返す。|||{width, height}。
+getPlayerSize|プレーヤーのサイズを返す。|||{width, height}。
+getVideoContentRect|映像が表示されている矩形を返す。||ショート表示でのボタンや余白の位置合わせ。|{left, top, width, height}。
+toggleFullscreen|全画面表示を切り替える。|||なし
+isFullscreen|全画面表示中かを返す。|||真偽。
+getVideoData|現在の動画の情報を返す。|||オブジェクト（オブジェクトタブの表を参照）。外部版は video_id, author, title など。
+getVideoId|動画IDを返す。|||文字列。
+getVideoUrl|動画のURLを返す。|||文字列。外部版は制限モードでは ""。
+getVideoEmbedCode|埋め込み用の iframe の文字列を返す。|||文字列。制限モードでは ""。
+getCpn|再生セッションIDを返す。|||文字列。
+getPresentingPlayerType|現在表示中のプレーヤーの種別を返す。|||数値。1=本編、2=広告。
+getPlayerResponse|プレーヤー応答のJSONを返す。|||オブジェクト。
+getWatchNextResponse|次に見る動画の応答のJSONを返す。|||オブジェクト。
+getHeartbeatResponse|ハートビートの応答のJSONを返す。|||オブジェクト。
+addEventListener|イベントを購読する。|外部用の購読リストに登録される。||なし
+removeEventListener|イベントの購読を解除する。|外部用の購読リストから解除される。内部用とは別のリスト。||なし
+loadModule|モジュール（字幕など）を読み込む。|||なし
+unloadModule|モジュールを外す。|||なし
+setOption|モジュールの設定を変える。|||なし
+getOption|モジュールの設定値を返す。|||設定値。動画データが無いと {}。
+getOptions|モジュール名の一覧、または指定モジュールの設定名の一覧を返す。|||配列。該当するモジュールが無ければ null。
+destroy|プレーヤーを破棄する。|||なし
+handleExternalCall|名前を指定して外部向けメソッドを実行する入口。|信頼済み専用のAPIは、検証に通らないと例外になる。||呼ばれたメソッドの結果。
+isExternalMethodAvailable|名前を指定して、外部から呼べるメソッドかを判定する。|||真偽。公開APIなら true。信頼済み専用は検証に通った場合だけ true。
+getApiInterface|外部から呼べるメソッド名の一覧を返す。|||文字列の配列。
+getInternalApiInterface|内部向けを含むメソッド名の一覧を返す。|||文字列の配列。
+getTrustedApi|信頼済み専用のメソッド名の一覧を返す。|||文字列の配列。
+updateVideoData|現在の動画データを更新する。|replace が偽だと一部の項目だけ更新して "dataupdated" を発行する。真だと全体を置き換える。||なし
+updateEnvironmentData|設定に環境情報を上書きする。|クライアント情報を起動後に変えると警告ログが出る。値は反映される。||なし
+highlightSettingsMenuItem|設定メニューを開いて強調する。|"menu_item_cinematic_lighting" ならその項目をアニメ付きで強調する。||なし
+openSettingsMenuItem|設定メニューの項目を開く。|偽の値だと何もしない。"menu_item_video_quality_advanced" は詳細画質、"menu_item_sleep_timer" はスリープタイマーを開く。||なし
+setCommentsButton|全画面の操作欄にコメント用のボタンを差し込む。|前のボタンは外れる。該当のUIが無いと何もしない。|プレーヤーを埋め込むアプリが、全画面の操作欄にボタンを置くための入口。|なし
+setDescriptionButton|全画面の操作欄に概要欄用のボタンを差し込む（先頭に追加）。|setCommentsButton と同じ。||なし
+setVideoTimeLeft|スリープタイマー設定メニューの「動画の最後」の補足表示を書き換える。|メニューが未生成なら無視される。|スリープタイマー設定メニュー。|なし
+setSleepTimerTimeLeft|スリープタイマー設定メニューの、タイマー行の補足表示を書き換える。|メニューが未生成なら無視される。|スリープタイマー設定メニュー。|なし
+setCompositeParam|複合動画（マルチビュー）の状態を保持する。|保持した値が、ハートビートの要求に付く。複合動画でなくなると null に戻る。|ハートビートの要求（"heartbeatRequest" イベント）で使われている。|なし
+prefetchKeyPlay|本編の先読み機能に、先読み要求を登録する。|先読みが無効なときは何も起きない。||なし
+prefetchJumpAhead|本編の先読み機能に、ジャンプ先の先読み要求を登録する。|先読みが無効なときは何も起きない。||なし
+setShortsAutoAdvancedEnabled|ショートの自動送りの設定を保持する。|値を保持するだけ。||なし
+addEmbedsConversionTrackingParams|埋め込み経由のコンバージョン計測用パラメータを、渡したオブジェクトへ書き込む。|渡したオブジェクトが書き換わる。||なし
+getLocalTime|メディア時刻（秒）をローカル時刻へ変換する。|||数値。広告挿入配信のとき以外は、渡した値をそのまま返す。
+getPlaylistSequenceForTime|指定位置のセグメント番号を返す。|||{sequence, elapsed}。索引が無ければ null。
+getCurrentPlaylistSequence|現在位置のセグメント番号を返す。|||{sequence, elapsed}。索引が無ければ null。
+getStreamTimeOffset|ストリーム時刻のオフセットを返す。|||秒の数値。オフセットが無ければ 0。
+startSeekCsiAction|シーク操作の計測（CSI）の開始時刻を記録する。|現在時刻が計測用に保存される。|キーボードの Home / End キーでシークする処理が、シークの直前に呼んでいる。|なし
+getMediaReferenceTime|メディアの基準時刻を返す。|||秒の数値。外部版は本編（playerType 1）固定で、取れないときは現在位置にフォールバックする。
+getPlayerMode|プレーヤーのモード情報を返す。|||オブジェクト。動画データが特定の条件のとき {pfp: {enableIma, autoplay, mutedAutoplay}}、そうでなければ {}。
+cancelPlayback|再生を中止する。|広告モジュールが作られていれば破棄し、本編を止める。終了画面が出ていれば、その表示状態も戻す。||なし
+cancelMediaRequests|メディア（動画データ）の取得を中断する。|ローダーが一時停止され、取得が止まる。||ローダーが無ければ false。
+getAccumulatedWatchTime|再生セッションごとの累積視聴時間を返す。|||{cpn, accumulatedWatchTimeMillis}。セッションが無ければ null。
+getVideoBytesLoaded|バッファ済みの量を返す旧API。|||バイト数ではなく割合（getVideoLoadedFraction と同じ 0〜1）。
+getVideoBytesTotal|動画の合計バイト数を返す旧API。|||常に 1。
+getVideoStartBytes|開始バイト位置を返す旧API。|||常に 0。
+setUpPositionSyncInterval|オフラインモジュールに再生位置の同期の設定を渡す。|モジュールが無ければ何もしない。渡し先がこの base.js に無く、引数の意味は未確定。||なし
+clearVideo|映像をクリアする。|中身が空の関数で、何も起きない。||なし
+supportsGaplessAudio|ブラウザが音声のギャップレス再生に対応しているかを返す。|||真偽。ブラウザの種類とバージョンで決まる。
+supportsGaplessShorts|ショートのギャップレス再生を使えるかを返す。|||真偽。実験フラグと端末の条件で決まる。
+isGaplessTransitionReady|次の動画への切り替えの準備ができているかを返す。|||真偽。
+confirmYpcRental|レンタル動画の有効化（確認）を本編プレーヤーに知らせる。|本編プレーヤーに "ypcRentalActivation" が渡される。||なし
+syncVolume|保存されている音量とミュート状態をプレーヤーに反映する。|保存はし直さない。||なし
+isMutedByMutedAutoplay|ミュート自動再生によってミュートされているかを返す。||ミュート自動再生中の通知UIが、クリックでミュート解除（unMute）するかの判定に使っている。|真偽。
+isMutedByEmbedsMutedAutoplay|埋め込みのミュート自動再生中かを返す。||キーボードショートカットの処理が、ミュート自動再生中は許可されたキー以外を無視するために使っている。|真偽。
+toggleSubtitles|字幕モジュールのメソッドに値を渡して、字幕を切り替える。|字幕モジュールが無ければ何もしない。渡し先がこの base.js に無く、引数の意味は未確定。||なし
+toggleSubtitlesOn|字幕モジュールのメソッドに値を渡して、字幕をオンにする。|字幕モジュールが無ければ何もしない。渡し先がこの base.js に無く、引数の意味は未確定。||なし
+updateSubtitlesUserSettings|字幕の見た目の設定を更新する。|字幕モジュールの設定が書き換わる。|字幕の設定メニューが、1項目ずつ {項目名: 値} の形で呼んでいる。|なし
+getSubtitlesUserSettings|字幕の見た目の設定を返す。|||オブジェクト。字幕モジュールが無ければ null。
+resetSubtitlesUserSettings|字幕の見た目の設定を初期値に戻す。|字幕モジュールが読み込まれていないと、エラーになる（存在確認がない）。|字幕の設定メニューの「リセット」操作が呼んでいる。|なし
+getCaptionWindowContainerId|字幕を表示する要素のIDを返す。|||文字列。字幕モジュールが無ければ ""。
+hasDrcAudioTrack|DRC（音量の均一化）に対応した音声フォーマットがあるかを返す。||音声設定メニューが、DRC の項目を有効にするかの判定に使っている。|真偽。
+getDrcState|DRC の適用状態を返す。|||数値。0=適用中、1=適用されない、2〜6=他の機能が優先されて使えない。
+resetSleepTimerMenuSettings|スリープタイマーの設定を「オフ」に戻す。|メニュー項目が未生成なら何もしない。|スリープタイマーの設定メニュー。|なし
+getAvailableQualityData|選べる画質の詳細データを返す。|||配列。動画データが無ければ []。有料機能で制限された画質の情報も含む。
+getAvailableQualityDataAndMessaging|画質データと案内文言をまとめて返す。|||{qualityData, qualityMessagingFormattedString}。案内文言は現状 undefined。
+getPreferredQuality|希望の画質を返す。|||画質キーの文字列。取れないときは "unknown"。
+getUserPlaybackQualityPreference|ユーザーが選んだ画質の設定を返す。|||画質キーの文字列。
+getMaxPlaybackQuality|再生できる最大の画質を返す。|||画質キーの文字列。フォーマット情報が無ければ "unknown"。
+getVideoAspectRatio|映像のアスペクト比を返す。||映像の表示領域の計算や、画面の向きを固定する処理が使っている。|数値（幅 ÷ 高さ）。
+getStatsForNerds|「詳細統計情報」の表示用データを返す。|||オブジェクト（内容は未確認）。
+setFauxFullscreen|擬似的な全画面表示にする、または解除する。|内部の全画面モードが 2（擬似）か 0（なし）になる。一般公開版は埋め込み側のフラグ allowSetFauxFullscreen が必要（信頼済み版は確認しない）。||なし
+setAppFullscreen|アプリ側の全画面表示にする、または解除する。|内部の全画面モードが 4（アプリ）か 0（なし）になる。||なし
+setInternalSize|プレーヤーの内部サイズを設定する。|サイズが変わったときだけ、再計算（resize）される。||なし
+setCenterCrop|映像を中央でトリミングして表示するかを設定する。|再計算（resize）される。一般公開版は実験フラグが有効なときだけ登録され、allowSetCenterCrop の確認は掛からない。||なし
+setGlobalCrop|映像のクロップ方式を設定する。|再計算（resize）される。||なし
+showControls|コントロールを表示する。|プレーヤーのUIが無いと何もしない。|長押しの早送り操作の終了時に呼ばれている。|なし
+hideControls|コントロールを隠す。|プレーヤーのUIが無いと何もしない。|地域制限などで動画が見られないときの処理や、長押しの早送り操作の開始時に呼ばれている。|なし
+wakeUpControls|コントロールを表示し直す。|プレーヤーのUIが無いと何もしない。構成によっては何も起きない（空の処理）。||なし
+showVideoInfo|動画情報のパネルを表示する。|||なし
+hideVideoInfo|動画情報のパネルを隠す。|||なし
+isVideoInfoVisible|動画情報のパネルが表示されているかを返す。|||真偽。
+showPlaybackIcon|再生・一時停止のアイコンを一瞬表示する。|プレーヤーのUIが無いと何もしない。引数は無く、現在の再生状態から表示するアイコンを決める。|映像のクリックで再生・一時停止を切り替える処理が呼んでいる。|なし
+setMinimized|ミニプレーヤーの状態を設定する。|状態が変わると visibilitychange が発行される。ミニ化の状態に応じて、関連モジュールの読み込み・解除が行われる。||なし
+isInline|インライン再生中かを返す。||インライン再生中は画質の上限を480に抑える処理など、20か所ほどで参照されている。|真偽。
+togglePictureInPicture|ピクチャインピクチャを切り替える。|||なし
+showAirplayPicker|AirPlay（再生先の選択）を表示する。|||なし
+getTimelyActionTriggerSource|タイムリーアクション（動画中の提案UI）の発生元を返す。|||文字列。未設定なら "TIMELY_ACTION_TRIGGER_SOURCE_UNKNOWN"。
+updateFullerscreenEduButtonSubtleModeState|全画面の案内ボタンの表示状態を更新する。|中身が空の関数で、何も起きない。||なし
+updateFullerscreenEduButtonVisibility|全画面の案内ボタンの表示・非表示を更新する。|中身が空の関数で、何も起きない。||なし
+isKeyboardDisabled|キーボード操作が無効に設定されているかを返す。||キーボードショートカットの処理が、設定を見て操作を無視するかの判定に使っている。|真偽。
+handleGlobalKeyDown|ページ全体のキー入力を、プレーヤーのキーボードショートカット処理へ渡す。|キーに応じて、シーク・音量・再生などが操作される。Home / End キーはシークの計測を始めてから先頭・末尾へ移動する。ミュート自動再生中は許可されたキー以外を無視する。||なし
+getAdState|広告の状態を返す。|||数値。広告が無い、または情報が無いときは -1。
+isLifaAdPlaying|特定の種別の広告が再生中かを返す。||ライブの「最新へ」ボタンを無効にする処理と、広告の表示位置の調整が使っている。|真偽。
+notifyShortsAdSwipeEvent|ショート広告でスワイプが起きたことを通知する。|"shortsadswipe" イベントが発行される。||なし
+sendAbandonmentPing|再生の離脱を知らせるピングを送る。|統計用の通信が行われる。||なし
+createClientVe|UI計測用の要素（Visual Element）を登録する。|計測が有効な構成のときだけ登録される。|エラー画面のリンクや共有ボタンなど、UI部品の計測登録で、70か所以上から呼ばれている。|なし
+getVisibilityState|プレーヤーの表示状態を数値のコードで返す。||再生統計の送信データを組み立てる処理が使っている。|数値。全画面・ミニ化・インライン・PiP などの組み合わせで決まる。
+shouldSendVisibilityState|表示状態を送信するかを返す。|||常に true。
+updateLastActiveTime|ユーザーの最終操作時刻を更新する。|操作時刻が現在時刻になる。|ブラウザのメディアセッション（再生・一時停止・シーク）の操作ハンドラが、実験フラグが有効なとき呼んでいる。|なし
+reportPlaybackIssue|再生の問題の報告を始める。||「問題を報告」の操作が、フィードバック開始の直前に呼んでいる。|なし
+getFeedbackProductData|フィードバック用のデータを返す。||フィードバック開始時の "onFeedbackStartRequest" イベントの引数として使われている。|オブジェクト。{player_debug_info, player_experiment_ids, player_release, ...} などを含む。
+dismissFeaturedProductOverlay|注目商品のオーバーレイを閉じる。|"featuredproductdismissed" イベントが発行される。||なし
+forceExperimentFlagsForTesting|実験フラグを渡した値で上書きする（テスト用）。|実験フラグが書き換わる。||なし
+getVideoStats|再生統計を返す。|||オブジェクト（内容は未確認）。
+getWebPlayerContextConfig|プレーヤーの設定オブジェクトを返す。||設定を参照する処理から、30か所近く呼ばれている。|オブジェクト。embedsHostFlags や encryptedHostFlags などを含む。
+getAppState|アプリ全体の状態値を返す。|||数値。1 と 6 を特別扱いする処理がある。
+isNotServable|指定した動画が配信できない状態かを返す。|||真偽。動画IDが現在のものと一致し、エラー状態で、エラーコードが特定の種別のときだけ true。
+setSafetyMode|制限付きモードの設定を切り替える。|設定フラグ enableSafetyMode が書き換わるだけ。||なし
+channelSubscribed|チャンネル登録をしたことを、プレーヤーのイベントとして通知する。|"SUBSCRIBE" が発行される。||なし
+channelUnsubscribed|チャンネル登録を解除したことを、プレーヤーのイベントとして通知する。|"UNSUBSCRIBE" が発行される。||なし
+isOrchestrationLeader|複数プレーヤーの連携で、主導側かを返す。||デバッグ用の状態表示と、再生統計のパラメータに使われている。|真偽。
+queueOfflineAction|オフライン関連の操作をキューに入れる。|オフラインモジュールが処理する。||Promise。
+refreshAllStaleEntities|期限切れのオフラインデータを更新する。|オフラインモジュールが更新を行う。||Promise。モジュールが無いと reject される。
+addOrUpdateOnlinePlaybackPosition|再生位置をブラウザ内に保存する。|古い記録は整理される。|再生状態の変化やハートビートに合わせた自動保存でも、同じ保存処理が使われている。|Promise。
+getOnlinePlaybackPosition|保存した再生位置を返す。|||Promise。秒の数値か undefined。
+deleteOnlinePlaybackPosition|保存した再生位置を削除する。|||Promise。
+isEmbedsShortsMode|埋め込みのショート表示にあたるかを返す。|||真偽。
+getReelItemWatchResponse|本編動画の reel_item_watch 応答を返す。|||オブジェクトか null。
+getResolveUrlResponse|本編動画の resolve_url 応答を返す。|||オブジェクトか null。
+setInjectedControls|標準のコントロールを、渡した要素に差し替える。|対応する標準の要素が非表示になる。||なし
+setCompositeVideoOverlayRendererComponent|複合動画のオーバーレイ要素を差し込む。|前の要素は外れる。||なし
+setDocumentPictureInPicture|ドキュメントPiPの状態を設定する。|"documentpictureinpicturechange" が発行される。||なし
+musicDisableUi|UIを無効にするクラスを付ける。|||なし
+musicEnableUi|UIを無効にするクラスを外す。|||なし
+setFullscreenGrid|全画面のグリッドに要素を差し込む。|前の要素は外れる。||なし
+setFreePreviewWatchedDuration|無料プレビューの視聴時間を保持する。|ハートビートの要求に値が付く。||なし
+setFreePreviewUsageDetails|無料プレビューの利用状況を保持する。|ハートビートの要求に値が付く。||なし
+getCurrentTimeForUx|UI表示用の現在位置を返す。中身は getCurrentTime の呼び出しだけ。||シークバーや時間表示の更新。表示中のプレーヤー種別と Eh: false を渡している。|getCurrentTime と同じ（秒の数値）。
+getDurationForUx|UI表示用の動画の長さを返す。中身は getDuration の呼び出しだけ。||シークバー、時間表示、広告の残り時間表示。|getDuration と同じ（秒の数値）。
+addUtcCueRange|UTC時刻で指定した時間範囲を登録する。|本編に時間範囲が追加される。登録できずライブの場合は、保留の一覧に入る。|公開制限（embargo）の区間や stations の区間の登録。|登録できれば true。基準時刻が取れなければ false（保留した場合も false）。
+getEmbeddedPlayerResponse|埋め込みプレーヤー応答のJSONを返す。|||オブジェクト。応答が無ければ null。
+setSizeStyle|サイズ切り替え（シアターモード）ボタンを出すかと、いま広い表示かどうかをプレーヤーに伝える。|"sizestylechange" が発行され、大きさが再計算される。|サイズ切り替えボタンの表示と絵柄の更新。||なし
+setInline|インライン再生の状態を設定する。|表示状態が更新される。|自動画質の上限や、再生位置の保存の判定などがこの状態を参照する。||なし
+setInlinePreview|インラインプレビューの状態を設定する。|setInline と同じ表示状態が更新される。||なし
+setSqueezeback|スクイーズバック表示の状態を設定する。|表示状態が更新される。|||なし
+setMacroMarkers|進捗バーのマーカーのデータを、watch next 応答の代わりとして取り付ける。|"dataupdated" が発行される。|||なし
+changeMarkerVisibility|指定したキーのマーカーの表示・非表示を変える。|"updatemarkervisibility" が発行される。|||なし
+isSameMarkerTypeVisible|指定したマーカーと同じ種類のものが表示中かを返す。||changeMarkerVisibility の追加制限と同じ判定。|真偽。
+insertTimelyActionUi|タイムリーアクションのUI要素を差し込む。|差し込み先の既存の子要素は消える。||なし
+setCreatorEndscreenVisibility|終了画面の表示を切り替える。|||なし
+setCreatorEndscreenHideButton|終了画面を隠すためのボタンを、終了画面のモジュールへ渡す。|||なし
+createServerVe|Visual Element（UI計測用の要素）を登録する。計測情報は setTrackingParams などで別に付ける。|要素の持ち主が破棄されると登録も消える。|終了画面の候補や関連動画の表示などの画面部品。||なし
+destroyVe|Visual Element の登録を解除する。|||なし
+hasVe|Visual Element が登録済みかを返す。|||真偽。
+logClick|Visual Element のクリックを記録する。|"veClickLogged" が発行される。|ボタンなど画面部品のクリック処理。||なし
+logVisibility|Visual Element の表示状態を記録する。|||なし
+setUserEngagement|ユーザー操作の状態を表すと見られる値を設定する（名前からの推測）。|値が変わったときだけ、本編プレーヤーの形式選択が見直される。|||なし
+addShoppingTimelyShelfOverlay|ショッピング棚のオーバーレイ要素を追加する。|class "ytp-timely-shelf-overlay" が付く。||なし
+setAccountLinkState|アカウント連携の状態を、現在の動画データに設定する。|設定後に、再生中プレーヤーの計測側の処理が呼ばれる。|||なし
+updateAccountLinkingConfig|アカウント連携設定の連携済みフラグを更新する。|"videodatachange" が発行される。||なし
+handleGlobalKeyUp|キーを離す操作を、プレーヤーのキー処理へ渡す。|"keyboardserviceglobalkeyup" が発行される。キーによっては次のチャプターへの移動などが起きる。|ページ全体の keyup の処理。||なし
+updateDownloadState|ダウンロード状態の更新をオフラインモジュールに依頼する。|引数の意味は未確認。|||Promise。モジュールが無いと reject される。
+pauseVideoDownload|ダウンロードの一時停止をオフラインモジュールに依頼する。|引数の意味は未確認。モジュールが無いと何も起きない。|||なし
+resumeVideoDownload|ダウンロードの再開をオフラインモジュールに依頼する。|引数の意味は未確認。|||Promise。モジュールが無いと reject される。
+hasHqaAudioTrack|高音質の音声トラックがあるかを返す。|||真偽。
+getPaygatedAudioQualityData|有料で制限されている音質の一覧を返す。|||配列。該当が無ければ []。
+setOverlayVisibility|プレーヤー上のオーバーレイの表示状態が変わったことを、プレーヤー内へ知らせる。|"overlayvisibilitychange" が値をそのまま付けて発行される。メソッド自体は状態を保持しない。|広告モジュールがこのイベントを受け取り、登録された受け手へ渡す。|なし
+setScreenLayer|画面の計測で使うレイヤー番号を設定する。|値を保持するだけで、表示は変わらない。|再生と画面（CSN）を結び付ける記録で、このレイヤーが使われる。未設定（0）のときは、ミニプレーヤーなら 3、それ以外は 0。|なし
+setFullscreenQuickActions|全画面のクイック操作の要素を、プレーヤーに差し込む。|前の要素は外れる。渡した要素に class "ytp-fullscreen-quick-actions" が付く。偽の値なら外すだけ。|全画面のグリッドUIを扱う機能モジュールが登録する。配置方法は実験フラグ web_player_overlay_positioned_layout で変わる。|なし
+setPlayerOverlayVideoDetailsRenderer|全画面で出す動画情報の要素を、プレーヤーに差し込む。|前の要素は外れる。要素に class "ytp-fullscreen-metadata" が付き、標準の全画面タイトルは隠れる。偽の値なら元に戻る。|全画面のグリッドUIを扱う機能モジュールが登録する。上下の位置は実験フラグ delhi_modern_web_player_fullscreen_metadata_bottom で決まる。|なし
+setBlackout|ブラックアウト状態を切り替える。|現在の値と違うときだけ反映し、現在のプレーヤーへ通知する。構成と条件によっては、メディア要素の扱いも切り替わる。|状態は再生の統計にも反映される。|なし
+onAdUxClicked|広告のUI部品がクリックされたことを通知する。|"aduxclicked" が発行される。|広告のボタン、情報アイコン、フィードバックのダイアログなどが呼び、広告モジュールが受け取る。|なし
+logImaAdEvent|IMA（埋め込み側の広告）のイベントを記録する。|"embedsAdEvent" の記録が送られる。埋め込み側で IMA の収益化が許可されていなければ何もしない。|一般公開版は、playerStyle が制限対象の一覧に含まれないときだけ登録される。|なし
+sendVideoStatsEngageEvent|再生統計のエンゲージ記録を送る。|有効な種別なら、指定したプレーヤーの統計に種別を付けて送る。無効な種別なら送らず、コールバックだけを呼ぶ。|有効な種別は、既定の一覧と、環境設定 enabled_engage_types で決まる。|なし
+setTrackingParams|Visual Element（UI計測用の要素）に、トラッキングパラメータを設定する。|計測が有効な構成のときだけ、要素に計測用の情報が付く。パラメータが偽の値なら何も付けない。|UI部品の計測登録。|なし
+logApiCall|外部向けAPIが呼ばれたことを記録する。|対象に選ばれたセッションで、そのメソッド名の初回だけ "webPlayerApiCalled" を送る。対象は実験設定 web_player_api_logging_fraction の割合で抽選される。|handleExternalCall が、外部からの呼び出しのたびに呼ぶ。|なし
+productsInVideoVisibilityUpdated|動画内の商品表示の状態が変わったことを通知する。|"changeProductsInVideoVisibility" が発行される。|商品オーバーレイが受け取り、自分の表示状態を更新する。|なし
+getDebugText|デバッグ情報をまとめた文字列を返す。|||JSON の文字列。再生の統計、画質、日時、origin などを含み、広告用のプレーヤーがあれば "ad" 付きの項目が加わる。引数が真なら、GPUやメディア要素の状態などが加わる。一般公開版は引数なし。
+canPlayType|指定した MIME タイプを、ブラウザの video 要素で再生できるかを調べる。|||真偽。
+dispatchReduxAction|プレーヤー内部のデータストア（エンティティを保持する Redux 型のストア）へ、アクションを送る。|ストアの内容が、アクションに応じて変わる。||なし`.split('\n').map(l=>{const [n,...f]=l.split('|');return [n,f]}));
+const DL=['機能','副作用','使われる場所','返り値'];
+const detH=g=>{const o=g.map(m=>{const f=DET[m];if(!f)return '';const rows=f.map((x,i)=>x.trim()?`<div><b>${DL[i]}:</b> ${esc(x)}</div>`:'').join('');return rows?`<div class="dt">${g.length>1?'<code>'+esc(m)+'</code>':''}${rows}</div>`:''}).join('');return o||'<div class="dt none">詳しい説明は未作成です。</div>'};
+const sg=(c,l,m,v)=>`<span class="b ${c}">${l}</span> <code>${esc(m)}${esc(v[0])}</code>${v[1]?' — '+esc(v[1]):''}`;
+// 条件を満たす環境でだけ登録されるメソッド（base.js の読み取り）
+const COND=Object.fromEntries([
+ [['isEmbedsShortsMode','getReelItemWatchResponse','getResolveUrlResponse'],'埋め込みプレーヤー向けの条件を満たすとき（広告ユニットなどは除く）。'],
+ [['musicDisableUi','musicEnableUi'],'YouTube Music のプレーヤー（クライアント名 WEB_REMIX）。'],
+ [['setFreePreviewUsageDetails','setFreePreviewWatchedDuration'],'YouTube TV 系のプレーヤー（クライアント名 WEB_UNPLUGGED / TV_UNPLUGGED_CAST / TVHTML5_UNPLUGGED のいずれか）。'],
+ [['addOrUpdateOnlinePlaybackPosition','getOnlinePlaybackPosition','deleteOnlinePlaybackPosition'],'実験フラグ（番号 45755760）が有効で、ショートのページではないとき。'],
+ [['setDocumentPictureInPicture'],'通常の WEB 版で、実験フラグ web_watch_pip か web_shorts_pip が有効なとき。'],
+ [['setInjectedControls'],'通常の WEB 版で、実験フラグ web_player_controls_incremental_migration が有効なとき。'],
+ [['setCompositeVideoOverlayRendererComponent'],'実験フラグ web_watch_enable_multiview_manager が有効なとき。'],
+ [['setFullscreenGrid'],'全画面の部品機能（enableFullscreenComponentsFeature）が有効な構成で、さらに実験フラグ web_player_use_external_grid_component が有効なとき。']
+].flatMap(([ms,c])=>ms.map(m=>[m,c])));
+function build(t,g,d,a,show){const ps=[],vs=[],notes=[],tx=[g.join(' '),d,a,t,...g.map(m=>(DET[m]||[]).join(' '))],rets=[];let tb='',ok=0;
+ g.forEach(m=>{const add=(c,l,v)=>vs.push({c,l,m,sig:v[0],note:v[1]||''});
+  if(X[m]){tx.push(X[m][0],X[m][1]);add(tier(m),tier(m)==='tru'?'信頼済み':'一般公開',X[m])}
+  if(TX[m]&&!(X[m]&&TRU.has(m))){tx.push(...TX[m]);add('tru','信頼済み',TX[m])}
+  if(NOTE[m]){tx.push(NOTE[m]);notes.push(NOTE[m])}
+  if(A[m]){tx.push(A[m].map(x=>x.join(' ')).join(' '))}
+  const v=V[m];if(v){ok++;tx.push(v[0],v[1]);add('int',REG[m]?'内部（クラス版）':'内部',v)}else if(Z.has(m)){ok++;add('int',REG[m]?'内部（クラス版）':'内部',['()',''])}
+  if(REG[m]){tx.push(...REG[m]);add('int','内部（登録版）',REG[m])}
+  (RET[m]||[]).forEach(id=>{if(!rets.includes(id))rets.push(id)})});
+ const cond=g.map(m=>COND[m]).find(Boolean)||'';if(cond)tx.push('条件付き',cond);
+ if(vs.length<2)g.forEach(m=>{if(A[m])tb+=atable2(m)});
+ const full=g.every(m=>DET[m]),open=g.some(m=>/未確定|未確認/.test([...(DET[m]||[]),...(V[m]||[]),...(A[m]||[]).flat()].join(' ')));
+ return {t,cond,vs,notes,n:g.join(' / '),g,d:show,hasDet:g.some(m=>DET[m]),det:detH(g),ok,ps,tb,rets,a,st:!full?2:open?1:0,pend:g.some(m=>V[m]&&V[m][0].trim()!=='()'&&!A[m]),tier:tier(g[0]),txt:tx.join(' ').toLowerCase()}}
+names.forEach(t=>D[t].split('\n').forEach(l=>{const [n,d,a]=l.split('|'),ns=n.split(' / ').map(x=>x.trim()),ds=d.split(' / ');
+ const key=m=>JSON.stringify([tier(m),REG[m]||null,TX[m]||null,NOTE[m]||null,V[m]?V[m][0]:Z.has(m)?'()':null,A[m]||null,X[m]?X[m][0]:null,(V[m]||Z.has(m))?null:a]);
+ if(ns.length>1&&ns.every(m=>key(m)===key(ns[0])))ALL.push(build(t,ns,d,a,d));
+ else ns.forEach((m,i)=>ALL.push(build(t,[m],d,a,ds.length===ns.length?ds[i]:d)))}));
+function rowHtml(r){const id=r.g[0],f=DET[id]||[];
+ const field=i=>f[i]&&f[i].trim()?`<div><b>${DL[i]}:</b> ${esc(f[i])}</div>`:'';
+ const rest=[1,2,3].map(field).join('');
+ const seg=r.vs.length>1?`<div class="seg" role="group" aria-label="呼び出し方">${r.vs.map((v,i)=>`<button type="button" data-v="${i}" aria-pressed="${!i}">${v.l}</button>`).join('')}</div>`:`<div class="seg"><span class="b ${r.vs[0]?r.vs[0].c:r.tier}">${r.vs[0]?r.vs[0].l:TL[r.tier]}</span></div>`;
+ const calls=r.vs.map((v,i)=>`<div class="var" data-v="${i}"${i?' hidden':''}><div class="code"><code>${esc(v.m+v.sig)}</code><button type="button" class="copy">コピー</button></div>${v.note?`<p class="vn">${esc(v.note)}</p>`:''}${r.vs.length>1&&A[v.m]?vtable(v.m,v):''}</div>`).join('');
+ const retH=r.rets.length?`<div class="sg"><b>返り値・関連するオブジェクト:</b> ${r.rets.map(i=>lk(i,esc(OBJT[i]))).join(' / ')}</div>`:'';
+ return `<details class="row" id="f-${esc(id)}"><summary title="${esc(r.n)}"><span class="dot ${r.tier}" role="img" aria-label="${TL[r.tier]}"></span><span class="nm">${esc(r.n)}</span><span class="mid"><span class="ds">${esc(r.d)}</span>${r.st===1?'<span class="b gs">未確定あり</span>':''}<span class="tgs">${tagBadges(r)}</span></span><code class="pv">${r.vs[0]?esc(r.vs[0].sig):''}</code></summary><div class="body"><p class="fn">${f[0]?esc(f[0]):esc(r.d)}</p>${r.cond?`<div class="cond"><b>条件付き（登録条件）:</b> ${esc(r.cond)}<small>条件を満たさない環境では、このメソッドは定義されません。</small></div>`:''}<div class="tagbar">${tagbarH(r,false)}</div>${seg}${calls}${r.notes.map(n=>`<p class="vn">${esc(n)}</p>`).join('')}${r.tb}${rest?`<div class="dt">${rest}</div>`:''}${retH}</div></details>`}
+function objMatch(ws,t){t=t.toLowerCase();return ws.every(w=>t.includes(w))}
+const OKIND=[['arg','引数に渡すもの'],['both','引数と返り値の両方'],['ret','返り値'],['ev','イベント']];
+const EVT=[{"id": "o-ev-pub", "title": "イベント（一般公開）", "ev": true, "note": "通常の埋め込みを含め、すべての登録先で受け取れます。addEventListener(イベント名, 関数) で登録します。視聴ページの movie_player でも受信を確認しました。 内容は base.js（05692067）の静的な読み取りです。「実機確認」の行は、プレーヤー版 05692067 の視聴ページ（movie_player）で受信と値の形を確認しました。発行される場面の説明はコードの読み取りです。", "rows": [["onStateChange", "本編の再生状態が変わったとき。同じ値が続く場合は発行しない", "数値。-1=未開始 / 0=終了 / 1=再生中 / 2=一時停止 / 3=バッファ中 / 5=キュー済み", "getPlayerState getPlayerStateObject", "r"], ["onAdStateChange", "広告側の再生状態が変わったとき", "数値（onStateChange と同じ体系）", "getAdState", "r"], ["onAdStart", "広告レイアウトの開始が確認されたとき", "広告の再生セッションID（CPN）", "getCpn getAdState", "r"], ["onAdEnd", "広告レイアウトが終了するとき", "文字列（広告の CPN と見られる）。経路によっては終了理由に使う値が渡る可能性があり未確定", "getAdState", "r"], ["onError", "再生が継続できないエラーになったとき", "数値。内部のエラーコードを 2 / 5 / 150 などへ変換した値（対応が無ければ 5）", "getDebugText", "c"], ["onApiChange", "機能モジュールが作られたときや、利用できるAPIが変わったとき", "経路と環境により、再生中の playerType が渡る場合と値なしの場合がある。実機では値なし", "getOptions getOption loadModule unloadModule", "r"], ["onAutoplayBlocked", "自動再生がブロックされたとき", "なし", "playVideo mutedAutoplay", "c"], ["onPlaybackQualityChange", "再生中の画質が決まった、または変わったとき", "画質の文字列（\"hd720\" など）", "getPlaybackQuality getAvailableQualityLevels", "r"], ["onPlaybackRateChange", "setPlaybackRate などで速度が実際に変わったとき", "数値（再生速度）", "getPlaybackRate setPlaybackRate getAvailablePlaybackRates", "r"], ["onVolumeChange", "音量やミュートの状態が変わったとき", "オブジェクト。volume（0〜100）と muted。経路により unstorable が付く", "getVolume isMuted setVolume mute unMute", "r"], ["onVideoDataChange", "動画情報が作られた、または更新されたとき", "{type, playertype}。type は \"newdata\" / \"dataloaded\" / \"dataupdated\" など", "getVideoData updateVideoData", "r"], ["onVideoProgress", "再生位置が進んだとき（映像要素の時間更新に合わせて）", "数値（秒）", "getCurrentTime getProgressState", "r"], ["onFullscreenChange", "全画面の状態が実際に切り替わったとき", "{fullscreen, videoId, time, listId}。listId はプレイリスト再生中だけ", "isFullscreen", "r"], ["onFullscreenToggled", "toggleFullscreen で、プレーヤー自身が全画面化を行わず外側に任せる経路を通るとき", "真偽（呼んだ時点の全画面状態）", "toggleFullscreen isFullscreen", "c"], ["onKeyPress", "プレーヤーがキー操作を処理した後。環境の設定で許可されている場合だけ", "{keyCode, altKey, ctrlKey, metaKey, shiftKey, handled, fullscreen}", "handleGlobalKeyDown", "c"], ["onCueRangeEnter", "addCueRange などで追加した区間（namespace \"appapi\"）に入ったとき", "区間の ID（文字列）", "addCueRange addUtcCueRange", "c"], ["onCueRangeExit", "同じ区間から出たとき", "区間の ID（文字列）", "addCueRange removeCueRange", "c"], ["onShortsAutoAdvance", "ショートの自動送りが働く位置に達したとき", "なし", "setShortsAutoAdvancedEnabled", "c"], ["SEEK_TO", "読み込み前の状態以外で、外部指定のシーク処理を受けたとき", "移動先（秒）", "seekTo", "r"], ["SEEK_COMPLETE", "シークの完了処理が呼ばれたとき", "なし", "seekTo seekBy", "r"]]}, {"id": "o-ev-tru", "title": "イベント（信頼済み以上）", "ev": true, "note": "信頼済みの呼び出しと、内部（登録版・クラス版）の addEventListener で受け取れます。一般公開の登録には届きません。視聴ページの movie_player では受信を確認しました。 内容は base.js（05692067）の静的な読み取りです。「実機確認」の行は、プレーヤー版 05692067 の視聴ページ（movie_player）で受信と値の形を確認しました。発行される場面の説明はコードの読み取りです。", "rows": [["onLoadProgress", "読み込み済みの範囲が変わったとき", "数値（0〜1 の割合）", "getVideoLoadedFraction", "r"], ["onLoadedMetadata", "映像要素がメタデータを読み込んだとき", "なし", "getDuration", "r"], ["onQueuedVideoLoaded", "先読み・予約した次の動画の切り替え処理が進んだとき", "なし", "queueNextVideo preloadVideoByPlayerVars", "c"], ["onPlaybackStartExternal", "再生開始の処理を通ったとき", "なし", "playVideo", "r"], ["onPlaybackPauseAtStart", "先頭で一時停止したまま再生準備が整ったとき", "なし", "pauseVideo", "g"], ["onPlaybackAudioChange", "音声トラックが変わったとき", "音声トラック名（文字列）", "getAudioTrack setAudioTrack getAvailableAudioTracks", "r"], ["onVideoFrameStall", "映像フレームの停止を検出したとき", "なし", "", "g"], ["onReloadRequired", "エラー発生時に、プレーヤーを読み込んでから7日を超えていた場合", "なし", "", "c"], ["onPlaylistUpdate", "プレイリストの内容が読み込まれた、または更新されたとき", "なし", "getPlaylist getPlaylistIndex updatePlaylist", "r"], ["onPlaylistIndex", "プレイリスト操作を外側に任せる構成で、playVideoAt が呼ばれたとき", "指定された番号", "playVideoAt getPlaylistIndex", "c"], ["onPlaylistNext", "プレイリスト操作を外側に任せる構成で、次の動画へ進むとき", "なし", "nextVideo", "r"], ["onPlaylistPrevious", "プレイリスト操作を外側に任せる構成で、前の動画へ戻るとき", "なし", "previousVideo", "r"], ["onShowControls", "操作バーの表示状態が「表示」に変わったとき", "なし", "showControls", "r"], ["onHideControls", "操作バーの表示状態が「非表示」に変わったとき", "なし", "hideControls", "r"], ["onVideoAreaChange", "操作バーの表示切り替えで、映像の見える範囲が変わるとき", "なし", "getVideoContentRect", "r"], ["onMutedAutoplayStarts", "ミュート自動再生用の動画読み込みを始めたとき", "なし", "mutedAutoplay", "c"], ["onMutedAutoplayChange", "ミュート自動再生の状態が変わったとき", "真偽", "isMutedByMutedAutoplay", "c"], ["onDetailedError", "onError と同じ場面", "{errorCode, errorDetail, message, messageKey, cpn}。errorCode は内部の文字列コード", "getDebugText", "c"], ["onDrmOutputRestricted", "DRM の出力制限が起きたとき", "なし", "", "c"], ["onFeedbackStartRequest", "エラー画面などから、フィードバック送信の開始を外側へ依頼するとき", "製品情報のデータ（中身は未確認）", "reportPlaybackIssue", "g"], ["onFeedbackArticleRequest", "ヘルプ記事の表示を外側へ依頼するとき", "{articleId, helpContext, productData}", "", "c"]]}, {"id": "o-ev-int", "title": "イベント（内部のみ）", "ev": true, "note": "内部（登録版・クラス版）の addEventListener で受け取れます。広告関連の一部は広告モジュールが発行します。視聴ページの movie_player では受信を確認しました。 内容は base.js（05692067）の静的な読み取りです。「実機確認」の行は、プレーヤー版 05692067 の視聴ページ（movie_player）で受信と値の形を確認しました。発行される場面の説明はコードの読み取りです。", "rows": [["onAdComplete", "広告レイアウトが完了扱いになるとき", "なし", "getAdState", "r"], ["onAdSkip", "広告のスキップ操作をしたとき", "なし", "onAdUxClicked", "r"], ["onAdPlaybackProgress", "広告の再生が進んだとき", "{current, duration}（秒）", "getProgressState", "c"], ["onAdIntroStateChange", "広告前の導入表示の状態が変わったとき", "状態の値（中身は未確認）", "", "u"], ["onAdMetadataAvailable", "表示対象の広告情報が用意できたとき", "広告情報のデータ（中身は未確認）", "", "g"], ["onAdUxUpdate", "広告UIの内容を追加・更新・削除したとき", "広告UI項目の配列。各要素は {actionType, id, content}", "onAdUxClicked", "r"], ["onAbnormalityDetected", "操作が不自然だと判定された場合などの異常検出", "なし", "", "g"], ["onAutonavCancelled", "次の動画の自動再生を取り消したとき（リモート再生中は別のイベント）", "真偽（意味は未確定）", "setAutonavState", "r"], ["onAutonavChangeRequest", "自動再生の切り替えを外側へ依頼するとき", "真偽", "setAutonavState", "r"], ["onAutonavPauseRequest", "右クリックメニューなどの開閉で、自動再生の一時停止状態が変わったとき", "真偽", "setAutonavState", "r"], ["onLoopChange", "ループ再生の設定が変わったとき", "真偽", "setLoop getLoopVideo setLoopVideo", "r"], ["onLoopRangeChange", "区間ループの設定が変わったとき", "{startTimeMs, endTimeMs}。解除時は undefined", "setLoopRange getLoopRange", "r"], ["onCueRangeMarkersUpdated", "区間の目印が更新されたとき。一部の再生環境だけ", "区間の配列（id, start, end, namespace, style, visible, markerPositionMs）", "addCueRange", "c"], ["onCueRangesAdded", "区間が追加されたとき。一部の再生環境だけ", "区間の配列（同上）", "addCueRange", "c"], ["onCueRangesRemoved", "区間が削除されたとき。一部の再生環境だけ", "区間の配列（同上）", "removeCueRange", "c"], ["onPlayVideo", "別の動画の再生を外側へ依頼するとき（一部の再生環境だけ）", "{videoId, watchEndpoint, sessionData, listId}。経路により listId は無い", "loadVideoById nextVideo", "c"], ["onPlayerRequestAuthFailed", "配信リストの取得が 401 で失敗したとき", "なし", "", "c"], ["onPlayerRequestSent", "プレーヤーの通信要求が送られた通知を受けたとき", "値あり（中身は未確認）", "", "u"], ["onRetroModeChanged", "隠しの旧デザイン表示を切り替えたとき", "真偽", "", "c"], ["onSnackbarMessage", "画面下の短い通知を出す依頼を受けたとき", "値あり（中身は未確認）", "", "u"], ["onYtShowToast", "広告の感想ボタンなどで、トースト通知を依頼するとき", "通知用のアクションデータ", "", "g"], ["onSpeedmasterChange", "長押し倍速の開始と終了。実験フラグが有効な場合だけ", "真偽", "", "c"], ["onSleepTimerFeatureAvailable", "スリープタイマーのメニュー項目が作られたとき", "なし", "setVideoTimeLeft", "r"], ["onSleepTimerSettingsChanged", "スリープタイマーの設定を選んだとき", "選んだ設定の値（\"Off\"、\"End of video\"、分数など）", "setVideoTimeLeft", "g"], ["onSharePanelOpened", "共有パネルを開いたとき", "なし", "", "c"], ["onCloseMiniplayer", "ミニプレーヤー上の案内の閉じるボタンを押したとき", "なし", "setMinimized", "c"], ["onCollapseMiniplayer", "ミニプレーヤーへの切り替え操作をしたとき", "経路により真偽が付く場合がある", "setMinimized", "r"], ["onExpandMiniplayer", "コード上は、一時停止専用のミニプレーヤー設定の動画で再生・一時停止の操作をしたとき。実機で受信した経路がこれかは未確認", "なし", "setMinimized", "r"], ["onToggleExternalPlaylistPanel", "プレイリストボタンを押し、外側のパネルを使う設定のとき", "なし", "getPlaylist", "c"], ["SIZE_CLICKED", "シアターモードのボタンを押したとき", "真偽（切り替え後の値）", "setSizeStyle", "r"], ["SHARE_CLICKED", "共有などの外部リンクボタンを押したとき", "なし", "getVideoUrl", "g"], ["SUBSCRIBE", "channelSubscribed が呼ばれたとき", "チャンネルID", "channelSubscribed", "c"], ["UNSUBSCRIBE", "channelUnsubscribed が呼ばれたとき", "チャンネルID", "channelUnsubscribed", "c"], ["WATCH_LATER_VIDEO_ADDED", "「後で見る」への追加が成功したとき（許可された環境だけ）", "なし", "", "c"], ["WATCH_LATER_VIDEO_REMOVED", "「後で見る」からの削除が成功したとき（許可された環境だけ）", "なし", "", "c"], ["WATCH_LATER_ERROR", "「後で見る」の操作に失敗したとき", "エラー文（文字列）", "", "c"], ["innertubeCommand", "画面部品の操作や広告が、YouTube 側のコマンド実行を外側へ依頼するとき", "コマンドのオブジェクト。種類は場面ごとに違う。実機では clickTrackingParams と、setActivePanelItemAction / setSettingEndpoint / getSurveyCommand などを確認", "", "r"], ["changeEngagementPanelVisibility", "広告などが、横パネルの開閉を依頼するとき", "パネル開閉のアクション", "", "g"], ["updateEngagementPanelAction", "広告などが、横パネルの追加・削除を依頼するとき", "パネル追加・削除のアクション", "", "g"], ["updateKevlarOrC3Companion", "動画と一緒に出す広告枠の表示・削除を依頼するとき", "広告枠のデータ（contentVideoId、表示内容、layoutId、macros など）。削除時は contentVideoId だけ、または空", "", "r"], ["cinematicSettingsToggleChange", "シネマティック表示の設定を切り替えたとき", "真偽", "updateCinematicSettings", "g"], ["onCaptionsTrackListChanged", "字幕の一覧が変わったとき。base.js で発行元は確認できていないが、実機では受信した", "なし", "getOption", "r"]]}, {"id": "o-ev-cls", "title": "イベント（クラス版のみ）", "ev": true, "note": "プレーヤー本体のコードが使うイベントです。クラス版の addEventListener でだけ受け取れます（表内に注記がある3件は例外）。実機の movie_player には、この表では videodatachange と resize だけが届き、シークや全画面の操作をしても beginseeking や fullscreentoggled は届きませんでした。直接名前を書いている発行箇所を中心に拾ったもので、すべてとは限りません。 内容は base.js（05692067）の静的な読み取りです。「実機確認」の行は、プレーヤー版 05692067 の視聴ページ（movie_player）で受信と値の形を確認しました。発行される場面の説明はコードの読み取りです。", "rows": [["videodatachange", "動画情報が作られた、または更新されたとき", "(type, videoData, playerType)。信頼済みと内部（登録版）にも届く", "getVideoData", "r"], ["resize", "プレーヤーの大きさが変わったとき", "プレーヤーの大きさ。信頼済みと内部（登録版）にも届く", "getPlayerSize setSize", "r"], ["cardstatechange", "カードの表示状態が変わったとき。信頼済みと内部（登録版）にも届く", "未確認", "", "u"], ["applicationInitialized", "プレーヤー本体の初期化が終わったとき", "なし", "", "c"], ["initializingmode", "動画読み込みの初期化に入るとき", "なし", "", "c"], ["csiinitialized", "性能計測の初期化が終わったとき", "なし", "", "c"], ["initialvideodatacreated", "最初の動画データが作られたとき", "動画データ", "getVideoData", "c"], ["videoready", "動画の準備ができ、モジュールが作られた後", "プレーヤー側の値（中身は未確定）", "", "g"], ["videoplayerreset", "新しい動画データで映像プレーヤーを作り直すとき", "映像プレーヤー側の値", "", "g"], ["loadvideo", "動画の読み込みを始めるとき", "なし", "loadVideoById loadVideoByPlayerVars", "c"], ["cuevideo", "動画をキューに設定するとき", "playerType", "cueVideoById cueVideoByPlayerVars", "c"], ["pageTransition", "停止処理の中で、画面遷移扱いにする設定のとき", "なし", "stopVideo", "c"], ["appstatechange", "アプリ全体の状態が変わったとき", "状態の数値", "getAppState", "c"], ["presentingplayerstatechange", "画面に出ているプレーヤーの状態が変わったとき", "状態変化のオブジェクト", "getPlayerStateObject", "c"], ["applicationplayerstatechange", "本編プレーヤーの状態が変わったとき", "状態変化のオブジェクト", "getPlayerStateObject", "c"], ["applicationvideodatachange", "本編の動画データが変わったとき", "(type, videoData)", "getVideoData", "c"], ["appresize", "アプリの表示サイズが変わったとき", "大きさのオブジェクト", "getPlayerSize", "c"], ["sizestylechange", "setSizeStyle が呼ばれたとき", "(showSizeButton, isTheater)", "setSizeStyle", "c"], ["fullscreentoggled", "全画面の状態が切り替わったとき", "真偽", "isFullscreen", "c"], ["minimized", "ミニプレーヤー状態を設定したとき", "なし", "setMinimized", "c"], ["autonavchange", "自動再生の状態を設定したとき", "状態の値", "setAutonavState", "c"], ["playlistautonextvideo", "プレイリストで自動的に次や前へ進むとき", "なし", "nextVideo previousVideo", "g"], ["playlistnextbuttonclicked", "次へボタンを押したとき", "ボタンの要素", "nextVideo", "c"], ["playlistprevbuttonclicked", "前へボタンを押したとき", "ボタンの要素", "previousVideo", "c"], ["ytoprerollinternstitialnext", "特定の表示状態で次へボタンを押したとき", "なし", "", "g"], ["beginseeking", "シークが始まったとき", "なし", "seekTo", "c"], ["endseeking", "シークが終わったとき", "なし", "seekTo", "c"], ["progresssync", "再生位置の同期通知", "なし（本体側の発行では値なし）", "getProgressState", "g"], ["liveviewshift", "ライブの視点の移動通知", "値あり（中身は未確認）", "", "u"], ["playbackstalledatstart", "開始直後に再生が進まないとき", "なし", "", "g"], ["watchdogWorkaround", "再生停止の監視が回避策を実行したとき", "(種類, 詳細)。中身は未確認", "", "u"], ["playbackChange", "複数の映像の再生区間が切り替わったとき", "{active, started, ended}。各要素は {cpn} の配列", "getCpn", "c"], ["serverstitchedvideochange", "サーバー挿入型の広告と本編が切り替わったとき", "経路により引数の数が違う（未確定）", "", "u"], ["heartbeatparams", "ハートビートの設定値を受け取ったとき", "設定値", "getHeartbeatResponse", "g"], ["videoStatsPingCreated", "再生統計の送信データを作ったとき", "送信データ", "", "g"], ["internalAbandon", "再生の離脱処理をするとき", "なし", "sendAbandonmentPing", "g"], ["legacyadtrackingpingchange", "旧方式の広告計測対象になる動画を読み込んだとき", "動画データ", "", "g"], ["legacyadtrackingpingreset", "旧方式の広告計測を初期化するとき", "なし", "", "g"], ["poTokenVideoBindingChange", "再生用トークンの動画との結び付けが変わるとき", "値あり（中身は未確認）", "", "u"], ["d6de4videobindingchange", "名前が難読化されていて用途不明の結び付け変更", "値あり（中身は未確認）", "", "u"], ["spsumpreject", "ショートの先読みが不採用になったとき", "引数3個（中身は未確認）", "", "u"], ["trackListLoaded", "音声・字幕の一覧が読み込まれたとき。実験フラグが有効な場合", "引数3個（一覧など）", "getAvailableAudioTracks", "g"], ["internalaudioformatchange", "音声の形式や音声トラックが変わるとき", "経路により引数が違う", "getAudioTrack", "g"], ["sabrCaptionsDataLoaded", "配信データに含まれる字幕を受け取ったとき", "引数2個（中身は未確認）", "", "u"], ["airplayactivechange", "AirPlay の接続状態が変わったとき", "なし", "showAirplayPicker", "c"], ["airplayavailabilitychange", "AirPlay が使えるかどうかが変わったとき", "なし", "showAirplayPicker", "c"], ["documentpictureinpicturechange", "別ウィンドウのピクチャー イン ピクチャーが切り替わったとき", "なし", "togglePictureInPicture", "g"], ["modulecreated", "機能モジュールが1つ作られたとき", "モジュール名", "loadModule", "c"], ["modulesCreated", "機能モジュール群の作成が終わったとき", "なし", "getOptions", "c"], ["modulesDestroyed", "機能モジュール群を破棄したとき", "破棄の種類（数値）", "unloadModule", "c"], ["offlineslatestatechange", "ハートビート用モジュールが新しく作られたとき", "なし", "", "g"], ["basechromeinitialized", "標準の操作画面の初期化が終わったとき", "操作画面のオブジェクト", "", "c"], ["standardControlsInitialized", "標準の操作ボタンの準備ができたとき", "なし", "", "c"], ["autohideupdate", "自動で隠す表示の状態が変わったとき。実験フラグが有効な場合", "真偽", "showControls hideControls", "g"], ["onCinematicSettingsVisibilityChange", "シネマティック表示の設定項目の表示が変わるとき", "値あり（表示状態と推測）", "updateCinematicSettings", "g"], ["settingsMenuInitialized", "設定メニューが作られたとき", "なし", "", "c"], ["settingsMenuVisibilityChanged", "設定メニューの開閉", "真偽", "", "c"], ["OVERFLOW_PANEL_OPENED", "あふれた操作ボタンのパネルを開いたとき", "なし", "", "c"], ["progressBarHoverStart", "シークバーにポインタが乗ったとき", "なし", "", "c"], ["progressBarHoverEnd", "シークバーからポインタが離れたとき", "なし", "", "c"], ["largeplaybuttonclicked", "中央の大きい再生ボタンを押したとき", "ボタンの要素", "playVideo", "c"], ["rootnodemousedown", "プレーヤー上でマウスボタンを押したとき", "内部の状態オブジェクト", "", "g"], ["keyboardserviceglobalkeydown", "キー押下をプレーヤーが処理した後", "(キー情報のオブジェクト, 内部の値)", "handleGlobalKeyDown", "c"], ["keyboardserviceglobalkeyup", "handleGlobalKeyUp が呼ばれたとき", "キー情報のオブジェクト", "handleGlobalKeyUp", "c"], ["speedmasterchanged", "長押し倍速の開始と終了。実験フラグが有効な場合", "真偽", "", "c"], ["showpromotooltip", "案内の吹き出しを表示したとき", "要素", "", "c"], ["promotooltipacceptbuttonclicked", "案内の吹き出しの承諾ボタンを押したとき", "ボタンの要素", "", "c"], ["updatemarkervisibility", "シークバーの目印の表示対象が変わったとき", "なし", "changeMarkerVisibility", "c"], ["playerUnderlayVisibilityChange", "映像の下に敷く表示の状態が変わるとき", "\"visible\" / \"transitioning\" / \"hidden\"", "", "c"], ["annotationvisibility", "アノテーション機能の有効・無効を切り替えたとき", "真偽", "loadModule unloadModule", "c"], ["paidcontentoverlayvisibilitychange", "有料プロモーションの表示が出たり消えたりしたとき", "真偽", "", "c"], ["infopaneldetailvisibilitychange", "情報パネルの詳細の表示が変わったとき", "真偽", "", "c"], ["infopanelpreviewvisibilitychange", "情報パネルの予告表示が変わったとき", "真偽", "", "c"], ["infopaneldetaildismissed", "情報パネルの詳細を「閉じる」操作で消したとき", "なし", "", "c"], ["featuredproductdismissed", "おすすめ商品の表示を非表示にしたとき", "なし", "", "c"], ["onMdxReceiversChange", "キャスト先の一覧の変化を画面部品が待ち受ける。発行元は確認できていない", "未確認", "", "u"], ["onFilterAudioFeatures", "音声の加工に関する内部処理の後（音声まわりのメニューが受け取る）", "なし", "", "g"]]}];
+// 表の定義。pv は playerVars の表（通常・制限の列がある）
+const OEXTRA={'o-looprange':'getLoopRange の返り値も同じ形です。','o-videodata-int':'信頼済み版・内部版で追加される項目です。'};
+const OTB=[{id:'o-playervars',title:'playerVars の許可キー',pv:true,
+ note:'loadVideoByPlayerVars / cueVideoByPlayerVars / preloadVideoByPlayerVars の信頼済み版が受け付けます。通常モード'+JRA.length+'個・制限モード'+HRA.length+'個。許可リストに無いキーは捨てられます。制限モードは、playerStyle が特定の一覧（blogger、docs、gmail など）に含まれ、play と jamboard 以外のときです。',
+ rows:[...new Set([...JRA,...HRA])].sort().map(k=>{const r=RR[k]||['この base.js では読み取り箇所を見つけられなかった','-','u'];return [k,r[0],r[1],JRA.includes(k),HRA.includes(k),r[2]||'u']})},
+ ...OBJ.map(([id,title,n,rows])=>({id,title,rows,note:[n?n.replace(/。?$/,'。'):'',OEXTRA[id]||''].join('')})),...EVT];
+const CRANK={r:-1,o:0,c:1,g:2,u:3},CTEXT={r:'● 実機確認',o:'公式',c:'✓ コード確認',g:'名前から推測',u:'未確認'};
+let oKind='all',oWs=[],oQ='',nShown=0;
+const oOpen=new Set(),oClosed=new Set(),oSort={},oTq={},oHit={};
+const used=id=>[...(USED[id]||[])].filter(m=>ALL.some(r=>r.g.includes(m)));
+const usedH=u=>u.length?`<div class="oused"><span>使われる関数</span>${u.map(m=>`<a href="#f-${esc(m)}">${esc(m)}</a>`).join('')}</div>`:'';
+const evTags=n=>`<div class="etags">${tagBadges(evRow(n))}<button type="button" class="etag" data-ev="${esc(n)}" aria-label="${esc(n)} のタグを編集">＋ タグ</button></div>`;
+const rowText=(t,r)=>(t.ev?tagText(evRow(r[0]))+' ':'')+(t.pv?r.slice(0,3):t.ev?r.slice(0,4).concat(CTEXT[r[4]]):r.slice(0,3).concat(CF[r[3]][0])).join(' ');
+const fnLinks=v=>v?`<span class="evf">${v.split(' ').map(m=>`<a href="#f-${esc(m)}">${esc(m)}</a>`).join('')}</span>`:'<span class="evn">－</span>';
+function tableH(t){const q=(oTq[t.id]||'').trim().toLowerCase().split(/\s+/).filter(Boolean);
+ let rows=oHit[t.id].filter(r=>objMatch(q,rowText(t,r)));
+ const so=oSort[t.id],ci=t.pv?5:t.ev?4:3;
+ if(so){const [i,d]=so,val=r=>i===ci?CRANK[r[i]]:t.pv&&(i===3||i===4)?(r[i]?0:1):r[i];
+  rows=rows.slice().sort((a,b)=>{const x=val(a),y=val(b);return d*(typeof x==='number'?x-y:x.localeCompare(y,'ja',{numeric:true}))})}
+ const names=t.pv?['キー','役割','値','通常','制限','確度']:t.ev?['イベント','発行される場面','渡される値','関連する関数','確度']:['キー','役割','値・範囲','確度'];
+ const w=t.pv?['22%','','18%','72px','72px','128px']:t.ev?['24%','','23%','20%','112px']:['26%','','25%','128px'];
+ const head=names.map((n,i)=>{const on=so&&so[0]===i;return `<th scope="col"${on?` aria-sort="${so[1]>0?'ascending':'descending'}"`:''}><button type="button" data-t="${t.id}" data-s="${i}" title="${n}で並び替え">${n}<i aria-hidden="true">${on?(so[1]>0?'▲':'▼'):'↕'}</i></button></th>`}).join('');
+ const mk=v=>`<td class="mk${v?' y':''}"><span aria-label="${v?'あり':'なし'}">${v?'●':'－'}</span></td>`;
+ const body=rows.map(r=>`<tr><td><code>${esc(r[0])}</code>${t.ev?evTags(r[0]):''}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td>${t.pv?mk(r[3])+mk(r[4]):t.ev?`<td>${fnLinks(r[3])}</td>`:''}<td class="cf"><span class="k ${r[ci]}">${CTEXT[r[ci]]}</span></td></tr>`).join('')||`<tr><td colspan="${names.length}">一致するキーがありません。</td></tr>`;
+ return {n:rows.length,html:`<table class="ot"><colgroup>${w.map(x=>`<col${x?` style="width:${x}"`:''}>`).join('')}</colgroup><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>`}}
+const countT=(t,n)=>(n===t.rows.length?n:n+' / '+t.rows.length)+(t.ev?' 件':' キー');
+function cardH(t){const open=oForce()?!oClosed.has(t.id):oOpen.has(t.id),u=used(t.id),tb=tableH(t);
+ return `<details class="ocard" id="${t.id}"${open?' open':''}><summary><span class="on">${esc(OBJT[t.id])}</span><span class="of">${esc(u.slice(0,3).join('  '))}${u.length>3?'  ほか'+(u.length-3):''}</span><span class="oc">${countT(t,oHit[t.id].length)}</span></summary><div class="obody">${t.note?`<p class="onote">${esc(t.note)}</p>`:''}${usedH(u)}${t.rows.length>=10?`<div class="ofil"><input type="search" data-t="${t.id}" value="${esc(oTq[t.id]||'').replace(/"/g,'&quot;')}" placeholder="この表の中を絞り込み" aria-label="${esc(OBJT[t.id])}の中を絞り込み"><span aria-live="polite">${tb.n} 行を表示</span></div>`:''}<div class="ow">${tb.html}</div></div></details>`}
+function paintTable(id){const t=OTB.find(x=>x.id===id),c=$(id),tb=tableH(t);c.querySelector('.ow').innerHTML=tb.html;const n=c.querySelector('.ofil span');if(n)n.textContent=tb.n+' 行を表示'}
+let nObj=0;
+// 検索中やタグで絞り込み中は、一致した表を開いて見せる
+const oForce=()=>oWs.length>0||[...TS.values()].includes(1);
+function renderObj(ws){const q=ws.join(' ');if(q!==oQ){oQ=q;oClosed.clear()}oWs=ws;
+ // 上の検索欄は表の中の行を絞り込む（元の表名に含まれる関数名でも一致する）
+ const found=OTB.filter(t=>{oHit[t.id]=t.rows.filter(r=>passT(t.ev?evRow(r[0]):NOTAG)&&objMatch(ws,t.title+' '+OBJT[t.id]+' '+rowText(t,r)));return oHit[t.id].length});
+ nObj=found.length;const inKind=k=>found.filter(t=>OSHORT[t.id][1]===k);
+ nShown=oKind==='all'?nObj:inKind(oKind).length;
+ $('okind').innerHTML=[['all','すべて'],...OKIND].map(([k,n])=>`<button type="button" data-k="${k}" aria-current="${k===oKind}" aria-pressed="${k===oKind}">${n}<small>${k==='all'?nObj:inKind(k).length}</small></button>`).join('');
+ const out=OKIND.filter(([k])=>oKind==='all'||oKind===k).map(([k,n])=>{const l=inKind(k);return l.length?`<section><h2>${n}</h2><div class="grp">${l.map(cardH).join('')}</div></section>`:''}).join('');
+ $('objview').innerHTML=out?'<p class="olead">表の見出しを押すと、昇順 → 降順 → 元の順に並び替わります。</p>'+out:'<p class="cnt">一致するキーがありません。</p>'}
+$('okind').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;oKind=b.dataset.k;renderObj(oWs);$('cnt').textContent=nShown+' 件の表';scrollTo(0,0);$('okind').querySelector(`[data-k="${oKind}"]`).focus()});
+$('objview').addEventListener('click',e=>{const b=e.target.closest('.ot thead button');if(!b)return;const id=b.dataset.t,i=+b.dataset.s,so=oSort[id];
+ oSort[id]=!so||so[0]!==i?[i,1]:so[1]>0?[i,-1]:null;paintTable(id);$(id).querySelector(`.ot button[data-s="${i}"]`).focus({preventScroll:true})});
+$('objview').addEventListener('input',e=>{const id=e.target.dataset.t;if(!id)return;oTq[id]=e.target.value;paintTable(id)});
+$('objview').addEventListener('toggle',e=>{const d=e.target;if(!d.classList.contains('ocard')||!d.isConnected)return;
+ if(oForce()){d.open?oClosed.delete(d.id):oClosed.add(d.id)}else{d.open?oOpen.add(d.id):oOpen.delete(d.id)}},true);
+// フィルタ: 各チップは 0=指定なし / 1=AND（絞り込み） / 2=NOT（除外）
+const FG=[
+ {t:'カテゴリ',items:names.map(n=>[n,x=>x.t===n])},
+ {t:'公開区分',items:['pub','tru','int'].map(k=>[TL[k],x=>x.tier===k])},
+ {t:'確度',items:[['説明あり',x=>x.st===0],['未確定あり',x=>x.st===1]]},
+ {t:'引数表',items:[['引数表あり',x=>!!x.tb]]}
+];
+const FS=FG.map(g=>g.items.map(()=>0));
+// NOT はすべて除外。AND は項目の種類ごとに判定し、種類の間は AND。
+// 1つの関数が値を1つしか持たない種類なので、同じ種類で複数選んだ場合は「いずれか」になる。
+const passF=x=>FG.every((g,i)=>{let any=false,hit=false;for(let j=0;j<g.items.length;j++){const s=FS[i][j];if(!s)continue;const m=g.items[j][1](x);if(s===2&&m)return false;if(s===1){any=true;hit=hit||m}}return !any||hit});
+$('fgroups').innerHTML=FG.map((g,i)=>`<div class="fg" role="group" aria-label="${esc(g.t)}"><h3>${esc(g.t)}</h3><div class="chips">${g.items.map((it,j)=>`<button type="button" class="chip" data-g="${i}" data-i="${j}" data-s="0">${esc(it[0])}</button>`).join('')}</div></div>`).join('');
+function paint(){let n=0;$('fgroups').querySelectorAll('.chip').forEach(b=>{const s=FS[b.dataset.g][b.dataset.i],name=FG[b.dataset.g].items[b.dataset.i][0];b.dataset.s=s;if(s)n++;b.setAttribute('aria-label',name+'（'+['指定なし','AND','NOT'][s]+'）')});
+ if(view==='obj')n=0;n+=TS.size;$('ftags').querySelectorAll('.chip').forEach(b=>{const s=TS.get(b.dataset.tag)||0;b.dataset.s=s;b.setAttribute('aria-label',b.textContent+'（'+['指定なし','AND','NOT'][s]+'）')});
+ $('fnum').hidden=!n;$('fnum').textContent=n;$('fbtn').classList.toggle('on',n>0)}
+const resetF=()=>{FS.forEach(a=>a.fill(0));TS.clear();paint()};
+// ウィンドウが画面の下にはみ出さない高さにする
+function fitF(){const f=$('fpanel');if(!f.hidden)f.style.maxHeight=Math.max(160,innerHeight-f.getBoundingClientRect().top-8)+'px'}
+function openF(v){$('fpanel').hidden=!v;$('fbtn').setAttribute('aria-expanded',v);fitF()}
+addEventListener('scroll',fitF,{passive:true});addEventListener('resize',fitF);
+let view='func',nFunc=0;
+function render(){const ws=$('q').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+ const r=ALL.filter(x=>passF(x)&&passT(x)&&ws.every(w=>x.txt.includes(w)||tagText(x).includes(w)));
+ nFunc=r.length;main.innerHTML=names.map((n,i)=>{const g=r.filter(x=>x.t===n);return g.length?`<section><h2 id="cat-${i}">${esc(n)}<small>${g.length}件</small></h2><div class="grp">${g.map(rowHtml).join('')}</div></section>`:''}).join('')||'<p class="cnt">条件に一致する関数がありません。</p>';
+ $('jump').innerHTML=names.map((n,i)=>{const c=r.filter(x=>x.t===n).length;return `<button type="button" data-c="${i}"${c?'':' disabled'}>${esc(n)}<small>${c}</small></button>`}).join('');
+ renderObj(ws);
+ $('cnt').textContent=view==='func'?nFunc+' / '+ALL.length+' 件':nShown+' 件の表';$('fcnt').textContent=view==='obj'?nShown+' 件の表が一致':nFunc+' / '+ALL.length+' 件が一致';
+ $('tf').textContent='関数（'+nFunc+'）';spy();$('to').textContent='オブジェクト（引数・返り値・イベント）（'+nObj+'）'}
+function setView(v){view=v;openF(false);document.body.classList.toggle('vobj',v==='obj');main.hidden=v==='obj';$('objview').hidden=v!=='obj';setBar();
+ $('tf').setAttribute('aria-selected',v==='func');$('to').setAttribute('aria-selected',v==='obj');$('cnt').textContent=v==='func'?nFunc+' / '+ALL.length+' 件':nShown+' 件の表';
+ $('fcnt').textContent=v==='obj'?nShown+' 件の表が一致':nFunc+' / '+ALL.length+' 件が一致';paint()}
+// 上部の固定バーの高さに合わせて、移動先の位置を調整する
+const bar=document.querySelector('.bar');
+const setBar=()=>document.documentElement.style.setProperty('--bar',bar.offsetHeight+'px');
+new ResizeObserver(setBar).observe(bar);
+// いま表示しているカテゴリのボタンを強調する
+function spy(){let cur=null;const line=bar.getBoundingClientRect().bottom+40;
+ main.querySelectorAll('h2').forEach(h=>{if(!cur||h.getBoundingClientRect().top<=line)cur=h.id.slice(4)});
+ if(innerHeight+scrollY>=document.documentElement.scrollHeight-2){const l=[...main.querySelectorAll('h2')].pop();if(l)cur=l.id.slice(4)}
+ $('jump').querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',b.dataset.c===cur))}
+addEventListener('scroll',spy,{passive:true});
+$('jump').addEventListener('click',e=>{const b=e.target.closest('button');if(b)$('cat-'+b.dataset.c).scrollIntoView()});
+function copyText(t){const old=()=>new Promise((ok,ng)=>{const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();const r=document.execCommand('copy');a.remove();r?ok():ng()});
+ return navigator.clipboard?navigator.clipboard.writeText(t).catch(old):old()}
+main.addEventListener('click',e=>{const s=e.target.closest('.seg button'),c=e.target.closest('.copy');
+ if(s){const body=s.closest('.body');body.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b===s));body.querySelectorAll('.var').forEach(v=>v.hidden=v.dataset.v!==s.dataset.v)}
+ if(c){const done=m=>{c.textContent=m;setTimeout(()=>c.textContent='コピー',1500)};copyText(c.previousElementSibling.textContent).then(()=>done('コピーしました'),()=>done('コピーできません'))}});
+$('q').addEventListener('input',render);
+$('fbtn').onclick=()=>openF($('fpanel').hidden);
+$('fclose').onclick=()=>{openF(false);$('fbtn').focus()};
+$('fgroups').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const a=FS[b.dataset.g];a[b.dataset.i]=(a[b.dataset.i]+1)%3;paint();render()});
+$('freset').onclick=()=>{resetF();render()};
+document.addEventListener('pointerdown',e=>{if(!$('fpanel').hidden&&!e.target.closest('#fpanel,#fbtn'))openF(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('fpanel').hidden&&!$('tdlg').open&&!$('epop').open){e.preventDefault();openF(false);$('fbtn').focus()}});
+$('clr').onclick=()=>{$('q').value='';oKind='all';for(const k in oTq)delete oTq[k];resetF();render()};
+$('tf').onclick=()=>setView('func');$('to').onclick=()=>setView('obj');
+const setAll=v=>(view==='func'?main.querySelectorAll('details.row'):$('objview').querySelectorAll('details.ocard')).forEach(d=>d.open=v);
+$('expall').onclick=()=>setAll(true);
+$('colall').onclick=()=>setAll(false);
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#o-"],a[href^="#f-"]');if(!a)return;e.preventDefault();
+ const id=decodeURIComponent(a.getAttribute('href').slice(1));$('q').value='';resetF();
+ if(id.startsWith('o-')){oKind='all';oOpen.add(id);delete oTq[id]}render();
+ setView(id.startsWith('o-')?'obj':'func');const el=document.getElementById(id);if(!el)return;
+ const row=el.closest('details.row,details.ocard')||el;if(row.tagName==='DETAILS')row.open=true;
+ row.scrollIntoView({behavior:'smooth',block:'start'});row.classList.add('flash');setTimeout(()=>row.classList.remove('flash'),1600)});
+// ---- タグ（このブラウザに保存） ----
+const TKEY='ytapi-tags-v1';
+const PRESET=[['赤','#e5484d'],['橙','#f76b15'],['黄','#ffc53d'],['緑','#30a46c'],['青緑','#12a594'],['青','#0090ff'],['紫','#8e4ec6'],['桃','#d6409f'],['灰','#8b8d98']];
+const METHODS=new Set([...ALL.flatMap(r=>r.g),...EVT.flatMap(t=>t.rows.map(r=>'ev:'+r[0]))]);
+const evRow=n=>({g:['ev:'+n]}),NOTAG={g:[]};
+const EVNAMES=EVT.flatMap(t=>t.rows.map(r=>r[0]));
+const evCount=id=>EVNAMES.filter(n=>TG.assign.get('ev:'+n)?.has(id)).length;
+const escA=s=>esc(s).replace(/"/g,'&quot;');
+const tvars=c=>{const [r,g,b]=[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));return `--tc:${c};--tt:${r*.299+g*.587+b*.114>150?'#14201d':'#fff'}`};
+// 読み込んだデータは形を確かめてから使う
+function cleanTags(d){const out={tags:[],assign:new Map()};if(!d||!Array.isArray(d.tags))return null;
+ const ids=new Set(),names=new Set();
+ for(const t of d.tags){if(!t||typeof t.id!=='string'||typeof t.name!=='string'||!/^#[0-9a-f]{6}$/i.test(t.color))continue;
+  const name=t.name.trim().slice(0,30),id=t.id;if(!/^t[a-z0-9]+$/.test(id)||!name||ids.has(id)||names.has(name.toLowerCase()))continue;
+  ids.add(id);names.add(name.toLowerCase());out.tags.push({id,name,color:t.color.toLowerCase()})}
+ for(const [m,l] of Object.entries(d.assign||{})){if(!METHODS.has(m)||!Array.isArray(l))continue;const s=new Set(l.filter(i=>ids.has(i)));if(s.size)out.assign.set(m,s)}
+ return out}
+let TG={tags:[],assign:new Map()},saveOk=true;
+try{const s=localStorage.getItem(TKEY);if(s)TG=cleanTags(JSON.parse(s))||TG}catch(e){saveOk=false}
+const dump=()=>({version:1,tags:TG.tags,assign:Object.fromEntries([...TG.assign].map(([m,s])=>[m,[...s]]))});
+function saveTags(){try{localStorage.setItem(TKEY,JSON.stringify(dump()));saveOk=true}catch(e){saveOk=false}}
+const NOSAVE='この表示環境ではタグを保存できません。閉じる前に「書き出し」で控えてください。';
+// base.js から決まる固定のタグ。削除・改名はできない
+const COND_TAG={id:'sys-cond',name:'条件付き',color:'#d98a00',sys:true};
+const allTags=()=>[COND_TAG,...TG.tags];
+const rowTags=r=>[...(r.cond?[COND_TAG]:[]),...TG.tags.filter(t=>r.g.some(m=>TG.assign.get(m)?.has(t.id)))];
+const tagBadges=r=>rowTags(r).map(t=>`<span class="tg" style="${tvars(t.color)}">${esc(t.name)}</span>`).join('');
+const tagText=r=>rowTags(r).map(t=>t.name).join(' ').toLowerCase();
+const tagCount=id=>ALL.filter(r=>rowTags(r).some(t=>t.id===id)).length;
+function newTag(name,color){name=name.trim().slice(0,30);if(!name)return {err:'タグ名を入力してください。'};
+ if(name===COND_TAG.name)return {err:'「条件付き」は固定のタグです。別の名前にしてください。'};
+ const old=TG.tags.find(t=>t.name.toLowerCase()===name.toLowerCase());if(old)return {tag:old,dup:true};
+ const tag={id:'t'+Date.now().toString(36)+Math.floor(Math.random()*1e6).toString(36),name,color};TG.tags.push(tag);return {tag}}
+function setTag(r,id,on){r.g.forEach(m=>{const s=TG.assign.get(m)||new Set();on?s.add(id):s.delete(id);s.size?TG.assign.set(m,s):TG.assign.delete(m)})}
+const swatches=sel=>`<span class="sw" role="group" aria-label="色">${PRESET.map(([n,c])=>`<button type="button" data-c="${c}" style="--tc:${c}" aria-label="${n}" title="${n}" aria-pressed="${c===sel}"></button>`).join('')}<input type="color" value="${sel}" aria-label="自由な色" title="自由な色"></span>`;
+// 色の選択（見本と自由な色の両方）。選んだ色は親の data-color に持つ
+function pickColor(e){const sw=e.target.closest('.sw');if(!sw)return null;
+ const c=e.type==='click'?e.target.closest('button')?.dataset.c:e.target.value;if(!c)return null;
+ sw.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c));sw.querySelector('input').value=c;return {sw,c}}
+let newColor=PRESET[5][1];
+function tagbarH(r,open){const mine=rowTags(r);
+ return `<span class="tl">タグ</span>${mine.map(t=>`<span class="tg" style="${tvars(t.color)}">${esc(t.name)}${t.sys?'':`<button type="button" data-rm="${t.id}" aria-label="タグ「${escA(t.name)}」を外す">✕</button>`}</span>`).join('')}<button type="button" class="tadd" aria-expanded="${!!open}">＋ タグを付ける</button><div class="tpick"${open?'':' hidden'}>${TG.tags.length?`<div class="opts">${TG.tags.map(t=>`<button type="button" data-tg="${t.id}" aria-pressed="${mine.includes(t)}"><i class="tdot" style="${tvars(t.color)}"></i>${esc(t.name)}</button>`).join('')}</div>`:''}<form class="tnew" data-color="${newColor}"><input type="text" maxlength="30" placeholder="新しいタグ名" aria-label="新しいタグ名">${swatches(newColor)}<button type="submit" class="pri">作って付ける</button></form><p class="tmsg" role="status">${saveOk?'':NOSAVE}</p><div class="tfoot"><button type="button" class="tman">タグを管理</button><button type="button" class="tdone">閉じる</button></div></div>`}
+const rowOf=el=>ALL.find(r=>'f-'+r.g[0]===el.closest('details.row').id);
+function paintRow(d,open){const r=ALL.find(x=>'f-'+x.g[0]===d.id),bar=d.querySelector('.tagbar');
+ if(open===undefined)open=!bar.querySelector('.tpick').hidden;
+ d.querySelector('.tgs').innerHTML=tagBadges(r);bar.innerHTML=tagbarH(r,open)}
+// タグが変わった後の画面更新。絞り込みに影響するときは、開いている行を保ったまま作り直す
+function afterTags(){saveTags();buildTagChips();paint();
+ const open=[...main.querySelectorAll('details.row[open]')].map(d=>[d.id,!d.querySelector('.tpick').hidden]),y=scrollY;
+ const vsel=[...main.querySelectorAll('details.row .seg button[aria-pressed="true"]')].filter(b=>b.dataset.v!=='0').map(b=>[b.closest('details.row').id,b.dataset.v]);
+ const ows=[...$('objview').querySelectorAll('.ocard[open]')].map(d=>[d.id,d.querySelector('.ow').scrollTop]);
+ render();open.forEach(([id,p])=>{const d=$(id);if(!d)return;d.open=true;if(p)paintRow(d,true)});vsel.forEach(([id,v])=>$(id)?.querySelector(`.seg button[data-v="${v}"]`)?.click());ows.forEach(([id,t])=>{const w=$(id)?.querySelector('.ow');if(w)w.scrollTop=t});scrollTo(0,y)}
+main.addEventListener('click',e=>{const bar=e.target.closest('.tagbar');if(!bar)return;
+ if(pickColor(e)){const {c}=pickColor(e);newColor=bar.querySelector('.tnew').dataset.color=c;return}
+ const b=e.target.closest('button');if(!b||b.type==='submit')return;const d=bar.closest('details.row'),r=rowOf(bar),id=d.id;
+ const focus=s=>$(id)?.querySelector(s)?.focus({preventScroll:true});
+ if(b.classList.contains('tadd')){const p=bar.querySelector('.tpick');p.hidden=!p.hidden;b.setAttribute('aria-expanded',!p.hidden)}
+ else if(b.classList.contains('tdone')){bar.querySelector('.tpick').hidden=true;bar.querySelector('.tadd').setAttribute('aria-expanded','false');focus('.tadd')}
+ else if(b.classList.contains('tman'))openTags(b);
+ else if(b.dataset.rm){setTag(r,b.dataset.rm,false);afterTags();focus('.tadd')}
+ else if(b.dataset.tg){const t=b.dataset.tg;setTag(r,t,!rowTags(r).some(x=>x.id===t));afterTags();focus(`[data-tg="${t}"]`)}});
+main.addEventListener('input',e=>{if(e.target.type!=='color')return;const p=pickColor(e);if(p)newColor=p.sw.closest('.tnew').dataset.color=p.c});
+main.addEventListener('submit',e=>{e.preventDefault();const f=e.target,d=f.closest('details.row'),r=rowOf(f),id=d.id;
+ const res=newTag(f.querySelector('input[type=text]').value,f.dataset.color);
+ if(res.err){f.parentNode.querySelector('.tmsg').textContent=res.err;return}
+ setTag(r,res.tag.id,true);afterTags();$(id)?.querySelector('.tnew input[type=text]').focus({preventScroll:true})});
+// ---- タグ管理ウィンドウ ----
+const dlg=$('tdlg');let opener=null;
+function paintDlg(msg){const c=dlg.querySelector('.tnew').dataset.color;
+ $('tlist').innerHTML=`<div class="tbox" data-id="${COND_TAG.id}"><div class="trow"><span class="tg" style="${tvars(COND_TAG.color)}">${COND_TAG.name}</span><span class="fix">固定のタグ（条件を満たす環境でだけ登録される関数）</span><span class="n">関数 ${tagCount(COND_TAG.id)}</span><button type="button" class="use">絞り込む</button></div></div>`+(TG.tags.length?TG.tags.map(t=>`<div class="tbox" data-id="${t.id}"><div class="trow"><span class="tg" style="${tvars(t.color)}">${esc(t.name)}</span><input type="text" maxlength="30" value="${escA(t.name)}" aria-label="タグ名"><span class="n">関数 ${tagCount(t.id)} / イベント ${evCount(t.id)}</span><button type="button" class="use"${tagCount(t.id)+evCount(t.id)?'':' disabled'}>絞り込む</button><button type="button" class="del">削除</button></div>${swatches(t.color)}</div>`).join(''):'<p class="fempty">タグはまだありません。上の欄で作るか、関数の行の「タグを付ける」か、イベントの表の「＋ タグ」を押してください。</p>');
+ $('tdmsg').textContent=msg||(saveOk?'':NOSAVE)}
+function openTags(from){opener=from;openF(false);paintDlg();dlg.showModal()}
+dlg.addEventListener('close',()=>{if(opener?.isConnected&&opener.offsetParent)opener.focus({preventScroll:true});else $('tbtn').focus({preventScroll:true})});
+function recolor(p){const box=p.sw.closest('.tbox[data-id]');
+ if(!box){dlg.querySelector('.tnew').dataset.color=p.c;return}
+ const t=TG.tags.find(x=>x.id===box.dataset.id);t.color=p.c;box.querySelector('.tg').style.cssText=tvars(p.c);afterTags()}
+dlg.addEventListener('click',e=>{if(e.target===dlg){const r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dlg.close();return}
+ if(e.target.closest('.sw')){if(e.target.closest('button')){const p=pickColor(e);recolor(p)}return}
+ const b=e.target.closest('button');if(!b)return;
+ if(b.id==='tclose')dlg.close();
+ else if(b.id==='texp'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(dump(),null,1)],{type:'application/json'}));a.download='ytapi-tags.json';dlg.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+ else if(b.id==='timp')$('tfile').click();
+ else if(b.classList.contains('use')){const id=b.closest('.tbox').dataset.id;resetF();$('q').value='';TS.set(id,1);const to=tagCount(id)?'func':'obj';if(to==='obj')oKind='all';render();setView(to);opener=$('fbtn');dlg.close();scrollTo(0,0)}
+ else if(b.classList.contains('del')){if(!b.dataset.armed){b.dataset.armed=1;b.textContent='もう一度押すと削除';setTimeout(()=>{delete b.dataset.armed;b.textContent='削除'},4000);return}
+  const id=b.closest('.tbox').dataset.id;TG.tags=TG.tags.filter(t=>t.id!==id);for(const [m,s] of TG.assign){s.delete(id);if(!s.size)TG.assign.delete(m)}TS.delete(id);afterTags();paintDlg();dlg.querySelector('.tnew input').focus()}});
+dlg.addEventListener('input',e=>{if(e.target.type==='color'){const p=pickColor(e);if(p)recolor(p)}});
+dlg.addEventListener('change',e=>{const i=e.target,box=i.closest('.tbox[data-id]');if(i.type!=='text'||!box)return;
+ const t=TG.tags.find(x=>x.id===box.dataset.id),name=i.value.trim().slice(0,30);
+ const bad=!name?'タグ名は空にできません。':allTags().some(x=>x!==t&&x.name.toLowerCase()===name.toLowerCase())?'同じ名前のタグがあります。':'';
+ if(bad){i.value=t.name;$('tdmsg').textContent=bad;return}
+ t.name=i.value=name;box.querySelector('.tg').textContent=name;$('tdmsg').textContent='';afterTags()});
+dlg.querySelector('.tnew').addEventListener('submit',e=>{e.preventDefault();const f=e.target,i=f.querySelector('input[type=text]'),res=newTag(i.value,f.dataset.color);
+ if(res.err||res.dup){$('tdmsg').textContent=res.err||'同じ名前のタグがあります。';return}
+ i.value='';afterTags();paintDlg();i.focus()});
+$('tfile').addEventListener('change',async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;let d=null;
+ try{d=cleanTags(JSON.parse(await file.text()))}catch(err){}
+ if(!d){paintDlg('読み込めませんでした。書き出したタグのファイルを選んでください。');return}
+ // 今あるタグは消さずに、同じ名前のタグへまとめる
+ const map=new Map(d.tags.map(t=>{const r=newTag(t.name,t.color);r.tag.color=t.color;return [t.id,r.tag.id]}));
+ for(const [m,s] of d.assign){const cur=TG.assign.get(m)||new Set();s.forEach(i=>cur.add(map.get(i)));TG.assign.set(m,cur)}
+ afterTags();paintDlg(d.tags.length+' 個のタグを読み込みました。')});
+dlg.querySelector('.tnew .swslot').outerHTML=swatches(PRESET[5][1]);
+$('tbtn').onclick=()=>openTags($('tbtn'));
+// ---- イベントのタグ ----
+const ep=$('epop'),evBar=$('epbar');let evName='';
+const paintEp=()=>{evBar.innerHTML=tagbarH(evRow(evName),true)};
+const evBtn=()=>$('objview').querySelector(`.etag[data-ev="${evName}"]`);
+$('objview').addEventListener('click',e=>{const b=e.target.closest('.etag');if(!b)return;evName=b.dataset.ev;$('eph').textContent='タグ：'+evName;openF(false);paintEp();ep.showModal()});
+ep.addEventListener('close',()=>{if(!dlg.open)evBtn()?.focus({preventScroll:true})});
+evBar.addEventListener('click',e=>{if(e.target.closest('.sw')){if(e.target.closest('button')){const p=pickColor(e);newColor=p.sw.closest('.tnew').dataset.color=p.c}return}
+ const b=e.target.closest('button');if(!b||b.type==='submit')return;const r=evRow(evName);
+ const change=(id,on,focus)=>{setTag(r,id,on);afterTags();paintEp();evBar.querySelector(focus)?.focus()};
+ if(b.classList.contains('tdone'))ep.close();
+ else if(b.classList.contains('tman')){ep.close();openTags(evBtn())}
+ else if(b.dataset.rm)change(b.dataset.rm,false,'.tnew input[type=text]');
+ else if(b.dataset.tg)change(b.dataset.tg,!rowTags(r).some(x=>x.id===b.dataset.tg),`[data-tg="${b.dataset.tg}"]`)});
+evBar.addEventListener('input',e=>{if(e.target.type!=='color')return;const p=pickColor(e);if(p)newColor=p.sw.closest('.tnew').dataset.color=p.c});
+evBar.addEventListener('submit',e=>{e.preventDefault();const f=e.target,res=newTag(f.querySelector('input[type=text]').value,f.dataset.color);
+ if(res.err){evBar.querySelector('.tmsg').textContent=res.err;return}
+ setTag(evRow(evName),res.tag.id,true);afterTags();paintEp();evBar.querySelector('.tnew input[type=text]').focus()});
+$('epclose').onclick=()=>ep.close();
+ep.addEventListener('click',e=>{if(e.target===ep){const r=ep.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)ep.close()}});
+// フィルタ内のタグ欄。タグは1つの関数に複数付くので、複数の AND は「すべて持つ」
+const TS=new Map();
+function buildTagChips(){$('ftags').innerHTML=`<h3>タグ<button type="button" id="fman">タグを管理</button></h3><div class="chips">${allTags().map(t=>`<button type="button" class="chip" data-tag="${t.id}" data-s="0"><i class="tdot" style="${tvars(t.color)}"></i>${esc(t.name)}</button>`).join('')}</div>${TG.tags.length?'':'<p class="fempty">タグを作ると、ここに追加されます。</p>'}`}
+const passT=x=>{if(!TS.size)return true;const mine=new Set(rowTags(x).map(t=>t.id));for(const [id,s] of TS){if(s===1&&!mine.has(id))return false;if(s===2&&mine.has(id))return false}return true};
+$('ftags').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='fman'){openTags($('fbtn'));return}
+ const id=b.dataset.tag,s=((TS.get(id)||0)+1)%3;s?TS.set(id,s):TS.delete(id);paint();render()});
+buildTagChips();paint();render();setView('func');
+</script></body></html>
